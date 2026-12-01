@@ -4051,6 +4051,29 @@ html.alm .lpswi input:checked+i,html.alm .laysw input:checked+i{background:var(-
 html.alm .sccap{border:3px solid var(--ink);background:#FFFEFC;box-shadow:0 4px 0 var(--ink)}
 html.alm .sccap i{background:var(--grad)}
 html.alm .sccap:active{transform:translateY(3px);box-shadow:none}
+
+/* 31d · booking deposits */
+.dxchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.dxchips .chip{padding:4px 9px}
+.dxok{margin-top:10px}.dximg{max-width:180px;max-height:220px;border-radius:12px;border:1.5px solid var(--line);margin-top:8px;display:block}.dximg.big{max-width:100%;max-height:420px}
+.dxsum{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:13.5px}
+.dxrow{align-items:flex-start}.dxrow>div:first-child{min-width:0;flex:1}.dxrow small{display:block}
+.dxtags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.dxacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.dxwz{margin-bottom:12px;display:block!important}.dxwz small{display:block;font-family:var(--serif,inherit)}.dxwzl{display:flex;flex-direction:column;gap:4px;margin:6px 0}.dxwzl label{display:flex;gap:8px;align-items:center;margin:0;font-size:14px;color:inherit;font-family:inherit}
+.dxline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:14px}.dxline:last-child{border-bottom:0}
+.dxbar{flex-direction:column;align-items:stretch}
+@media(max-width:560px){.dxrow{flex-direction:column}.dxacts{justify-content:flex-start}}
+html.alm .scagree{font-family:var(--serif);font-size:14px;font-weight:400;color:var(--ink)}
+html.alm .scagree small{font-family:var(--serif);color:var(--ink-3)}
+/* the heads-up card in the paper look */
+html.alm #smartpop{background:var(--surface);color:var(--ink);border:2.5px solid var(--ink);box-shadow:0 6px 0 var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.alm .smpring{background:var(--peach);color:var(--ink);border:2px solid var(--ink)}
+html.alm .smpring::after{border-color:var(--peach)}
+html.alm .smartpop.k-save .smpring{background:var(--green)}
+html.alm .smplab{color:var(--brass);font-family:var(--mono);letter-spacing:.06em}
+html.alm .smpbody b{font-family:var(--serif);font-size:16px}
+html.alm .smpbody small{color:var(--ink-2);font-size:13px}
+html.alm .smpacts .btn{background:var(--ink);color:#FCFAF7;border-color:var(--ink)}
+html.alm .smpacts .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--ink)}
 </style>
 <div id="splash" class="spl" role="status" aria-live="polite"><div class="spl-in">
  <div class="spl-mark"><span class="spl-ring"></span><span class="spl-ring"></span><img id="spl-logo" alt="" hidden><b id="spl-ini">S</b></div>
@@ -4349,7 +4372,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-11-27a';
+const BUILD='2026-11-28a';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -7685,7 +7708,7 @@ window.checkoutFromAppt=async id=>{
   cart.items.push(applyHandsOn({kind:'service',id:s.id,name:s.name,price:s.price,qty:1,staffId:a.staffId||UID,
    handsOnId:a.staffId||undefined,apptId:a.id}));};
  if(a.serviceId)addSvc(a.serviceId);
- if(a.deposit>0&&!cart.payments.some(p=>p.apptId===a.id))cart.payments.push({method:'Booking deposit',amount:+a.deposit,apptId:a.id});
+ if(a.deposit>0&&!cart.payments.some(p=>p.apptId===a.id))cart.payments.push({method:'Booking deposit',amount:+a.deposit,apptId:a.id,...(a.depRef?{ref:a.depRef}:{})});
  window.closeModal();window.go('pos');
  await loadClientPackages(a.customerId);render();
  if(!a.serviceId){APPT_PICK=a.id;window.pickItem('service');}
@@ -17389,7 +17412,7 @@ async function finJournalB(m,add,br,tr){
   const v=(+x.price||0)*(+x.left)/((+x.total)||1);
   if(v>0)add(String(x.deletedAt).slice(0,10),x.invoiceNo||x.id,'pkgdel:'+x.id,'Package deleted with '+x.left+' session(s) unused ('+(x.reason||'')+') · '+(x.customerName||''),[['2100',v,0],['4040',0,v]]);
  }
- appts.filter(a=>+a.deposit>0).forEach(a=>add(String(a.createdAt).slice(0,10),a.id,'dep:'+a.id,'Booking deposit · '+(a.customerName||'')+(a.serviceName?' · '+a.serviceName:''),
+ appts.filter(a=>+a.deposit>0&&!a.depositId).forEach(a=>add(String(a.createdAt).slice(0,10),a.id,'dep:'+a.id,'Booking deposit · '+(a.customerName||'')+(a.serviceName?' · '+a.serviceName:''),
   [[depAcct(),+a.deposit,0],['2200',0,+a.deposit]]));
  (tr||TRANSFERS||[]).filter(t=>t.date>=from&&t.date<=to).forEach(t=>{const a=+t.amount||0,fee=Math.min(a,+t.fee||0);
   add(t.date,t.ref||t.id,'tr:'+t.id,trLabel(t)+(t.ref?' · '+t.ref:''),[[t.to,a-fee,0],['6080',fee,0],[t.from,0,a]]);});
@@ -36903,5 +36926,286 @@ window.almSet=v=>{try{localStorage.setItem('spTheme',v);}catch(e){}location.relo
  return _w.call(this,card+html);};}
 STG_DESC.push([/^Appearance/,'Paper or the classic look, on this device']);
 STG_GROUPS[0].m=/^(This app|Notifications|Glass icons|3D screen icons|Illustrated icons|Appearance)/;
+
+
+/* ============ 31d · deposits taken before a date or treatment is chosen ============================
+   A client on WhatsApp pays a deposit by transfer to show they are serious, but has not picked a date,
+   maybe not even the treatment. The deposit is recorded on its own (deposits/{id}) with a receipt number,
+   the transfer reference and a photo of the proof, then:
+   · it waits in Bookings → "Deposits held" with a reminder to ask the client for a date;
+   · when the date is booked, the wizard attaches it, and checkout takes it off the bill;
+   · or it is used straight at checkout, refunded, or forfeited after it expires (owner / manager).
+   The books: received → bank, held as Client deposits (2200); used → off the bill; refunded → back out of the
+   bank; forfeited → Forfeited deposits (4050). Cash is left out on purpose: cash taken at the counter goes
+   through the drawer as a booking deposit, so the day's count still adds up. */
+let DX=null,DXP=null;const DXC={},DXA={};let DX_PEND='';
+const DX_ST={held:['Waiting for a date','a'],booked:['Booked','g'],used:['Used on a bill','dark'],refunded:['Refunded',''],forfeited:['Forfeited','r'],void:['Cancelled entry','']};
+const dxCfg=()=>({valid:90,policy:'move',bank:'',terms:'',amts:[30,50,100],...((D.meta||{}).depCfg||{})});
+const DX_POL={refund:{en:'Refundable if cancelled before the treatment',ms:'Deposit boleh dipulangkan jika dibatalkan sebelum rawatan.'},
+ move:{en:'Not refundable, but can be moved to another date',ms:'Deposit tidak dikembalikan, tetapi boleh dipindahkan ke tarikh lain.'},
+ none:{en:'Not refundable',ms:'Deposit tidak dikembalikan.'}};
+COA.push(['4050','Forfeited deposits','revenue']);
+if(!ICONS.dots)ICONS.dots='M6 10.7a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zM12 10.7a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zM18 10.7a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z';
+const dxNow=()=>new Date().toISOString();
+const dxPays=()=>{const L=activePay().filter(m=>!isCashMethod(m.name)&&!/deposit|credit|gift|voucher|instal/i.test(m.name)).map(m=>m.name);
+ return L.length?L:['Bank transfer','DuitNow QR'];};
+const dxFirst=n=>String(n||'').trim().split(/\s+/)[0]||'';
+const dxDay=d=>{try{return new Date(String(d).slice(0,10)+'T12:00:00').toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
+const dxLog=(d,what)=>[...(d.log||[]).slice(-30),{at:dxNow(),by:UID,byName:ME.name||'',what}];
+const dxWant=d=>{const w=d.want||{};return (w.names&&w.names.length?w.names.join(' / '):'Not decided yet')+(w.note?' — '+w.note:'');};
+/* where a deposit stands, counting the booking it is attached to */
+function dxState(d){
+ if(d.status==='booked'){const a=DXA[d.apptId];if(a&&['cancel','no'].includes(a.status))return 'freed';return 'booked';}
+ if(d.status==='held'&&d.expires&&d.expires<today())return 'expired';
+ return d.status;}
+const dxOpen=d=>['held','booked'].includes(d.status);
+const dxFree=d=>d.status==='held'||(d.status==='booked'&&dxState(d)==='freed');
+async function dxLoad(force){
+ if(DXP&&!force)return DXP;
+ DXP=(async()=>{let L=[];try{L=(await getDocs(query(collection(db,'deposits'),where('status','in',['held','booked']),limit(500)))).docs.map(x=>({id:x.id,...x.data()}));}catch(e){console.warn('deposits',e);}
+  L=L.filter(d=>(d.branchId||ME.branchId)===ME.branchId);
+  await Promise.all(L.filter(d=>d.status==='booked'&&d.apptId&&!DXA[d.apptId]).map(async d=>{try{const s=await getDoc(doc(db,'appointments',d.apptId));DXA[d.apptId]=s.exists()?{id:s.id,...s.data()}:{status:'cancel'};}catch(e){}}));
+  DX=L;return L;})();
+ return DXP;}
+async function dxFor(cid,force){
+ if(!cid)return [];if(DXC[cid]&&!force)return DXC[cid];
+ let L=[];try{L=(await getDocs(query(collection(db,'deposits'),where('customerId','==',cid),limit(100)))).docs.map(x=>({id:x.id,...x.data()}));}catch(e){}
+ await Promise.all(L.filter(d=>d.status==='booked'&&d.apptId&&!DXA[d.apptId]).map(async d=>{try{const s=await getDoc(doc(db,'appointments',d.apptId));DXA[d.apptId]=s.exists()?{id:s.id,...s.data()}:{status:'cancel'};}catch(e){}}));
+ DXC[cid]=L.sort((a,b)=>String(b.at).localeCompare(String(a.at)));return DXC[cid];}
+function dxTouch(cid){DXP=null;if(cid)delete DXC[cid];dxLoad(true).then(()=>{if(['book','pos','cust'].includes(TAB))render();});}
+const dxStTag=d=>{const s=dxState(d);if(s==='freed')return '<span class="pill r">Booking cancelled — needs a new date</span>';if(s==='expired')return '<span class="pill r">Expired '+dshort(d.expires)+' — decide</span>';
+ const t=DX_ST[s]||[s,''];return '<span class="pill '+t[1]+'">'+t[0]+(s==='booked'&&d.apptStart?' · '+dshort(d.apptStart)+' '+tstr(d.apptStart):'')+'</span>';};
+
+/* ---------- record a deposit ---------- */
+window.dxNew=(cid)=>{const C=dxCfg(),M=dxPays(),dm=M.find(m=>/transfer|bank/i.test(m))||M[0];
+ const svcs=D.services.filter(s=>s.active!==false);
+ modal('Booking deposit','<div class="card dxform"><p class="tiny muted" style="margin-top:0">For a client who pays ahead — usually by transfer on WhatsApp — before choosing a date. The deposit waits under Bookings → <b>Deposits held</b> and comes off the bill.</p>'+
+  '<label>Client</label>'+clientPicker('dx-c',cid||'',{})+
+  '<div class="grid g2"><div><label>Amount (RM)</label><input class="f" id="dx-amt" type="number" min="1" step="0.01" inputmode="decimal" placeholder="0.00">'+
+   '<div class="dxchips">'+C.amts.filter(x=>+x>0).map(x=>'<button type="button" class="chip" onclick="document.getElementById(\'dx-amt\').value='+(+x)+'">RM'+(+x)+'</button>').join('')+'</div></div>'+
+   '<div><label>Paid by</label><select class="f" id="dx-m">'+M.map(m=>'<option'+(m===dm?' selected':'')+'>'+esc(m)+'</option>').join('')+'</select></div></div>'+
+  '<div class="grid g2"><div><label>Transfer reference</label><input class="f" id="dx-ref" maxlength="60" placeholder="e.g. last digits on the bank slip"></div>'+
+   '<div><label>Date paid</label><input class="f" id="dx-date" type="date" max="'+today()+'" value="'+today()+'"></div></div>'+
+  '<label>Proof of payment <small class="muted">(screenshot, optional)</small></label><input class="f" id="dx-file" type="file" accept="image/*" onchange="dxPrev(this)"><div id="dx-prev"></div>'+
+  '<label class="scagree dxok"><input type="checkbox" id="dx-ok"><span><b>I have seen the money in the bank account</b> <small>Leave it unticked if you only have the screenshot — it shows as "check the bank" until someone ticks it.</small></span></label>'+
+  '<h4 style="margin:14px 0 4px">What the client wants</h4>'+
+  '<div class="grid g2"><div><label>Treatment</label><select class="f" id="dx-s1"><option value="">Not decided yet</option>'+svcs.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join('')+'</select></div>'+
+   '<div><label>Or also</label><select class="f" id="dx-s2"><option value="">—</option>'+svcs.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join('')+'</select></div></div>'+
+  '<label>Concern / note</label><input class="f" id="dx-note" maxlength="200" placeholder="e.g. jerawat di pipi, nak konsultasi dulu">'+
+  '<div class="grid g2"><div><label>Preferred time</label><input class="f" id="dx-pref" maxlength="80" placeholder="e.g. hujung minggu, selepas 15 Dis"></div>'+
+   '<div><label>Valid until</label><input class="f" id="dx-exp" type="date" min="'+today()+'" value="'+addDaysStr(today(),+C.valid||90)+'"></div></div>'+
+  '<p class="tiny muted" style="margin:6px 0 0">'+esc(DX_POL[C.policy]?DX_POL[C.policy].en:'')+' (set in Settings → Bookings & packages → Booking deposits). Cash at the counter is taken as a booking deposit at checkout, so the drawer count stays right.</p>'+
+  '<div id="dx-e" class="tiny" style="color:var(--rose);margin:8px 0;min-height:16px"></div>'+
+  '<button class="btn" id="dx-go" style="width:100%;justify-content:center" onclick="dxSave()">'+ic('check',15)+'Record deposit</button></div>');};
+let DXIMG='';
+window.dxPrev=async el=>{DXIMG='';const f=el.files&&el.files[0],box=document.getElementById('dx-prev');if(!f){box.innerHTML='';return;}
+ try{DXIMG=await dxShrink(f);box.innerHTML='<img src="'+DXIMG+'" alt="" class="dximg">';}catch(e){box.innerHTML='<span class="tiny" style="color:var(--rose)">That picture could not be read.</span>';}};
+async function dxShrink(f){
+ const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f);});
+ const im=await new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=url;});
+ const k=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+ c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.82,out=c.toDataURL('image/jpeg',q);while(out.length>260000&&q>.35){q-=.08;out=c.toDataURL('image/jpeg',q);}return out;}
+window.dxSave=async()=>{
+ const e=document.getElementById('dx-e'),cid=cpValue('dx-c'),c=cust(cid),amt=r2(+$('#dx-amt').value||0),m=$('#dx-m').value,ref=String($('#dx-ref').value||'').trim().slice(0,60),
+  date=$('#dx-date').value,exp=$('#dx-exp').value,ok=$('#dx-ok').checked,s1=$('#dx-s1').value,s2=$('#dx-s2').value;
+ if(!c||cid==='__walkin'){e.textContent='Choose the client, or add them as a new client.';return;}
+ if(!(amt>0)){e.textContent='Enter the amount received.';return;}if(amt>50000){e.textContent='That amount looks wrong.';return;}
+ if(!date||date>today()){e.textContent='The date paid cannot be in the future.';return;}
+ if(!exp||exp<today()){e.textContent='Valid until must be today or later.';return;}
+ const L=await dxLoad();if(ref&&L.some(d=>d.ref&&d.ref.toLowerCase()===ref.toLowerCase()&&Math.abs(d.amount-amt)<0.01)&&!confirm('A deposit with reference '+ref+' and the same amount is already recorded. Record it again?'))return;
+ const ids=[s1,s2].filter(Boolean),names=ids.map(id=>(svc(id)||{}).name||'');
+ const no='DEP-'+Date.now().toString().slice(-7),btn=$('#dx-go');btn.disabled=true;
+ const d={no,customerId:c.id,customerName:c.name,phone:c.phone||'',branchId:ME.branchId,amount:amt,method:m,ref,date,at:dxNow(),by:UID,byName:ME.name||'',
+  verified:ok,...(ok?{verifiedBy:ME.name||'',verifiedAt:dxNow()}:{}),proof:!!DXIMG,want:{svcIds:ids,names,undecided:!ids.length,note:String($('#dx-note').value||'').trim().slice(0,200)},
+  pref:String($('#dx-pref').value||'').trim().slice(0,80),expires:exp,status:'held',source:'whatsapp',log:[{at:dxNow(),by:UID,byName:ME.name||'',what:'Received '+rm(amt)+' by '+m+(ref?' · '+ref:'')}]};
+ try{const r=await addDoc(collection(db,'deposits'),d);
+  if(DXIMG){try{await setDoc(doc(db,'depositProof',r.id),{customerId:c.id,img:DXIMG,at:dxNow()});}catch(err){console.warn('proof',err);toast('Saved — the proof picture could not be stored');}}
+  DXIMG='';await audit('Deposit received (no date yet)',c.name+' · '+rm(amt)+' · '+m+(ref?' · '+ref:'')+' · '+no);
+  dxTouch(c.id);dxDone({id:r.id,...d});}
+ catch(err){e.textContent=friendly(err)+' — if this says permission, update the database rules (build 31d).';btn.disabled=false;}};
+
+/* ---------- messages to the client ---------- */
+function dxBiz(){const b=bizC(),bn=branch().name||'';return bn.toLowerCase().startsWith(String(b.name||'').toLowerCase())?bn:((b.name||'kami')+' '+bn).trim();}
+function dxReceipt(d){const C=dxCfg();
+ return 'Hai '+dxFirst(d.customerName)+', terima kasih! 🌿\n'+(d.verified?'Deposit tempahan anda telah kami terima.':'Bukti pembayaran deposit anda telah kami terima dan sedang disemak.')+'\n\n'+
+  'No. resit: '+d.no+'\nJumlah: '+rm(d.amount)+'\nKaedah: '+d.method+(d.ref?' (ruj. '+d.ref+')':'')+'\nTarikh: '+dxDay(d.date)+'\n'+
+  'Rawatan: '+((d.want||{}).names&&(d.want||{}).names.length?d.want.names.join(' / '):'akan ditentukan semasa konsultasi')+'\n\n'+
+  'Deposit ini akan ditolak daripada bil rawatan anda dan sah sehingga '+dxDay(d.expires)+'.\n'+(DX_POL[C.policy]?DX_POL[C.policy].ms:'')+(C.terms?'\n'+C.terms:'')+
+  '\n\nBalas mesej ini bila anda sedia untuk memilih tarikh & masa. — '+dxBiz();}
+function dxNudgeMsg(d){return 'Hai '+dxFirst(d.customerName)+' 🌿 Deposit '+rm(d.amount)+' anda ('+d.no+') masih tersimpan dengan kami, sah sehingga '+dxDay(d.expires)+'.\n\n'+
+ 'Bila hari & masa yang sesuai untuk anda datang'+((d.want||{}).names&&d.want.names.length?' untuk '+d.want.names.join(' / '):'')+'? Balas sahaja di sini, kami akan aturkan. — '+dxBiz();}
+function dxAskMsg(name,amt){const C=dxCfg();return 'Hai '+dxFirst(name)+' 🌿 Untuk mengesahkan tempahan anda, deposit ialah '+rm(amt)+'.\n\n'+
+ (C.bank?'Sila buat pindahan ke:\n'+C.bank+'\n\n':'')+'Selepas bayar, hantar screenshot resit di sini. Deposit akan ditolak daripada bil rawatan anda.\n'+(DX_POL[C.policy]?DX_POL[C.policy].ms:'')+' — '+dxBiz();}
+const dxWa=(phone,msg)=>'https://wa.me/'+waNum(phone||'')+'?text='+encodeURIComponent(msg);
+function dxDone(d){const ph=d.phone||(cust(d.customerId)||{}).phone||'';
+ modal('Deposit recorded','<div class="wz"><div class="wzdone">'+ic('check',30)+'<h3>'+rm(d.amount)+' from '+esc(d.customerName)+'</h3><p class="tiny muted">'+esc(d.no)+' · '+esc(d.method)+(d.ref?' · '+esc(d.ref):'')+' · valid until '+dstr(d.expires)+(d.verified?'':' · <b>check the bank</b>')+'</p></div>'+
+  '<label>Receipt for the client</label><textarea class="f" rows="10" id="dx-msg">'+esc(dxReceipt(d))+'</textarea>'+
+  '<div class="wzfoot">'+(ph?'<a class="btn" style="text-decoration:none" target="_blank" rel="noopener" onclick="this.href=\'https://wa.me/'+waNum(ph)+'?text=\'+encodeURIComponent(document.getElementById(\'dx-msg\').value)" href="https://wa.me/'+waNum(ph)+'">'+ic('msg',15)+'Send receipt</a>':'<span class="tiny muted">No phone number on file.</span>')+
+  '<button type="button" class="btn ghost" onclick="dxBook(\''+d.id+'\')">'+ic('calendar',14)+'Book a date now</button><button type="button" class="btn ghost" onclick="closeModal();render()">Done</button></div></div>');}
+window.dxAsk=()=>{const C=dxCfg();
+ modal('Ask for a deposit','<div class="card"><p class="tiny muted" style="margin-top:0">A WhatsApp message with the amount'+(C.bank?' and your bank details':'')+'. Record the deposit when the money arrives.</p>'+
+  (C.bank?'':'<div class="warnbox">'+ic('alert',13)+' Add your bank details in Settings → Bookings & packages → Booking deposits so they go in the message.</div>')+
+  '<label>Client</label>'+clientPicker('dxa-c','',{})+'<label>Amount (RM)</label><input class="f" id="dxa-amt" type="number" min="1" value="'+((C.amts||[])[1]||50)+'">'+
+  '<button class="btn" style="width:100%;justify-content:center;margin-top:12px" onclick="dxAskGo()">'+ic('msg',15)+'Open WhatsApp</button></div>');};
+window.dxAskGo=()=>{const c=cust(cpValue('dxa-c')),amt=r2(+$('#dxa-amt').value||0);if(!c||!c.phone){toast('Choose a client with a phone number');return;}if(!(amt>0)){toast('Enter the amount');return;}
+ window.open(dxWa(c.phone,dxAskMsg(c.name,amt)),'_blank');audit('Deposit requested',c.name+' · '+rm(amt)).catch(()=>{});closeModal();};
+window.dxNudge=async id=>{const d=(DX||[]).find(x=>x.id===id);if(!d)return;window.open(dxWa(d.phone||(cust(d.customerId)||{}).phone,dxNudgeMsg(d)),'_blank');
+ try{await updateDoc(doc(db,'deposits',id),{nudgedAt:dxNow(),nudges:(+d.nudges||0)+1,log:dxLog(d,'Asked for a date on WhatsApp')});d.nudgedAt=dxNow();d.nudges=(+d.nudges||0)+1;render();}catch(e){}};
+window.dxResend=id=>{const d=[...(DX||[]),...Object.values(DXC).flat()].find(x=>x.id===id);if(d)dxDone(d);};
+
+/* ---------- the list: Bookings → Deposits held ---------- */
+function dxPanelBody(){
+ if(!DX){dxLoad().then(()=>{if(TAB==='book')render();});return '<div class="skel" style="width:60%"></div>';}
+ const rank={freed:0,expired:1,held:2,booked:3},L=DX.slice().sort((a,b)=>(rank[dxState(a)]??9)-(rank[dxState(b)]??9)||String(a.date).localeCompare(String(b.date)));
+ const tot=r2(L.reduce((t,d)=>t+(+d.amount||0),0)),unchk=L.filter(d=>!d.verified).length,wait=L.filter(dxFree).length;
+ return '<div class="dxsum"><span><b>'+rm(tot)+'</b> held for '+L.length+' client'+(L.length===1?'':'s')+(wait?' · '+wait+' still need a date':'')+(unchk?' · <b class="red">'+unchk+' to check in the bank</b>':'')+'</span>'+
+   '<span class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ghost" onclick="dxAsk()">'+ic('msg',13)+'Ask for a deposit</button><button class="btn sm" onclick="dxNew()">'+ic('plus',13)+'Record deposit</button></span></div>'+
+  (L.length?L.map(d=>{const st=dxState(d),days=daysBetween(d.date,today());
+   return '<div class="bkprow dxrow"><div><b>'+esc(d.customerName)+' · '+rm(d.amount)+'</b>'+
+    '<small>'+esc(d.no)+' · paid '+dshort(d.date)+' ('+days+' day'+(days===1?'':'s')+') · '+esc(d.method)+(d.ref?' · '+esc(d.ref):'')+'</small>'+
+    '<small>Wants: '+esc(dxWant(d))+(d.pref?' · prefers '+esc(d.pref):'')+'</small>'+
+    '<div class="dxtags">'+dxStTag(d)+(d.verified?'':'<span class="pill r">'+ic('alert',11)+' check the bank</span>')+(d.proof?'<span class="pill">'+ic('image',11)+' proof</span>':'')+(d.nudgedAt?'<span class="pill">asked '+dshort(d.nudgedAt)+'</span>':'')+'</div></div>'+
+    '<div class="dxacts">'+(dxFree(d)||st==='expired'?'<button class="btn sm" onclick="dxBook(\''+d.id+'\')">'+ic('calendar',13)+'Book</button>':'')+
+    (st==='booked'&&d.apptId?'<button class="btn sm ghost" onclick="openAppt(\''+d.apptId+'\')">'+ic('calendar',13)+'Booking</button>':'')+
+    (dxFree(d)?'<button class="btn sm ghost" onclick="dxNudge(\''+d.id+'\')">'+ic('msg',13)+'Ask for a date</button>':'')+
+    '<button class="iconbtn sm" title="Details" onclick="dxView(\''+d.id+'\')">'+ic('dots',15)+'</button></div></div>';}).join('')
+  :'<p class="tiny muted" style="margin:8px 0 0">No deposits waiting. When a client pays ahead on WhatsApp, record it here — it comes off their bill when they visit.</p>');}
+{const _p=bkPanel;bkPanel=function(){const mine=BKPANEL==='dh';if(mine)BKPANEL='none';let h;try{h=_p.apply(this,arguments);}finally{if(mine)BKPANEL='dh';}
+ if(!DX&&!DXP)dxLoad().then(()=>{if(TAB==='book')render();});
+ const n=(DX||[]).length,need=(DX||[]).filter(d=>dxFree(d)||!d.verified).length;
+ const btn='<button type="button" class="'+(mine?'on':'')+(need?' has':'')+'" onclick="bkPanelTab(\'dh\')">'+ic('wallet',13)+'<span>Deposits held</span><i>'+n+'</i></button>';
+ const i=h.indexOf('<div class="bkptabs">');if(i<0)return h;const j=h.indexOf('</div>',i);h=h.slice(0,j)+btn+h.slice(j);
+ if(mine){const k=h.lastIndexOf('</div>');h=h.slice(0,k)+'<div class="bkpbody">'+dxPanelBody()+'</div>'+h.slice(k);}
+ return h;};}
+
+/* ---------- one deposit: details, proof, and what can be done with it ---------- */
+window.dxView=async id=>{
+ let d=[...(DX||[]),...Object.values(DXC).flat()].find(x=>x.id===id);
+ if(!d){try{const s=await getDoc(doc(db,'deposits',id));if(s.exists())d={id:s.id,...s.data()};}catch(e){}}if(!d)return;
+ const st=dxState(d),open=dxOpen(d),B=boss(),row=(a,b)=>'<span>'+a+'</span><b>'+b+'</b>';
+ modal('Deposit '+esc(d.no),'<div class="card"><div class="spread"><h3 style="margin:0">'+esc(d.customerName)+' · '+rm(d.amount)+'</h3>'+dxStTag(d)+'</div>'+
+  '<div class="sckv" style="margin-top:10px">'+row('Paid',dstr(d.date)+' · '+esc(d.method)+(d.ref?' · '+esc(d.ref):''))+row('Recorded',dstr(d.at)+' '+tstr(d.at)+' · '+esc(d.byName||''))+
+   row('Bank',d.verified?'seen in the account'+(d.verifiedBy?' · '+esc(d.verifiedBy):''):'<span class="red">not checked yet</span>')+row('Wants',esc(dxWant(d)))+(d.pref?row('Prefers',esc(d.pref)):'')+row('Valid until',dstr(d.expires))+
+   (d.apptId?row('Booking',(DXA[d.apptId]&&DXA[d.apptId].start?dstr(DXA[d.apptId].start)+' '+tstr(DXA[d.apptId].start)+' · '+esc(DXA[d.apptId].serviceName||''):'')+(DXA[d.apptId]&&['cancel','no'].includes(DXA[d.apptId].status)?' (cancelled)':'')):'')+
+   (d.invoiceNo?row('Bill',esc(d.invoiceNo)+(d.usedAmt&&d.usedAmt<d.amount?' · '+rm(d.usedAmt)+' used':'')):'')+(d.closeNote?row('Note',esc(d.closeNote)):'')+
+   (d.refundRef||d.refundMethod?row('Refunded',esc(d.refundMethod||'')+(d.refundRef?' · '+esc(d.refundRef):'')):'')+'</div>'+
+  '<div id="dx-proof"></div>'+
+  '<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:12px">'+
+   (open&&!d.verified?'<button class="btn sm" onclick="dxVerify(\''+id+'\')">'+ic('check',13)+'Seen in the bank</button>':'')+
+   (dxFree(d)||st==='expired'?'<button class="btn sm" onclick="dxBook(\''+id+'\')">'+ic('calendar',13)+'Book a date</button>':'')+
+   '<button class="btn sm ghost" onclick="dxResend(\''+id+'\')">'+ic('msg',13)+'Receipt</button>'+
+   (open&&B?'<button class="btn sm ghost" onclick="dxExtend(\''+id+'\')">'+ic('clock',13)+'Extend</button><button class="btn sm ghost" onclick="dxClose(\''+id+'\',\'refunded\')">Refund</button><button class="btn sm ghost" onclick="dxClose(\''+id+'\',\'forfeited\')">Forfeit</button><button class="btn sm ghost" onclick="dxClose(\''+id+'\',\'void\')">Entered by mistake</button>':'')+'</div>'+
+  (open&&!B?'<p class="tiny muted" style="margin:8px 0 0">A refund, forfeit or correction is done by the owner or a manager.</p>':'')+
+  '<details style="margin-top:12px"><summary class="tiny">History</summary>'+(d.log||[]).slice().reverse().map(l=>'<div class="tiny">'+dshort(l.at)+' '+tstr(l.at)+' · '+esc(l.byName||'')+' — '+esc(l.what)+'</div>').join('')+'</details></div>');
+ if(d.proof)getDoc(doc(db,'depositProof',id)).then(s=>{const el=document.getElementById('dx-proof');if(el&&s.exists())el.innerHTML='<label>Proof of payment</label><img class="dximg big" src="'+s.data().img+'" alt="">';}).catch(()=>{});};
+async function dxUpd(d,up,what){up.log=dxLog(d,what);up.updatedAt=dxNow();await updateDoc(doc(db,'deposits',d.id),up);Object.assign(d,up);}
+const dxGet=id=>[...(DX||[]),...Object.values(DXC).flat()].find(x=>x.id===id);
+window.dxVerify=async id=>{const d=dxGet(id);if(!d)return;try{await dxUpd(d,{verified:true,verifiedBy:ME.name||'',verifiedAt:dxNow()},'Seen in the bank account');await audit('Deposit checked in the bank',d.customerName+' · '+rm(d.amount)+' · '+d.no);dxTouch(d.customerId);window.dxView(id);}catch(e){toast(friendly(e));}};
+window.dxExtend=async id=>{const d=dxGet(id);if(!d||!boss())return;const v=prompt('Valid until (YYYY-MM-DD)',addDaysStr(d.expires>today()?d.expires:today(),30));if(!v||!/^\d{4}-\d\d-\d\d$/.test(v))return;
+ try{await dxUpd(d,{expires:v},'Validity changed to '+v);await audit('Deposit validity changed',d.customerName+' · '+d.no+' → '+v);dxTouch(d.customerId);window.dxView(id);}catch(e){toast(friendly(e));}};
+window.dxClose=(id,kind)=>{const d=dxGet(id);if(!d||!boss())return;const M=dxPays();
+ const T={refunded:['Refund the deposit','Pay '+rm(d.amount)+' back to '+esc(d.customerName)+', then record it here. It comes out of the bank in the books.'],
+  forfeited:['Forfeit the deposit','The client keeps no claim on '+rm(d.amount)+'. It becomes income (Forfeited deposits). Check your policy first: '+esc((DX_POL[dxCfg().policy]||{}).en||'')+'.'],
+  void:['Entered by mistake','Cancels this entry as if it was never recorded — only for a deposit that was not really received or was entered twice.']}[kind];
+ modal(T[0],'<div class="card"><p class="tiny muted" style="margin-top:0">'+T[1]+'</p>'+
+  (kind==='refunded'?'<div class="grid g2"><div><label>Paid back by</label><select class="f" id="dxc-m">'+M.map(m=>'<option'+(m===(M.find(x=>/transfer|bank/i.test(x))||M[0])?' selected':'')+'>'+esc(m)+'</option>').join('')+'</select></div><div><label>Reference</label><input class="f" id="dxc-r" maxlength="60"></div></div>':'')+
+  '<label>Reason</label><input class="f" id="dxc-n" maxlength="160" placeholder="'+(kind==='forfeited'?'e.g. did not book within 90 days':kind==='void'?'e.g. recorded twice':'e.g. client cancelled')+'">'+
+  '<div id="dxc-e" class="tiny" style="color:var(--rose);margin:6px 0;min-height:16px"></div><button class="btn warn" style="width:100%;justify-content:center" onclick="dxCloseGo(\''+id+'\',\''+kind+'\')">'+T[0]+'</button></div>');};
+window.dxCloseGo=async(id,kind)=>{const d=dxGet(id),e=$('#dxc-e'),note=String($('#dxc-n').value||'').trim().slice(0,160);if(!d)return;if(!note){e.textContent='Write the reason.';return;}
+ const up={status:kind,closedDate:today(),closeNote:note,closedBy:ME.name||'',...(kind==='refunded'?{refundMethod:$('#dxc-m').value,refundRef:String($('#dxc-r').value||'').trim().slice(0,60)}:{})};
+ try{await dxUpd(d,up,{refunded:'Refunded',forfeited:'Forfeited',void:'Cancelled as entered by mistake'}[kind]+' — '+note);
+  if(d.apptId){try{await updateDoc(doc(db,'appointments',d.apptId),{deposit:0,depositId:'',depRef:''});}catch(err){}}
+  await audit({refunded:'Deposit refunded',forfeited:'Deposit forfeited',void:'Deposit entry cancelled'}[kind],d.customerName+' · '+rm(d.amount)+' · '+d.no+' · '+note);closeModal();dxTouch(d.customerId);toast('Done');}
+ catch(err){e.textContent=friendly(err)+(kind==='void'?' — an entry from a closed month cannot be cancelled; refund or forfeit it instead.':'');}};
+
+/* ---------- booking a date: the wizard attaches the deposit ---------- */
+window.dxBook=id=>{const d=dxGet(id);if(!d)return;DX_PEND=id;closeModal();
+ const und=!(d.want&&d.want.svcIds&&d.want.svcIds.length===1);
+ Promise.resolve(window.newAppt({customerId:d.customerId})).then(()=>{try{if(!und&&typeof window.wzSvc==='function')window.wzSvc(d.want.svcIds[0]);}catch(e){}});};
+function dxWzBox(){
+ if(typeof WZ==='undefined'||!WZ||WZ.step!==4||!WZ.cid)return;const body=document.querySelector('#modal .wzbody');if(!body||body.querySelector('.dxwz'))return;
+ const L=(DXC[WZ.cid]||[]).filter(d=>dxFree(d)||dxState(d)==='expired');
+ if(!DXC[WZ.cid]){dxFor(WZ.cid).then(()=>{if(typeof WZ!=='undefined'&&WZ&&WZ.step===4)wzPaint();});return;}
+ if(!L.length)return;
+ if(!WZ.dxInit){WZ.dxInit=1;WZ.dxUse=L.filter(d=>!DX_PEND||d.id===DX_PEND).map(d=>d.id);if(!WZ.dxUse.length)WZ.dxUse=L.map(d=>d.id);dxWzSum();setTimeout(()=>{if(typeof WZ!=='undefined'&&WZ&&WZ.step===4)wzPaint();},0);return;}
+ body.insertAdjacentHTML('afterbegin','<div class="okbox dxwz">'+ic('wallet',13)+' <b>Deposit already paid</b><div class="dxwzl">'+L.map(d=>'<label><input type="checkbox"'+((WZ.dxUse||[]).includes(d.id)?' checked':'')+' onchange="dxWzT(\''+d.id+'\',this.checked)"> '+rm(d.amount)+' · '+esc(d.no)+' · paid '+dshort(d.date)+(d.verified?'':' · <b>check the bank</b>')+'</label>').join('')+'</div><small>Ticked deposits are attached to this booking and come off the bill.</small></div>');}
+function dxWzSum(){const L=(DXC[WZ.cid]||[]).filter(d=>(WZ.dxUse||[]).includes(d.id));const t=r2(L.reduce((a,d)=>a+(+d.amount||0),0));WZ.dep=t?String(t):'';}
+window.dxWzT=(id,on)=>{WZ.dxUse=(WZ.dxUse||[]).filter(x=>x!==id);if(on)WZ.dxUse.push(id);dxWzSum();wzPaint();};
+{const _wp=wzPaint;wzPaint=function(){_wp.apply(this,arguments);try{dxWzBox();}catch(e){console.warn('dxWz',e);}};}
+{const _wd=wzDone;wzDone=function(a,c){
+ const use=(typeof WZ!=='undefined'&&WZ&&WZ.dxUse||[]).slice(),L=(DXC[a.customerId]||[]).filter(d=>use.includes(d.id));DX_PEND='';
+ if(L.length){const nos=L.map(d=>d.no).join(',');a.depositId=L.map(d=>d.id).join(',');a.depRef=nos;
+  (async()=>{try{await updateDoc(doc(db,'appointments',a.id),{depositId:a.depositId,depRef:nos});const x=APPTS.find(y=>y.id===a.id);if(x){x.depositId=a.depositId;x.depRef=nos;}
+   for(const d of L){await dxUpd(d,{status:'booked',apptId:a.id,apptStart:a.start,apptSvc:a.serviceName||''},'Booked for '+dstr(a.start)+' '+tstr(a.start)+' · '+(a.serviceName||''));DXA[a.id]={...a};}
+   await audit('Deposit attached to a booking',(c.name||'')+' · '+nos+' · '+dstr(a.start));dxTouch(a.customerId);}catch(e){toast('Booked — but the deposit could not be attached: '+friendly(e));}})();}
+ return _wd.apply(this,arguments);};}
+
+/* ---------- checkout: a held deposit comes off the bill ---------- */
+{const _q=quoteBar;quoteBar=function(){let h=_q();if(!cart.customerId||cart.customerId==='__walkin')return h;
+ const L=DXC[cart.customerId];if(!L){dxFor(cart.customerId).then(x=>{if(x.some(dxOpen)&&TAB==='pos')render();});return h;}
+ const used=new Set(cart.payments.filter(p=>/deposit/i.test(p.method)&&p.ref).flatMap(p=>String(p.ref).split(',')));
+ const inCart=new Set(cart.payments.filter(p=>p.apptId).map(p=>p.apptId));
+ const free=L.filter(d=>dxOpen(d)&&!used.has(d.no)&&!(d.status==='booked'&&inCart.has(d.apptId)));if(!free.length)return h;
+ const bar='<div class="membar dxbar">'+free.map(d=>'<span>'+ic('wallet',13)+' Deposit '+rm(d.amount)+' paid '+dshort(d.date)+' ('+esc(d.no)+')'+(d.verified?'':' · <b class="red">check the bank</b>')+
+  (d.status==='booked'&&dxState(d)==='booked'?' · booked for '+dshort(d.apptStart):'')+' <button class="btn sm ghost" onclick="dxUse(\''+d.id+'\')">Take off the bill</button></span>').join('')+'</div>';
+ return bar+h;};}
+window.dxUse=id=>{const d=(DXC[cart.customerId]||[]).find(x=>x.id===id);if(!d)return;const t=cartTotals(),left=r2(t.total-t.paid);
+ if(left<=0){toast('Nothing left to pay');return;}
+ if(!d.verified&&!confirm('This deposit has not been seen in the bank yet. Use it anyway?'))return;
+ const amt=r2(Math.min(+d.amount,left));if(amt<+d.amount&&!confirm('The bill left to pay is '+rm(left)+', less than the deposit '+rm(d.amount)+'. Use '+rm(amt)+' and keep '+rm(+d.amount-amt)+' as a deposit for next time?'))return;
+ cart.payments.push({method:'Booking deposit',amount:amt,ref:d.no});render();toast(rm(amt)+' taken from the deposit');};
+/* when the bill is saved, the deposits used on it are closed (and any balance kept as a new deposit) */
+async function dxSpend(cart,pays,invoiceNo){
+ const P=pays.filter(p=>/deposit/i.test(p.method)&&/DEP-/.test(String(p.ref||'')));if(!P.length)return;
+ let budget={};P.forEach(p=>{const nos=String(p.ref).split(',').map(s=>s.trim()).filter(Boolean);budget[nos.join(',')]=(budget[nos.join(',')]||0)+(+p.amount||0);});
+ for(const key of Object.keys(budget)){let money=r2(budget[key]);
+  for(const no of key.split(',')){
+   let snap=null;try{snap=(await getDocs(query(collection(db,'deposits'),where('no','==',no),limit(1)))).docs[0];}catch(e){}if(!snap)continue;
+   const ref=doc(db,'deposits',snap.id);let rest=0,dd=null;
+   await runTransaction(db,async tx=>{const s=await tx.get(ref),d=s.data();if(!['held','booked'].includes(d.status))throw new Error('Deposit '+no+' is already '+(DX_ST[d.status]||[d.status])[0].toLowerCase()+'.');
+    const use=r2(Math.min(+d.amount,money));money=r2(money-use);rest=r2(+d.amount-use);dd=d;
+    tx.update(ref,{status:'used',usedAmt:use,invoiceNo,usedAt:dxNow(),usedDate:today(),log:[...(d.log||[]).slice(-30),{at:dxNow(),by:UID,byName:ME.name||'',what:'Used '+rm(use)+' on '+invoiceNo}]});});
+   if(rest>0.009&&dd){await addDoc(collection(db,'deposits'),{...dd,no:no+'-B',amount:rest,carry:true,from:snap.id,status:'held',date:today(),paidFirst:dd.date,apptId:'',apptStart:'',apptSvc:'',usedAmt:0,invoiceNo:'',
+    at:dxNow(),by:UID,byName:ME.name||'',log:[{at:dxNow(),by:UID,byName:ME.name||'',what:'Balance of '+no+' after '+invoiceNo}]});}
+   await audit('Deposit used on a bill',(dd&&dd.customerName||'')+' · '+no+' · '+invoiceNo);if(dd)delete DXC[dd.customerId];DXP=null;}}}
+{const _ws=walSpend;walSpend=async function(cart,pays,invoiceNo){await _ws.apply(this,arguments);await dxSpend(cart,pays,invoiceNo);};}
+
+/* ---------- the books ---------- */
+{const _j=finJournalB;finJournalB=async function(m,add,br,tr){await _j.apply(this,arguments);
+ br=br||ME.branchId;const from=m+'-01',to=mEnd(m),mine=x=>(x.branchId||br)===br;
+ const grab=async q=>{try{return (await getDocs(q)).docs.map(d=>({id:d.id,...d.data()})).filter(mine);}catch(e){console.warn('deposits',e);return [];}};
+ const [ins,outs]=await Promise.all([grab(query(collection(db,'deposits'),where('date','>=',from),where('date','<=',to))),grab(query(collection(db,'deposits'),where('closedDate','>=',from),where('closedDate','<=',to)))]);
+ ins.filter(d=>d.status!=='void'&&!d.carry).forEach(d=>add(d.date,d.no,'dxin:'+d.id,'Deposit received · '+(d.customerName||'')+' · '+d.method,[[payAcct(d.method),+d.amount,0],['2200',0,+d.amount]]));
+ outs.forEach(d=>{const a=+d.amount||0;
+  if(d.status==='refunded')add(d.closedDate,d.no,'dxout:'+d.id,'Deposit refunded · '+(d.customerName||''),[['2200',a,0],[payAcct(d.refundMethod||d.method),0,a]]);
+  if(d.status==='forfeited')add(d.closedDate,d.no,'dxff:'+d.id,'Deposit forfeited · '+(d.customerName||'')+(d.closeNote?' · '+d.closeNote:''),[['2200',a,0],['4050',0,a]]);});};}
+
+/* ---------- the client's profile ---------- */
+{const _cp=custProfile;custProfile=function(c){const h=_cp.apply(this,arguments);
+ const L=DXC[c.id];if(!L)dxFor(c.id).then(x=>{if(x.length&&TAB==='cust')render();});
+ const open=(L||[]).filter(dxOpen),past=(L||[]).filter(d=>!dxOpen(d)).slice(0,5);
+ if(L&&!L.length&&!open.length)return h;
+ const card='<div class="card dxcard"><div class="sec-h"><h3>'+ic('wallet',14)+' Booking deposits</h3><button class="btn sm" onclick="dxNew(\''+c.id+'\')">'+ic('plus',13)+'Record</button></div>'+
+  (!L?'<div class="skel" style="width:50%"></div>':
+   (open.length?open.map(d=>'<div class="dxline"><div><b>'+rm(d.amount)+'</b> · '+esc(d.no)+' · paid '+dshort(d.date)+'<div class="dxtags">'+dxStTag(d)+(d.verified?'':'<span class="pill r">check the bank</span>')+'</div></div><button class="iconbtn sm" onclick="dxView(\''+d.id+'\')">'+ic('dots',15)+'</button></div>').join(''):'<p class="tiny muted" style="margin:0">No deposit waiting.</p>')+
+   (past.length?'<details style="margin-top:8px"><summary class="tiny">Earlier</summary>'+past.map(d=>'<div class="dxline"><div>'+rm(d.amount)+' · '+esc(d.no)+' · '+dshort(d.date)+' <span class="pill">'+(DX_ST[d.status]||[d.status])[0]+(d.invoiceNo?' · '+esc(d.invoiceNo):'')+'</span></div><button class="iconbtn sm" onclick="dxView(\''+d.id+'\')">'+ic('dots',15)+'</button></div>').join('')+'</details>':''))+'</div>';
+ const i=h.indexOf('<div class="card clcard">');return i<0?card+h:h.slice(0,i)+card+h.slice(i);};}
+
+/* ---------- settings ---------- */
+{const _w=stgWrap;stgWrap=function(html){if(!boss())return _w.call(this,html);const C=dxCfg();
+ const card='<div class="card"><div class="sec-h"><h2>'+ic('wallet',16)+' Booking deposits</h2></div>'+
+  '<p class="tiny muted" style="margin-top:0">For deposits paid ahead on WhatsApp, before a date is chosen (Bookings → Deposits held).</p>'+
+  '<div class="grid g2"><div><label>Valid for (days)</label><input class="f" id="dxs-v" type="number" min="7" max="730" value="'+(+C.valid||90)+'"></div>'+
+   '<div><label>Quick amounts (RM)</label><input class="f" id="dxs-a" value="'+esc((C.amts||[]).join(', '))+'" placeholder="30, 50, 100"></div></div>'+
+  '<label>If the client does not come</label><select class="f" id="dxs-p">'+Object.entries(DX_POL).map(([k,v])=>'<option value="'+k+'"'+(C.policy===k?' selected':'')+'>'+esc(v.en)+'</option>').join('')+'</select>'+
+  '<label>Bank details for the WhatsApp message</label><textarea class="f" id="dxs-b" rows="3" maxlength="300" placeholder="Maybank · 5123 4567 8901 · RS Beauty Solution">'+esc(C.bank||'')+'</textarea>'+
+  '<label>Extra line on the receipt <small class="muted">(optional)</small></label><input class="f" id="dxs-t" maxlength="200" value="'+esc(C.terms||'')+'">'+
+  '<button class="btn sm" style="margin-top:10px" onclick="dxCfgSave()">'+ic('check',13)+'Save</button></div>';
+ return _w.call(this,html+card);};}
+window.dxCfgSave=async()=>{const v={valid:Math.max(7,Math.min(730,+$('#dxs-v').value||90)),policy:$('#dxs-p').value,bank:String($('#dxs-b').value||'').trim().slice(0,300),terms:String($('#dxs-t').value||'').trim().slice(0,200),
+ amts:String($('#dxs-a').value||'').split(/[,\s]+/).map(Number).filter(x=>x>0&&x<100000).slice(0,5)};
+ try{await setDoc(doc(db,'meta','settings'),{depCfg:v},{merge:true});D.meta.depCfg=v;await audit('Booking deposit settings',v.valid+' days · '+v.policy);toast('Saved');render();}catch(e){toast(friendly(e));}};
+STG_DESC.push([/^Booking deposits/,'Deposits paid ahead on WhatsApp: validity, policy, bank details']);
+{const g=STG_GROUPS.find(x=>x.k==='book');if(g)g.m=/^(Online booking|Booking rules|Packages|Booking deposits)/;}
 
 </script>
