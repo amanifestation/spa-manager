@@ -4074,6 +4074,10 @@ html.alm .smpbody b{font-family:var(--serif);font-size:16px}
 html.alm .smpbody small{color:var(--ink-2);font-size:13px}
 html.alm .smpacts .btn{background:var(--ink);color:#FCFAF7;border-color:var(--ink)}
 html.alm .smpacts .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+
+/* 31e · deposits counted on the day they are paid */
+.dxnote{margin:4px 0 10px;line-height:1.45}.dxnote svg{vertical-align:-2px;margin-right:3px}
+.dxrpnote{padding:12px 14px}.dxrpnote svg{vertical-align:-2px}
 </style>
 <div id="splash" class="spl" role="status" aria-live="polite"><div class="spl-in">
  <div class="spl-mark"><span class="spl-ring"></span><span class="spl-ring"></span><img id="spl-logo" alt="" hidden><b id="spl-ini">S</b></div>
@@ -4372,7 +4376,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-11-28a';
+const BUILD='2026-12-01a';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -4890,8 +4894,7 @@ function vHome(){
  const upcoming=onDay(today()).filter(a=>['booked','confirm','in'].includes(a.status)&&
   new Date(a.start)>=new Date()).slice(0,4);
  const last7=[...Array(7)].map((_,i)=>{const d=ymd(addDays(new Date(),-(6-i)));
-  return{d,v:SALES.filter(s=>s.date===d&&!s.voided&&s.branchId===ME.branchId)
-   .reduce((a,s)=>a+s.total,0)};});
+  return{d,v:dayFigures(d).revenue};});
  const mx=Math.max(...last7.map(x=>x.v),1);
  const ptsToday=LOYLEDGER.filter(l=>l.date===today()&&l.points>0)
   .reduce((a,l)=>a+l.points,0);
@@ -4972,7 +4975,7 @@ function vHome(){
  /* ---- figures ---- */
  if(can('pos')){
   h+='<div class="grid g3" style="margin-bottom:12px">'+
-   kpi('Average bill',rm(f.bills?f.revenue/f.bills:0),f.bills+' today','chart')+
+   kpi('Average bill',rm(f.bills?(f.billTotal??f.revenue)/f.bills:0),f.bills+' today','chart')+
    kpi('Cash in drawer',SHIFT?rm(expectedCash(f)):'—',SHIFT?'expected':'day not opened','wallet')+
    (loy().on?kpi('Points issued',ptsToday,'today','award'):
     kpi('Deposits held',rm(f.deposits),'on bookings','card'))+'</div>';
@@ -12765,7 +12768,7 @@ function dailyReportBody(d,shift,src){
  '<div class="rkpis">'+
   '<div><span>Takings</span><b>'+money(f.revenue)+'</b></div>'+
   '<div><span>Bills</span><b>'+f.bills+'</b></div>'+
-  '<div><span>Average bill</span><b>'+money(f.bills?f.revenue/f.bills:0)+'</b></div>'+
+  '<div><span>Average bill</span><b>'+money(f.bills?(f.billTotal??f.revenue)/f.bills:0)+'</b></div>'+
   '<div><span>Showed up</span><b>'+f.showed+' / '+f.booked+'</b></div>'+
   '<div><span>No-shows</span><b>'+f.noShow+'</b></div>'+
  '</div>'+
@@ -35290,7 +35293,7 @@ function rpTeam(X){const comm={};
   (L.map(x=>'<tr><td><b>'+esc(x.name)+'</b><div class="rpbar sm"><i style="width:'+((x.svc+x.prod)/mx*100).toFixed(1)+'%"></i></div></td><td class="num">'+rm(x.svc)+'</td><td class="num">'+rm(x.prod)+'</td><td class="num">'+x.n.size+'</td><td class="num">'+rm(x.c)+'</td><td class="num">'+rm(x.ho||0)+
    (x.hs?'<div class="tiny muted">'+x.hs+' session'+(x.hs>1?'s':'')+'</div>':'')+'</td><td class="num"><b>'+rm(x.c+(x.ho||0))+'</b></td></tr>').join('')||'<tr><td colspan="7" class="muted">No sales in this period.</td></tr>')+'</table></div>';}
 function rpBranches(f,t){if(D.branches.length<2)return '';
- const row=b=>{const x=RPD.sales.filter(s=>!s.voided&&s.date>=f&&s.date<=t&&(s.branchId||ME.branchId)===b.id),r=x.reduce((a,s)=>a+(+s.total||0),0);return '<tr><td>'+esc(b.name)+'</td><td class="num">'+rm(r)+'</td><td class="num">'+x.length+'</td><td class="num">'+rm(x.length?r/x.length:0)+'</td></tr>';};
+ const row=b=>{const x=RPD.sales.filter(s=>!s.voided&&s.date>=f&&s.date<=t&&(s.branchId||ME.branchId)===b.id),r=x.reduce((a,s)=>a+(+s.total||0),0);return '<tr><td>'+esc(b.name)+'</td><td class="num">'+rm(r+dxSalesAdj(f,t,b.id,x))+'</td><td class="num">'+x.length+'</td><td class="num">'+rm(x.length?r/x.length:0)+'</td></tr>';};
  return '<div class="card rpcard"><h3>'+ic('home',15)+' Branches</h3><div class="scroll"><table><tr><th>Branch</th><th class="num">Sales</th><th class="num">Bills</th><th class="num">Average</th></tr>'+D.branches.map(row).join('')+'</table></div></div>';}
 
 vRep=function(){
@@ -35308,7 +35311,7 @@ vRep=function(){
  if(!RPD||RPD.lo>lo||RPD.hi<hi){rpLoad();return bar+'<div class="card"><div class="empty"><div class="spin"></div><div style="margin-top:8px">Loading the bills…</div></div></div>';}
  if(!RPBUSY&&RPD.at&&Date.now()-RPD.at>120000)setTimeout(()=>rpLoad(true),0);   /* fresh bills when coming back to the screen */
  const X=rpCalc(f,t),Y=rpCalc(cf,ct);REPSALES=RPD.sales.filter(s=>s.date>=f&&s.date<=t);
- const n=X.bills.length,avg=n?X.sales/n:0,pn=Y.bills.length,pavg=pn?Y.sales/pn:0;
+ const n=X.bills.length,avg=n?(X.billTot??X.sales)/n:0,pn=Y.bills.length,pavg=pn?(Y.billTot??Y.sales)/pn:0;
  let h=bar+(RPERR?'<div class="warnbox">'+ic('alert',13)+' '+esc(RPERR)+'</div>':'');
  h+='<div class="rptiles">'+rpTile('Sales',rm(X.sales),'vs '+rm(Y.sales),rpDelta(X.sales,Y.sales),'chart')+rpTile('Collection',rpRm(X.coll-X.refund),X.refund?'after '+rm(X.refund)+' refunds':'vs '+rpRm(Y.coll-Y.refund),rpDelta(X.coll-X.refund,Y.coll-Y.refund),'wallet')+
   rpTile('Bills',n,'vs '+pn,rpDelta(n,pn),'receipt')+rpTile('Average bill',rm(avg),'vs '+rm(pavg),rpDelta(avg,pavg),'tag')+
@@ -37207,5 +37210,143 @@ window.dxCfgSave=async()=>{const v={valid:Math.max(7,Math.min(730,+$('#dxs-v').v
  try{await setDoc(doc(db,'meta','settings'),{depCfg:v},{merge:true});D.meta.depCfg=v;await audit('Booking deposit settings',v.valid+' days · '+v.policy);toast('Saved');render();}catch(e){toast(friendly(e));}};
 STG_DESC.push([/^Booking deposits/,'Deposits paid ahead on WhatsApp: validity, policy, bank details']);
 {const g=STG_GROUPS.find(x=>x.k==='book');if(g)g.m=/^(Online booking|Booking rules|Packages|Booking deposits)/;}
+
+
+/* ============ 31e · booking deposits count as sales & collection on the day they are paid ============
+   The owner's rule: a deposit is takings on the day the money arrives, not on the day of the treatment.
+   So in every management figure (home, the Day, the daily report, Cash up, Reports, the dashboard's
+   "cash in"):
+     · the day the deposit is paid  → it is added to sales and to collection ("Deposit · <how paid>")
+     · the day it comes off a bill  → that part of the bill is taken out of sales and collection, so it
+                                      is never counted twice ("Paid from earlier deposits")
+     · the day it is refunded       → shown as a refund (money out)
+     · forfeited                    → nothing more: it was counted when it was paid
+   Nothing is stored differently, so every record from before this update follows the same rule at once —
+   the 31d deposits and the older deposits taken on a booking (in the wizard, at the desk or online).
+   The accounts (Finance: P&L, Balance Sheet, SST) keep the accounting rule — a deposit is owed to the client
+   until the treatment is done — because that is what the law and the auditor expect. */
+let DXM=null,DXMBUSY=false;
+const dxIsDep=p=>/deposit/i.test(String((p&&p.method)||''));
+const DXACC={'1000':'Cash','1010':'Bank transfer','1020':'Card / e-wallet'};
+function dxLocal(iso){if(!iso)return '';if(/^\d{4}-\d{2}-\d{2}$/.test(String(iso)))return String(iso);const d=new Date(iso);return isNaN(d)?String(iso).slice(0,10):ymd(d);}
+function dxMEvents(dep,ap){const E=[],acc=(typeof depAcct==='function'?depAcct():'1010')||'1010';
+ dep.forEach(d=>{if(d.status==='void')return;const a=r2(+d.amount||0);if(!(a>0))return;
+  const base={cid:d.customerId||'',cl:d.customerName||'',no:d.no||'',br:d.branchId||'',src:'dx',ref:d.id};
+  if(!d.carry&&d.date)E.push({...base,k:'in',date:d.date,a,m:d.method||'Transfer',label:'Deposit · '+(d.method||'Transfer'),cash:isCashMethod(d.method||''),at:d.at||'',id:'dx:'+d.id});
+  if(d.status==='refunded'&&d.closedDate)E.push({...base,k:'out',date:d.closedDate,a,m:d.refundMethod||d.method||'',label:'Deposit refunded',cash:isCashMethod(d.refundMethod||''),at:'',id:'dxr:'+d.id});});
+ ap.forEach(x=>{const a=r2(+x.deposit||0);if(!(a>0)||x.depositId)return;const date=dxLocal(x.depPaidAt||x.createdAt);if(!date)return;
+  const how=x.depMethod||(x.depOnline||x.paidOnline?'Online payment':DXACC[acc]||'Bank transfer');
+  E.push({k:'in',date,a,m:how,label:'Deposit · '+how,cash:x.depMethod?isCashMethod(x.depMethod):acc==='1000'&&!x.depOnline&&!x.paidOnline,at:x.depPaidAt||x.createdAt||'',
+   cid:x.customerId||'',cl:x.customerName||'',no:x.webRef||(x.serviceName?'Booking · '+x.serviceName:'Booking'),br:x.branchId||'',src:'ap',ref:x.id,id:'ap:'+x.id,appt:x.start||x.date||''});});
+ return E;}
+async function dxMLoad(force){
+ if(DXMBUSY)return;if(!force&&DXM&&Date.now()-DXM.at<600000)return;DXMBUSY=true;
+ try{const [a,b]=await Promise.all([getDocs(collection(db,'deposits')).catch(e=>{console.warn('deposits (figures)',e);return {docs:[]};}),
+   getDocs(query(collection(db,'appointments'),where('deposit','>',0))).catch(e=>{console.warn('booking deposits (figures)',e);return {docs:[]};})]);
+  DXM={at:Date.now(),ev:dxMEvents(a.docs.map(d=>({id:d.id,...d.data()})),b.docs.map(d=>({id:d.id,...d.data()})))};}
+ catch(e){console.warn('dxm',e);DXM=DXM||{at:Date.now(),ev:[]};}
+ finally{DXMBUSY=false;}
+ try{if(!document.querySelector('#modal .sheet'))render();}catch(e){}}
+/* the deposit money events between two dates (inclusive), for the branches the caller counts */
+function dxEv(f,t,brOk){if(!DXM){dxMLoad();return [];}if(Date.now()-DXM.at>600000)setTimeout(()=>dxMLoad(),0);
+ const ok=brOk||(b=>(b||ME.branchId)===ME.branchId);return DXM.ev.filter(e=>e.date>=f&&e.date<=t&&ok(e.br||ME.branchId));}
+/* anything that changes a deposit refreshes the figures */
+{const _a=audit;audit=async function(action,detail){const r=await _a.apply(this,arguments);try{if(/deposit/i.test(String(action||''))&&DXM)setTimeout(()=>dxMLoad(true),300);}catch(e){}return r;};}
+{const _t=dxTouch;dxTouch=function(){const r=_t.apply(this,arguments);if(DXM)setTimeout(()=>dxMLoad(true),300);return r;};}
+
+/* ---------- one day: home, the Day, the daily report, Cash up ---------- */
+{const _df=dayFigures;dayFigures=function(d,src){const f=_df.apply(this,arguments);d=d||today();
+ const SS=src?src.sales:SALES,br=ME.branchId;let used=0,usedB=0;
+ SS.forEach(s=>{if(s.voided||s.branchId!==br)return;(s.payments||[]).forEach(p=>{if(!dxIsDep(p))return;const a=+p.amount||0;
+  if((p.date||s.date)===d){used+=a;f.byMethod[p.method]=r2((f.byMethod[p.method]||0)-a);if(Math.abs(f.byMethod[p.method])<0.005)delete f.byMethod[p.method];if(s.date!==d)f.instalments=r2(f.instalments-a);}
+  if(s.date===d)usedB+=a;});});
+ const E=dxEv(d,d);let din=0,dout=0;
+ E.forEach(e=>{if(e.k==='in'){din+=e.a;f.byMethod[e.label]=r2((f.byMethod[e.label]||0)+e.a);if(e.cash)f.cash=r2(f.cash+e.a);}else dout+=e.a;});
+ f.billTotal=r2(f.revenue);f.depIn=r2(din);f.depOut=r2(dout);f.depUsed=r2(used);f.depUsedBills=r2(usedB);f.depEv=E;
+ f.collected=r2(f.collected-used+din);f.revenue=r2(f.revenue-usedB+din);
+ return f;};}
+
+/* the Day screen: say what happened to the deposits */
+function dxDayRows(f,cls){return (f.depUsed?'<tr><td class="muted">Paid from earlier deposits <small>— counted on the day they were paid</small></td><td class="'+cls+' muted">'+rm(f.depUsed)+'</td></tr>':'')+
+ (f.depOut?'<tr><td class="muted">Deposits refunded</td><td class="'+cls+'" style="color:var(--rose)">−'+rm(f.depOut)+'</td></tr>':'');}
+function dxDayNote(f){if(!f.depIn&&!f.depUsedBills)return '';
+ return '<p class="tiny muted dxnote">'+ic('wallet',12)+' Takings include '+(f.depIn?'<b>'+rm(f.depIn)+'</b> in booking deposits received today':'no deposits received today')+
+  (f.depUsedBills?', and leave out <b>'+rm(f.depUsedBills)+'</b> of today\'s bills that was paid from earlier deposits':'')+'.</p>';}
+{const _ss=shiftSummary;shiftSummary=function(f){let h=_ss.apply(this,arguments);
+ h=h.replace('<td class="muted">Deposits on bookings</td>','<td class="muted">Deposits on today\'s bookings <small>— paid earlier, not counted again</small></td>');
+ const rows=dxDayRows(f,'num');if(rows)h=h.replace('<tr><td><b>Collected today</b>',rows+'<tr><td><b>Collected today</b>');
+ const note=dxDayNote(f);if(note){const k=h.indexOf('Where it came from</h3>');if(k>0){const s=h.lastIndexOf('<h3',k);if(s>0)h=h.slice(0,s)+note+h.slice(s);}}
+ return h;};}
+/* the printed daily summary */
+{const _b=dailyReportBody;dailyReportBody=function(d,shift,src){let h=_b.apply(this,arguments);const f=dayFiguresFor(d,src);
+ h=h.replace('<tr><td>Deposits held on bookings</td>','<tr><td>Deposits on this day\'s bookings (paid earlier, not counted again)</td>');
+ if(f.depIn||f.depUsedBills){const rows=(f.depIn?'<tr><td>Booking deposits received</td><td class="n">'+rm(f.depIn)+'</td><td class="n">'+(f.revenue?Math.round(f.depIn/f.revenue*100):0)+'%</td></tr>':'')+
+   (f.depUsedBills?'<tr><td>Less: paid from earlier deposits</td><td class="n">('+rm(f.depUsedBills)+')</td><td class="n">—</td></tr>':'');
+  h=h.replace('<tr class="rtot2"><td>Total takings</td>',rows+'<tr class="rtot2"><td>Total takings</td>');}
+ if(f.depUsed||f.depOut){const rows=(f.depUsed?'<tr><td>Paid from earlier deposits (counted on the day they were paid)</td><td class="n">'+rm(f.depUsed)+'</td><td class="n">—</td></tr>':'')+
+   (f.depOut?'<tr><td>Deposits refunded</td><td class="n rbad">('+rm(f.depOut)+')</td><td class="n">—</td></tr>':'');
+  h=h.replace('<tr class="rtot2"><td>Collected today</td>',rows+'<tr class="rtot2"><td>Collected today</td>');}
+ return h;};}
+/* Cash up: money actually taken today */
+window.cashUp=()=>{const t=today(),f=dayFigures(t);
+ modal('Cash up · '+dstr(t),'<div class="card"><table>'+
+  (Object.keys(f.byMethod).length?Object.keys(f.byMethod).map(m=>'<tr><td>'+esc(m)+'</td><td class="num">'+rm(f.byMethod[m])+'</td></tr>').join(''):'<tr><td class="muted">Nothing taken yet</td><td></td></tr>')+
+  dxDayRows(f,'num')+
+  '<tr><td><b>Total collected</b></td><td class="num"><b>'+rm(f.collected)+'</b></td></tr>'+
+  '<tr><td>Sales</td><td class="num">'+rm(f.revenue)+'</td></tr>'+
+  '<tr><td>Bills</td><td class="num">'+f.bills+'</td></tr>'+
+  '<tr><td>Average bill</td><td class="num">'+rm(f.bills?f.billTotal/f.bills:0)+'</td></tr></table>'+dxDayNote(f)+
+  '<button class="btn noprint" style="width:100%;justify-content:center;margin-top:10px" onclick="window.print()">'+ic('print',16)+'Print / save PDF</button></div>');};
+
+/* ---------- Reports ---------- */
+{const _c=rpCalc;rpCalc=function(f,t){const X=_c(f,t);X.billTot=X.sales;X.depIn=0;X.depUsed=0;X.depUsedSales=0;X.depOut=0;
+ const day=d=>X.daily[d]=X.daily[d]||{by:{},tot:0,ref:0,n:new Set()},z=v=>Math.abs(v)<0.005;
+ RPD.sales.forEach(s=>{if(s.voided||!rpBrOk(s.branchId))return;(s.payments||[]).forEach(p=>{if(!dxIsDep(p))return;const a=+p.amount||0;if(!a)return;const m=p.method||'Other',d=String(p.date||s.date||'').slice(0,10);
+  if(d>=f&&d<=t){X.coll-=a;X.collBy[m]=(X.collBy[m]||0)-a;if(z(X.collBy[m]))delete X.collBy[m];X.catAmt[rpCatOf(s)]-=a;const D0=day(d);D0.by[m]=(D0.by[m]||0)-a;if(z(D0.by[m]))delete D0.by[m];D0.tot-=a;X.depUsed+=a;}
+  if(s.date>=f&&s.date<=t){X.sales-=a;X.catSales[rpCatOf(s)]-=a;X.depUsedSales+=a;}});});
+ X.pays=X.pays.filter(p=>!/deposit/i.test(p.m));
+ dxEv(f,t,rpBrOk).forEach(e=>{const D0=day(e.date);
+  if(e.k==='in'){const m=e.label,c=rpCatOf({customerId:e.cid,date:e.date,id:e.id,items:[]});X.coll+=e.a;X.collBy[m]=(X.collBy[m]||0)+e.a;X.catAmt[c]+=e.a;X.sales+=e.a;X.catSales[c]+=e.a;
+   D0.by[m]=(D0.by[m]||0)+e.a;D0.tot+=e.a;X.depIn+=e.a;X.pays.push({d:e.date,at:e.at||'',inv:e.no||'',cl:e.cl||'—',m,a:e.a,id:e.id,late:false});}
+  else{X.refund+=e.a;D0.ref+=e.a;X.depOut+=e.a;}});
+ Object.keys(X.daily).forEach(d=>{const r=X.daily[d];if(z(r.tot)&&!r.ref&&!Object.keys(r.by).length&&!r.n.size)delete X.daily[d];});
+ ['coll','sales','depIn','depUsed','depUsedSales','depOut','refund'].forEach(k=>X[k]=r2(X[k]));
+ return X;};}
+{const _s=rpSeries;rpSeries=function(f,t,g,metric){const B=_s.apply(this,arguments);if(metric!=='sales'&&metric!=='coll')return B;
+ const idx=(d,at)=>{if(g==='h'){const h=at?new Date(at).getHours():12;return h;}if(g==='d')return rpDays(f,d)-1;if(g==='w')return Math.floor((rpDays(f,d)-1)/7);return B.findIndex(b=>b.m===d.slice(0,7));};
+ RPD.sales.forEach(s=>{if(s.voided||!rpBrOk(s.branchId))return;(s.payments||[]).forEach(p=>{if(!dxIsDep(p))return;const a=+p.amount||0;
+  if(metric==='coll'){const d=String(p.date||s.date||'').slice(0,10);if(d<f||d>t)return;const i=idx(d,p.at||s.at);if(B[i])B[i].v-=a;}
+  else{if(s.date<f||s.date>t)return;const i=idx(s.date,s.at);if(B[i])B[i].v-=a;}});});
+ dxEv(f,t,rpBrOk).forEach(e=>{if(e.k!=='in')return;const i=idx(e.date,e.at);if(B[i])B[i].v+=e.a;});
+ B.forEach(b=>{b.v=r2(b.v);});return B;};}
+/* a branch's sales in the Branches table */
+function dxSalesAdj(f,t,bid,bills){let v=0;bills.forEach(s=>(s.payments||[]).forEach(p=>{if(dxIsDep(p))v-=+p.amount||0;}));
+ dxEv(f,t,b=>(b||ME.branchId)===bid).forEach(e=>{if(e.k==='in')v+=e.a;});return r2(v);}
+{const _v=vRep;vRep=function(){let h=_v.apply(this,arguments);if(!RPD||typeof h!=='string')return h;
+ const [f,t]=rpRange();if(h.indexOf('class="rptiles"')<0)return h;const X=rpCalc(f,t);if(!X.depIn&&!X.depUsedSales&&!X.depOut&&!X.depUsed)return h;
+ const note='<div class="card rpcard dxrpnote"><p class="tiny" style="margin:0">'+ic('wallet',13)+' <b>Booking deposits count on the day they are paid.</b> '+
+  'This period: <b>'+rm(X.depIn)+'</b> received'+(X.depUsedSales?' · <b>'+rm(X.depUsedSales)+'</b> of bills paid from earlier deposits, not counted again':'')+(X.depOut?' · <b>'+rm(X.depOut)+'</b> refunded':'')+
+  '. Average bill is worked out on the bills alone. The accounts in Finance still treat a deposit as owed to the client until the treatment is done.</p></div>';
+ const k=h.indexOf('<div class="card rpcard"><div class="spread rpch">');return k>0?h.slice(0,k)+note+h.slice(k):h;};}
+/* a deposit line in the day-by-day list opens its details */
+{const _r=window.showReceipt;window.showReceipt=function(id){if(/^(dx|dxr|ap):/.test(String(id||''))){dxEvShow(String(id));return;}return _r.apply(this,arguments);};}
+function dxEvShow(id){const e=((DXM||{}).ev||[]).find(x=>x.id===id);if(!e){toast('Deposit not found');return;}
+ modal(e.k==='in'?'Booking deposit received':'Deposit refunded','<div class="card"><table>'+
+  [['Client',esc(e.cl||'—')],['Receipt / booking',esc(e.no||'—')],['Amount',rm(e.a)],[e.k==='in'?'Paid by':'Refunded by',esc(e.m||'—')],['Date',dstr(e.date)],
+   ...(e.appt?[['For the booking on',dstr(e.appt)]]:[])].map(r=>'<tr><td class="muted">'+r[0]+'</td><td class="num">'+r[1]+'</td></tr>').join('')+'</table>'+
+  '<p class="tiny muted" style="margin:10px 0 0">'+(e.k==='in'?'Counted in sales and collection on this day. When it comes off a bill, that part of the bill is not counted again.':'Shown as a refund on this day.')+'</p>'+
+  (e.src==='dx'&&typeof dxView==='function'?'<button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" onclick="dxEvOpen(\''+e.ref+'\')">'+ic('wallet',14)+'Open the deposit</button>':'')+'</div>');}
+window.dxEvOpen=async id=>{try{if(typeof dxLoad==='function')await dxLoad(true);}catch(e){}closeModal();
+ const ok=(DX||[]).some(d=>d.id===id)||Object.values(DXC||{}).flat().some(d=>d.id===id);
+ if(!ok){try{const r=await getDoc(doc(db,'deposits',id));if(r.exists()){const d={id,...r.data()};await dxFor(d.customerId,true);}}catch(e){}}
+ try{dxView(id);}catch(e){toast('Open it from the client profile');}};
+
+/* ---------- the dashboard: "cash in" ---------- */
+if(typeof sdCash==='function'){const _sc=sdCash;sdCash=function(from,to){let c=_sc.apply(this,arguments);
+ SDL.sales.forEach(s=>{if(!sdBrOk(s.branchId))return;(s.payments||[]).forEach(p=>{if(!dxIsDep(p))return;const d=p.date||s.date;if(d>=from&&d<=to)c-=+p.amount||0;});});
+ dxEv(from,to,sdBrOk).forEach(e=>{if(e.k==='in')c+=e.a;});return r2(c);};}
+
+/* start loading as soon as the app is up, so the first screen already has the deposits */
+setTimeout(()=>{try{if(typeof UID!=='undefined'&&UID)dxMLoad();}catch(e){}},1500);
 
 </script>
