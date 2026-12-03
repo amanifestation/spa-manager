@@ -4078,6 +4078,74 @@ html.alm .smpacts .btn.ghost{background:var(--surface);color:var(--ink);border-c
 /* 31e · deposits counted on the day they are paid */
 .dxnote{margin:4px 0 10px;line-height:1.45}.dxnote svg{vertical-align:-2px;margin-right:3px}
 .dxrpnote{padding:12px 14px}.dxrpnote svg{vertical-align:-2px}
+
+/* 31f · KOL & influencers */
+.klhead .seg{margin:12px 0 0}.klseg button{display:inline-flex;align-items:center;gap:5px;justify-content:center}
+@media(max-width:560px){.klseg button span{font-size:11px}.klseg button svg{display:none}}
+.klkpis{margin:0 0 12px}
+.klst.mint{background:#d9f3ea;color:#1d6b55}.klst.sky{background:#dcecf7;color:#275a7d}.klst.yellow{background:#fbf1be;color:#7a6200}.klst.coral{background:#f9d9da;color:#9b2c33}.klst.sand{background:#f4e4d2;color:#7a5634}.klst.peach{background:#fbe0c2;color:#8a5018}
+.klrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;min-width:0}.klrow:last-child{border-bottom:0}
+.klrow>svg{flex:none;opacity:.5}.klrow:hover{background:rgba(0,0,0,.02)}
+.kldot{width:9px;height:9px;border-radius:50%;flex:none;background:#c9c2ba}.kldot.late,.kldot.pay{background:#e05a63}.kldot.sign,.kldot.draft{background:#e6b422}.kldot.over,.kldot.stats{background:#6f9fd8}
+.klava{--h:20;width:42px;height:42px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font:600 14px/1 var(--mono,ui-monospace,monospace);
+ background:hsl(var(--h) 70% 88%);color:hsl(var(--h) 45% 30%);border:1.5px solid currentColor}
+.klrow .klava{width:32px;height:32px;font-size:11px}
+.klgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:12px}
+.klcard{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);cursor:pointer;font:inherit;color:inherit;min-width:0;position:relative}
+.klcard:hover{border-color:var(--ink-3,#999)}.klcb{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.klcb small{color:var(--ink-3,#777);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kltags{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.kltags .pill{font-size:11px}
+.klstars{color:#e6a817;font-size:12px;letter-spacing:1px}.klstars i{font-style:normal;color:#ddd5cc}.klcard .klstars{position:absolute;top:10px;right:12px}
+.klprof .klph{display:flex;gap:12px;align-items:flex-start}.klprof .klava{width:56px;height:56px;font-size:18px}
+.klhandles{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.klh{font-size:12.5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none}.klh b{font-weight:600}
+.klacts{gap:6px;flex-wrap:wrap;margin-top:12px}
+.kltable{width:100%}.kltable td,.kltable th{vertical-align:top}
+.klsigst{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.klsigst span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:#f3eee8;display:inline-flex;gap:5px;align-items:center}.klsigst span.ok{background:#d9f3ea;color:#1d6b55}
+.kloffer{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.kloffer span{font-size:12.5px;padding:5px 10px;border-radius:10px;border:1px dashed var(--line)}
+.klbar{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:13px}.klbar .bar{height:8px;border-radius:9px;background:#eee7df;overflow:hidden}.klbar .bar i{display:block;height:100%;background:var(--coral,#de626a)}
+.klchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}.klchips button{font:inherit;font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;color:inherit}.klchips button.on{background:var(--ink,#2f2e2c);color:#fff;border-color:var(--ink,#2f2e2c)}
+.klhrow{display:grid;grid-template-columns:120px 1fr 110px auto;gap:6px;align-items:center;margin-bottom:6px}.klhrow .f{margin:0}
+@media(max-width:560px){.klhrow{grid-template-columns:1fr 1fr auto}.klhrow input:nth-child(2){grid-column:1/-1;grid-row:2}}
+.kdsec{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.kdsec:first-child{border-top:0;padding-top:0;margin-top:0}.kdsec h4{margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3,#777)}
+.kdline{display:grid;grid-template-columns:1fr 70px auto auto;gap:6px;align-items:center;margin-bottom:6px}.kdline .f{margin:0}
+.kddl{grid-template-columns:110px 1fr 60px 140px auto}.kddl .kdnote{grid-column:1/-2}
+@media(max-width:560px){.kddl{grid-template-columns:1fr 1fr}.kddl .kdnote{grid-column:1/-1}.kddl .iconbtn{grid-column:2;justify-self:end}}
+.kdseg{flex-wrap:wrap}.kdval{margin-top:12px;padding:10px 12px;border-radius:12px;background:#f6f1ea;font-size:13px}
+.klstats small{display:block;font-size:11px;color:var(--ink-3,#777)}.klstats .f{margin:2px 0 0}
+.klproof{max-width:100%;max-height:220px;border-radius:10px;margin-top:6px;border:1px solid var(--line)}
+.klccard p{line-height:1.6}.klcmini{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.klbar0{flex-direction:column;align-items:stretch}.klbar0 span{display:block}
+/* the agreement */
+.klov{position:fixed;inset:0;z-index:300;background:rgba(30,28,26,.55);overflow:auto;padding:14px 10px 40px;-webkit-overflow-scrolling:touch}
+.klovbar{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;justify-content:flex-end;max-width:820px;margin:0 auto 10px;padding:8px;border-radius:14px;background:rgba(252,250,247,.96);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.klovbar .seg{margin-right:auto}
+.klpaper{max-width:820px;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.2);padding:44px 52px}
+@media(max-width:640px){.klpaper{padding:22px 18px}}
+.kldoc{font-family:'EB Garamond',Georgia,'Times New Roman',serif;color:#1f1d1a;font-size:14.5px;line-height:1.55}
+.kldoc p,.kldoc li{margin:0 0 6px}.kldoc b{font-weight:600}
+.kldh{text-align:center;border-bottom:1.5px solid #1f1d1a;padding-bottom:12px;margin-bottom:16px}
+.kldbrand{font:600 11px/1.2 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#6d665e}
+.kldtitle{font:italic 600 26px/1.2 'Playfair Display',Georgia,serif;margin:6px 0 4px}.kldno{font:500 11.5px/1.3 'IBM Plex Mono',ui-monospace,monospace;color:#6d665e}
+.klparty{padding-left:20px;margin:0 0 12px}.klparty li{margin-bottom:6px}
+.kls{margin:14px 0 0}.kls h4{break-after:avoid}.kls li,.kldt tr{break-inside:avoid}.kls h4{font:600 12px/1.3 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.kls ol{list-style:none;padding:0;margin:0}.kls ol li{padding-left:34px;position:relative}.kln{position:absolute;left:0;top:0;font:500 12px/1.9 'IBM Plex Mono',ui-monospace,monospace;color:#6d665e}
+.kldt{width:100%;border-collapse:collapse;margin:6px 0 8px;font-size:13.5px}.kldt th,.kldt td{border:1px solid #cfc8bf;padding:5px 7px;text-align:left;vertical-align:top}.kldt th{background:#f4efe9;font-weight:600}.kldt .n{text-align:right;white-space:nowrap}
+.klsigs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px;break-inside:avoid}@media(max-width:560px){.klsigs{grid-template-columns:1fr}}
+.klsigh{font-size:13px;font-weight:600;margin-bottom:4px}.klsigimg{height:78px;border-bottom:1px solid #1f1d1a;display:flex;align-items:flex-end}.klsigimg img{max-height:74px;max-width:100%}
+.klsigl{font-size:13px;margin-top:6px;line-height:1.5}
+.kldfoot{margin-top:22px!important;font:500 10.5px/1.5 'IBM Plex Mono',ui-monospace,monospace;color:#8a837b;text-align:center}
+.klmini{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}.klmini .kldoc{font-size:13px}
+.klpub .klpaper{box-shadow:none;border:1px solid #e5dfd7;padding:18px 16px;max-height:60vh;overflow:auto;margin:10px 0 18px}
+.klpubw .fbbox{max-width:760px}
+body.klopen{overflow:hidden}
+@media print{body.klprint #root,body.klprint .veil,body.klprint .toast,body.klprint #albox,body.klprint .chfab{display:none!important}
+ body.klprint .klov{display:block!important;position:static!important;background:#fff!important;padding:0!important;overflow:visible!important}
+ body.klprint .klpaper{box-shadow:none;border-radius:0;padding:0;max-width:none}body.klprint{overflow:visible}
+ .kldoc{font-size:11.5pt}@page{margin:16mm 16mm 18mm}}
+html.alm .klcard{background:var(--surface,#FCFAF7);border:1.5px solid var(--ink,#2F2E2C);box-shadow:3px 3px 0 var(--ink,#2F2E2C)}
+html.alm .klcard:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink,#2F2E2C)}
+html.alm .klava{border-width:1.5px}
+html.alm .kdval{background:#F5F1ED;border:1.5px dashed #2F2E2C}
+html.alm [onclick*="go('kol')"]{--tc:#F9DCE7;--td:#D9577E}
 </style>
 <div id="splash" class="spl" role="status" aria-live="polite"><div class="spl-in">
  <div class="spl-mark"><span class="spl-ring"></span><span class="spl-ring"></span><img id="spl-logo" alt="" hidden><b id="spl-ini">S</b></div>
@@ -4376,7 +4444,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-01a';
+const BUILD='2026-12-03a';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -4769,7 +4837,7 @@ function render(){
     '</div></header>'+
    '<div class="wrap" id="app"></div>'+
   '</div>'+botNavHTML(allowed);
- const V={home:vHome,book:vBook,board:vBoard,cust:vCust,pkg:vPkg,pos:vPos,inv:vInv,rep:vRep,team:vTeam,cat:vCat,set:vSet,loy:vLoyalty,shift:vShift,prog:vProgram,lib:vLib,merit:vFeedback,crm:vCrm,demo:vDemo,hr:vHR,fin:vFin,promo:vPromo,sd:vSales,lp:vLanding,clin:vClin,seg:vSeg,me:vMe,games:vGames,skin:vSkinCam};
+ const V={home:vHome,book:vBook,board:vBoard,cust:vCust,pkg:vPkg,pos:vPos,inv:vInv,rep:vRep,team:vTeam,cat:vCat,set:vSet,loy:vLoyalty,shift:vShift,prog:vProgram,lib:vLib,merit:vFeedback,crm:vCrm,demo:vDemo,hr:vHR,fin:vFin,promo:vPromo,sd:vSales,lp:vLanding,clin:vClin,seg:vSeg,me:vMe,games:vGames,skin:vSkinCam,kol:vKol};
  try{$('#app').innerHTML=(V[TAB]||vHome)();}
  catch(e){$('#app').innerHTML='<div class="card"><h2>This screen hit an error</h2><p class="tiny dim">'+
   esc(e.message)+'</p><button class="btn" onclick="go(\'home\')">Back to overview</button></div>';console.error(e);}
@@ -11304,7 +11372,7 @@ window.checkout=async()=>{
    discount:cart.discount+v+pd,pointsUsed:cart.points||0,
    voucher:cart.voucher?cart.voucher.id:'',voucherKind:cart.voucher?(cart.voucher.kind||'campaign'):'',
    voucherAmt:r2(v),lineDiscTotal,sst,...(SX.rate?{sstBase:SX.base,sstRate:SX.rate}:{}),total,date:today(),at:new Date().toISOString(),
-   voided:false,payments:pays,createdBy:UID,invoiceNo,
+   voided:false,payments:pays,createdBy:UID,invoiceNo,...kolSaleX(cart),
    net:r2(net),paid,balance,status:balance>0?'partial':'paid',
    dueDate:balance>0?(cart.dueDate||''):'',tendered,change,
    lastPaidDate:paid>0?today():'',lastPaidAt:paid>0?nowIso:''});
@@ -13941,7 +14009,7 @@ window.render=render;
  }
  catch(e){setupScreen('Could not start Firebase: '+e.message);return;}
  pwaInit();
- {const q=new URLSearchParams(location.search);if(['fb','lead','pk','appt','book','job','jobs','offer','play','akaun','skin'].some(k=>q.has(k)))pubBrand();}
+ {const q=new URLSearchParams(location.search);if(['fb','lead','pk','appt','book','job','jobs','offer','play','akaun','skin','kol'].some(k=>q.has(k)))pubBrand();}
  /* a client opening their feedback link sees only the rating page, never the login */
  const fbq=new URLSearchParams(location.search).get('fb');
  if(fbq){feedbackPage(fbq.replace(/[^a-z0-9]/gi,'').slice(0,40));return;}
@@ -13950,6 +14018,7 @@ window.render=render;
  if(lq.has('lead')){leadFormPage(String(lq.get('lead')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40),lq.get('c')||'');return;}
  if(lq.has('akaun')){const t=String(lq.get('akaun')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,40);Promise.resolve().then(()=>akaunPage(t));return;}
  if(lq.has('skin')){const t=String(lq.get('skin')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,40);Promise.resolve().then(()=>skinSharePage(t));return;}
+ if(lq.has('kol')){const t=String(lq.get('kol')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,40);Promise.resolve().then(()=>kolSignPage(t));return;}
  if(lq.has('pk')){const t=String(lq.get('pk')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,40);Promise.resolve().then(()=>pkViewPage(t));return;}
  if(lq.has('appt')){apptLinkPage(String(lq.get('appt')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,40));return;}
  if(lq.has('job')){jobPage(String(lq.get('job')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,40),String(lq.get('s')||'').replace(/[^a-z]/g,'').slice(0,8));return;}
@@ -14798,7 +14867,7 @@ function smartList(){
     title:'Add '+rm(r2(+v.min-sub))+' more to use '+first+'\'s voucher',
     body:promoWorth(v)+' on bills from '+rm(v.min)+'.'+gapIdea(+v.min-sub),...gapAction(+v.min-sub)});
   });
-  D.vouchers.filter(v=>!isClientV(v)&&v.active!==false&&!v.serviceId&&(!v.expiry||v.expiry>=today())&&
+  D.vouchers.filter(v=>!isClientV(v)&&v.kind!=='kol'&&v.active!==false&&!v.serviceId&&(!v.expiry||v.expiry>=today())&&
    (!v.validFrom||v.validFrom<=today())&&!(v.cap&&(v.used||0)>=v.cap)).forEach(v=>{
    if(v.firstOnly&&c&&SALES.some(s=>s.customerId===c.id&&!s.voided))return;
    const gap=r2((+v.min||0)-sub);
@@ -37348,5 +37417,798 @@ if(typeof sdCash==='function'){const _sc=sdCash;sdCash=function(from,to){let c=_
 
 /* start loading as soon as the app is up, so the first screen already has the deposits */
 setTimeout(()=>{try{if(typeof UID!=='undefined'&&UID)dxMLoad();}catch(e){}},1500);
+
+
+/* ============ 31f · KOL & influencer collaborations ============
+   One place for every KOL: who they are, every deal with them, what we give (treatments, products,
+   a fee, commission, a code for their followers), what they owe us (the content), whether it went up,
+   how it did, what it cost and what it brought in — and the signed agreement behind it.
+   Ties into the rest of the app:
+     · Checkout  — the KOL's free treatments come off the bill against the deal (and are counted as its cost)
+     · Vouchers  — the KOL's code is a follower discount; every bill that uses it is credited to the KOL
+     · Clients   — a client can be marked as "came from" a KOL (also automatic from the code, the KOL's
+                   web-form link and an online booking made with the code)
+     · CRM       — each KOL gets a campaign with the same code, so leads from their bio link land in Leads
+     · Finance   — fees, commission and other payouts are expenses (account 6035), paid or still owed
+     · CP58      — a yearly statement of cash and non-cash incentives for the accountant
+   Data: kols (profile) · kolPrivate (IC, address, bank — owner/manager only) · kolDeals (the agreement)
+         kolPosts (each piece of content) · kolSign (the public signing link, deleted once imported) */
+let KOLS=null,KOLD=[],KOLC=[],KOLPV={},KOLBUSY=false,KOLEXP=null,KOLREV={},KOLUSE={},KOLHINT='',KOLPENDC=null;
+let KOLV={v:'over',id:'',deal:'',q:'',st:'live'};
+const KOL_ST={prospect:['Prospect','sand'],talk:['In talks','sky'],active:['Active','mint'],paused:['Paused','yellow'],ended:['Ended',''],blocked:['Do not work with','coral']};
+const KOL_PF={ig:['Instagram','https://instagram.com/'],tt:['TikTok','https://www.tiktok.com/@'],fb:['Facebook','https://facebook.com/'],yt:['YouTube','https://youtube.com/@'],th:['Threads','https://www.threads.net/@'],xhs:['Xiaohongshu',''],gg:['Google',''],other:['Other','']};
+const KOL_KIND={reel:['Reel / short video','Reel / video pendek'],post:['Feed post (photos)','Hantaran suapan (gambar)'],story:['Story set (3 frames)','Set Story (3 bingkai)'],
+ tiktok:['TikTok video','Video TikTok'],live:['Live session','Sesi Live'],review:['Google review','Ulasan Google'],ugc:['Raw video for our ads (UGC)','Video mentah untuk iklan kami (UGC)'],blog:['Blog / article','Blog / artikel'],other:['Other','Lain-lain']};
+const KOL_TYPE={barter:['Barter','Barter — rawatan sebagai ganti kandungan','Barter — treatments in exchange for content'],paid:['Paid','Berbayar — yuran untuk kandungan','Paid — a fee for content'],
+ aff:['Affiliate','Afiliasi — komisen atas jualan','Affiliate — commission on sales'],hybrid:['Hybrid','Hibrid — gabungan barter, yuran dan/atau komisen','Hybrid — a mix of treatments, fee and/or commission']};
+const KOL_DST={draft:['Draft',''],sent:['Waiting to be signed','yellow'],signed:['Signed — starts '+'',''],live:['Running','mint'],over:['Period ended — close it','peach'],done:['Completed','sky'],cancelled:['Cancelled','coral']};
+const KOL_PST={plan:['To do',''],draft:['Draft in','yellow'],ok:['Approved','sky'],live:['Posted','mint'],removed:['Taken down','coral']};
+const KOL_NICHE=['Skincare','Beauty','Lifestyle','Mom & family','Hijab & modest','Fashion','Food','Fitness','Student','Couple','Comedy','Other'];
+const KOL_CFG_DEF={keepDays:90,usageMonths:6,exclDays:30,exclArea:'Johor',reviewDays:3,revisions:2,payDays:14,noShowHrs:24,statsDays:7,window:90,lateDays:7,
+ mention:'',hashtags:'#LuunaSkinSpa',signer:'',signerTitle:'Pemilik / Owner',extra:''};
+const kolCfg=()=>({...KOL_CFG_DEF,...((D.meta||{}).kolCfg||{})});
+const kolOf=id=>(KOLS||[]).find(k=>k.id===id);
+const kolByCust=cid=>cid?(KOLS||[]).find(k=>k.customerId===cid&&k.stage!=='blocked'):null;
+const kolDealsOf=kid=>KOLD.filter(d=>d.kolId===kid).sort((a,b)=>String(b.start||'').localeCompare(String(a.start||'')));
+const kolDeal=id=>KOLD.find(d=>d.id===id);
+const kolFol=k=>(k&&k.handles||[]).reduce((a,h)=>a+(+h.f||0),0);
+const kolTier=f=>f>=1e6?'Mega':f>=1e5?'Macro':f>=5e4?'Mid-tier':f>=1e4?'Micro':f>=1e3?'Nano':'Starter';
+const kolNum=n=>{n=+n||0;return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'K':String(Math.round(n));};
+const kolMainH=k=>{const h=(k&&k.handles||[]).slice().sort((a,b)=>(+b.f||0)-(+a.f||0))[0];return h?(h.h.startsWith('@')?h.h:'@'+h.h):'';};
+const kolHUrl=h=>{const p=KOL_PF[h.p]||KOL_PF.other,x=String(h.h||'').replace(/^@/,'');return /^https?:/.test(h.h)?h.h:p[1]?p[1]+x:'';};
+const kolSigned=d=>!!(d&&d.sig&&d.sig.kol&&d.sig.biz);
+function kolDState(d){if(!d)return 'draft';if(d.status==='cancelled')return 'cancelled';if(d.status==='done')return 'done';
+ if(kolSigned(d)){const t=today();return d.start&&t<d.start?'signed':d.end&&t>d.end?'over':'live';}
+ return (d.sig&&(d.sig.kol||d.sig.biz))||d.signToken?'sent':'draft';}
+const kolStTag=d=>{const s=kolDState(d),v=KOL_DST[s]||[s,''];return '<span class="pill klst '+v[1]+'">'+(s==='signed'?'Signed · starts '+dshort(d.start):esc(v[0]))+'</span>';};
+const kolStageTag=k=>{const v=KOL_ST[k.stage]||KOL_ST.prospect;return '<span class="pill klst '+v[1]+'">'+esc(v[0])+'</span>';};
+const kolLive=d=>['live','signed'].includes(kolDState(d));
+function kolOfferVal(d){const o=(d&&d.offer)||{};
+ const tv=(o.svc||[]).reduce((a,s)=>a+(+s.qty||0)*(+s.price||0),0)+(+o.credit||0),pv=(o.prod||[]).reduce((a,p)=>a+(+p.qty||0)*(+p.price||0),0);
+ return {tv:r2(tv),pv:r2(pv),fee:r2(+o.fee||0),total:r2(tv+pv+(+o.fee||0))};}
+const kolSlots=d=>(d&&d.deliv||[]).flatMap(x=>Array.from({length:Math.max(1,+x.qty||1)},(_,i)=>({...x,n:i+1,key:d.id+'_'+x.id+'_'+(i+1)})));
+const kolPostOf=key=>KOLC.find(p=>p.id===key);
+function kolSlotSt(d,s){const p=kolPostOf(s.key);if(p&&p.status)return p.status==='live'||p.status==='removed'?p.status:(s.due&&s.due<today()?'late':p.status);return s.due&&s.due<today()?'late':'plan';}
+const kolSlotTag=st=>st==='late'?'<span class="pill klst coral">Late</span>':'<span class="pill klst '+((KOL_PST[st]||[])[1]||'')+'">'+esc((KOL_PST[st]||[st])[0])+'</span>';
+const kolCodeFrom=(k)=>{const base=String(kolMainH(k)||k.name||'KOL').replace(/^@/,'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)||'KOL';return base;};
+const kolWa=(ph,msg)=>{const p=String(ph||'').replace(/\D/g,'');return 'https://wa.me/'+(p?(p.startsWith('6')?'':'6')+p:'')+'?text='+encodeURIComponent(msg);};
+const kolTok=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%56]).join('');};
+const kolNow=()=>new Date().toISOString();
+const kolLog=(d,what)=>[...((d&&d.log)||[]).slice(-40),{at:kolNow(),by:UID,byName:ME.name||'',what}];
+
+async function kolLoad(force){
+ if(KOLBUSY)return;if(KOLS&&!force)return;KOLBUSY=true;
+ try{const g=async c=>{try{return (await getDocs(collection(db,c))).docs.map(d=>({id:d.id,...d.data()}));}catch(e){console.warn(c,e);return [];}};
+  const [a,b,c]=await Promise.all([g('kols'),g('kolDeals'),g('kolPosts')]);
+  KOLS=a.filter(k=>!k.deleted).sort((x,y)=>String(x.name||'').localeCompare(String(y.name||'')));KOLD=b.filter(d=>!d.deleted);KOLC=c;
+  if(boss()){const p=await g('kolPrivate');KOLPV={};p.forEach(x=>{KOLPV[x.id]=x;});}
+ }finally{KOLBUSY=false;}
+ try{if(['kol','pos','cust','home'].includes(TAB)&&!document.querySelector('#modal .sheet'))render();}catch(e){}}
+async function kolExpLoad(force){if(!boss()&&!isAcct())return [];if(KOLEXP&&!force)return KOLEXP;
+ try{KOLEXP=(await getDocs(query(collection(db,'expenses'),where('source','==','kol')))).docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.status!=='void');}catch(e){console.warn('kol expenses',e);KOLEXP=[];}
+ return KOLEXP;}
+/* treatments already taken under a deal (from the bills) */
+async function kolUseLoad(did,force){if(KOLUSE[did]&&!force)return KOLUSE[did];
+ try{const s=(await getDocs(query(collection(db,'sales'),where('kolDealId','==',did)))).docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x.voided);
+  const qty={};let credit=0,val=0;s.forEach(x=>{(x.kolItems||[]).forEach(i=>{if(i.credit)credit+=+i.value||0;else qty[i.id]=(qty[i.id]||0)+(+i.qty||0);});val+=+x.kolValue||0;});
+  KOLUSE[did]={at:Date.now(),sales:s,qty,credit:r2(credit),value:r2(val)};}
+ catch(e){console.warn('kol use',e);KOLUSE[did]={at:Date.now(),sales:[],qty:{},credit:0,value:0};}
+ return KOLUSE[did];}
+function kolLeft(d){const u=KOLUSE[d.id];if(!u)return null;const o=d.offer||{};
+ return {svc:(o.svc||[]).map(s=>({...s,left:Math.max(0,(+s.qty||0)-(u.qty[s.id]||0)),used:u.qty[s.id]||0})),credit:r2(Math.max(0,(+o.credit||0)-u.credit)),value:u.value};}
+
+/* ---------- what a KOL brought in: clients, leads and sales ---------- */
+const kolBase=s=>r2(Math.max(0,(+s.total||0)-(+s.sst||0)-(+s.refunded||0)));
+async function kolResLoad(kid,force){
+ if(KOLREV[kid]&&!force&&Date.now()-KOLREV[kid].at<300000)return KOLREV[kid];
+ const k=kolOf(kid);if(!k)return null;const codes=[...new Set([k.code,...kolDealsOf(kid).map(d=>d.code)].filter(Boolean).map(x=>String(x).toUpperCase()))];
+ const grab=async q=>{try{return (await getDocs(q)).docs.map(d=>({id:d.id,...d.data()}));}catch(e){console.warn('kol results',e);return [];}};
+ const [cl,leads,coded,barter]=await Promise.all([
+  grab(query(collection(db,'customers'),where('kolId','==',kid))),
+  codes.length?grab(query(collection(db,'leads'),where('campaign','in',codes.slice(0,10)))):[],
+  codes.length?grab(query(collection(db,'sales'),where('voucher','in',codes.slice(0,10)))):[],
+  grab(query(collection(db,'sales'),where('kolId','==',kid)))]);
+ const cmap={};cl.forEach(c=>{cmap[c.id]={id:c.id,name:c.name||'',from:c.kolAt||String(c.createdAt||'').slice(0,10),how:c.kolHow||'marked',created:String(c.createdAt||'').slice(0,10)};});
+ leads.filter(l=>l.customerId&&!cmap[l.customerId]).forEach(l=>{cmap[l.customerId]={id:l.customerId,name:l.name||'',from:String(l.createdAt||'').slice(0,10),how:'web form',created:''};});
+ delete cmap[k.customerId];
+ const ids=Object.keys(cmap);let sales=[];
+ for(let i=0;i<ids.length;i+=10){sales=sales.concat(await grab(query(collection(db,'sales'),where('customerId','in',ids.slice(i,i+10)))));}
+ const C=kolCfg(),win=+C.window||90,seen=new Set(),att=[];
+ sales.forEach(s=>{if(s.voided||s.kolId)return;const c=cmap[s.customerId];if(!c||!c.from)return;const lim=ymd(addDays(new Date(c.from+'T12:00:00'),win));
+  if(s.date>=c.from&&s.date<=lim&&!seen.has(s.id)){seen.add(s.id);att.push({...s,_why:'client'});}});
+ coded.forEach(s=>{if(s.voided||s.kolId||seen.has(s.id)||s.customerId===k.customerId)return;seen.add(s.id);att.push({...s,_why:'code'});});
+ att.sort((a,b)=>String(b.at||b.date).localeCompare(String(a.at||a.date)));
+ const first={};sales.concat(coded).filter(s=>!s.voided).forEach(s=>{if(!s.customerId)return;if(!first[s.customerId]||String(s.at)<String(first[s.customerId].at))first[s.customerId]=s;});
+ Object.values(cmap).forEach(c=>{const f=first[c.id];c.firstAt=f?f.date:'';c.isNew=!!f&&f.date>=c.from;});
+ coded.forEach(s=>{if(s.customerId&&!cmap[s.customerId]&&s.customerId!==k.customerId)cmap[s.customerId]={id:s.customerId,name:s.customerName||'',from:s.date,how:'code',firstAt:s.date,isNew:true};});
+ KOLREV[kid]={at:Date.now(),clients:Object.values(cmap),leads,sales:att,barter:barter.filter(s=>!s.voided),
+  rev:r2(att.reduce((a,s)=>a+kolBase(s),0)),barterVal:r2(barter.filter(s=>!s.voided).reduce((a,s)=>a+(+s.kolValue||0),0))};
+ return KOLREV[kid];}
+/* commission earned under one deal, from the results */
+function kolComm(d,R){const o=(d.offer||{}).comm||{};if(!R||!(+o.pct>0||+o.perNew>0))return {base:0,due:0,news:0,rows:[]};
+ const win=+o.window||+kolCfg().window||90,from=d.start||'0000',to=d.end||'9999',rows=[];
+ const cl={};R.clients.forEach(c=>{cl[c.id]=c;});
+ R.sales.forEach(s=>{const c=cl[s.customerId];let ok=false;
+  if(s._why==='code')ok=s.date>=from&&s.date<=to;
+  else if(c&&c.from>=from&&c.from<=to){const lim=ymd(addDays(new Date(c.from+'T12:00:00'),win));ok=s.date<=lim;}
+  if(ok)rows.push({s,base:kolBase(s)});});
+ const base=r2(rows.reduce((a,r)=>a+r.base,0));
+ const news=R.clients.filter(c=>c.isNew&&c.firstAt&&c.from>=from&&c.from<=to).length;
+ return {base,news,rows,due:r2(base*(+o.pct||0)/100+news*(+o.perNew||0))};}
+function kolPaid(did,kind){return r2((KOLEXP||[]).filter(x=>x.dealId===did&&(!kind||x.kolKind===kind)&&x.status==='paid').reduce((a,x)=>a+(+x.amount||0),0));}
+function kolOwed(did,kind){return r2((KOLEXP||[]).filter(x=>x.dealId===did&&(!kind||x.kolKind===kind)&&x.status==='unpaid').reduce((a,x)=>a+(+x.amount||0),0));}
+function kolCost(kid){const R=KOLREV[kid];const cash=r2((KOLEXP||[]).filter(x=>x.kolId===kid).reduce((a,x)=>a+(+x.amount||0),0));
+ return {cash,barter:R?R.barterVal:0,total:r2(cash+(R?R.barterVal:0))};}
+
+/* ---------- the agreement ---------- */
+function kolLongDate(x,L){if(!x)return '____________';const d=new Date(String(x).length===10?x+'T12:00:00':x);return isNaN(d)?esc(x):d.toLocaleDateString(L==='en'?'en-GB':'ms-MY',{day:'numeric',month:'long',year:'numeric'});}
+function kolBizAddr(){const b=D.meta.biz||{};return [b.address,[b.postcode,b.city].filter(Boolean).join(' '),b.state].filter(Boolean).join(', ');}
+function kolCodeWorth(o,L){const c=o.code||{};const w=c.type==='pct'?(+c.value||0)+'%':rm(+c.value||0);
+ return (L==='en'?w+' off':'diskaun '+w)+(+c.min>0?(L==='en'?' with a minimum spend of '+rm(c.min):' dengan belanja minimum '+rm(c.min)):'')+(c.first?(L==='en'?', for first-time clients only':', untuk klien kali pertama sahaja'):'');}
+function kolDocHTML(d,L,opt){opt=opt||{};const k=kolOf(d.kolId)||{name:d.kolName||''},pv=opt.pv||KOLPV[d.kolId]||{},C={...kolCfg(),...(d.cfg||{})},o=d.offer||{},t=d.terms||{},en=L==='en';
+ const T=(ms,e)=>en?e:ms,V=kolOfferVal(d),b=D.meta.biz||{};
+ const blank='____________________';
+ const kName=esc(pv.legalName||k.legalName||k.name||blank),kIc=esc(pv.ic||(d.sig&&d.sig.kol&&d.sig.kol.ic)||blank),kAddr=esc(pv.addr||blank);
+ const handles=(k.handles||[]).map(h=>esc((KOL_PF[h.p]||KOL_PF.other)[0])+' '+esc(h.h)).join(', ')||blank;
+ const sec=[];let n=0;const S=(h,items)=>{n++;sec.push({n,h,items:items.filter(Boolean)});return n;};
+ /* 1 · term */
+ S(T('Tempoh','Term'),[T('Perjanjian ini berkuat kuasa dari <b>'+kolLongDate(d.start,L)+'</b> hingga <b>'+kolLongDate(d.end,L)+'</b> ("Tempoh").','This agreement runs from <b>'+kolLongDate(d.start,L)+'</b> to <b>'+kolLongDate(d.end,L)+'</b> (the "Term").'),
+  T('Fasal berkaitan hak penggunaan kandungan, kerahsiaan, bayaran yang belum selesai dan data peribadi kekal berkuat kuasa selepas Tempoh tamat.','The clauses on content usage, confidentiality, outstanding payments and personal data continue after the Term ends.')]);
+ /* 2 · type */
+ S(T('Jenis kolaborasi','Type of collaboration'),[esc((KOL_TYPE[d.type]||KOL_TYPE.barter)[en?2:1])+'.'+(d.title?' '+T('Kempen','Campaign')+': <b>'+esc(d.title)+'</b>.':'')]);
+ /* 3 · what the company gives */
+ const offer=[];
+ if((o.svc||[]).length)offer.push(T('<b>Rawatan</b> yang diberi tanpa caj:','<b>Treatments</b> given free of charge:')+'<table class="kldt"><tr><th>'+T('Rawatan','Treatment')+'</th><th class="n">'+T('Sesi','Sessions')+'</th><th class="n">'+T('Nilai seunit','Value each')+'</th><th class="n">'+T('Jumlah','Total')+'</th></tr>'+
+  o.svc.map(s=>'<tr><td>'+esc(s.name)+'</td><td class="n">'+(+s.qty||0)+'</td><td class="n">'+rm(+s.price||0)+'</td><td class="n">'+rm((+s.qty||0)*(+s.price||0))+'</td></tr>').join('')+'</table>'+
+  T('Rawatan mesti diambil dalam Tempoh, tertakluk kepada slot temujanji dan kesesuaian kulit selepas konsultasi. Rawatan tidak boleh ditukar kepada wang tunai dan tidak boleh dipindahkan kepada orang lain.','Treatments must be taken within the Term, subject to appointment slots and skin suitability after consultation. They cannot be exchanged for cash or transferred to anyone else.'));
+ if(+o.credit>0)offer.push(T('<b>Kredit rawatan</b> bernilai <b>'+rm(o.credit)+'</b> untuk mana-mana rawatan, digunakan dalam Tempoh. Baki yang tidak digunakan terbatal pada akhir Tempoh.','A <b>treatment credit</b> worth <b>'+rm(o.credit)+'</b> for any treatment, to be used within the Term. Any unused balance lapses when the Term ends.'));
+ if((o.prod||[]).length)offer.push(T('<b>Produk</b>: ','<b>Products</b>: ')+o.prod.map(p=>esc(p.name)+' × '+(+p.qty||0)+' ('+rm((+p.qty||0)*(+p.price||0))+')').join('; ')+'.');
+ if(+o.fee>0){const when={after:T('100% selepas semua kandungan dalam Fasal 4 disiarkan','100% after all the content in clause 4 is posted'),split:T('50% selepas perjanjian ditandatangani dan 50% selepas semua kandungan disiarkan','50% when this agreement is signed and 50% after all the content is posted'),
+   before:T('100% selepas perjanjian ditandatangani','100% when this agreement is signed'),custom:esc(o.feeNote||'')}[o.feeWhen||'after'];
+  offer.push(T('<b>Yuran</b> sebanyak <b>'+rm(o.fee)+'</b>, dibayar '+when+'. Bayaran dibuat dalam '+C.payDays+' hari selepas KOL menghantar invois atau butiran bank berserta bukti siaran.','A <b>fee</b> of <b>'+rm(o.fee)+'</b>, paid '+when+'. Payment is made within '+C.payDays+' days of the KOL sending an invoice or bank details together with proof of posting.'));}
+ const cm=o.comm||{};
+ if(+cm.pct>0||+cm.perNew>0){const w=+cm.window||C.window;
+  offer.push(T('<b>Komisen</b>: ','<b>Commission</b>: ')+[+cm.pct>0?T(cm.pct+'% daripada nilai jualan bersih (tidak termasuk SST, dan selepas diskaun dan bayaran balik) daripada klien yang diperkenalkan oleh KOL, bagi jualan dalam tempoh '+w+' hari dari tarikh klien itu direkodkan sebagai rujukan KOL','<b>'+cm.pct+'%</b> of the net sales (excluding SST, after discounts and refunds) from clients the KOL introduces, for sales within '+w+' days of the client being recorded as the KOL\'s referral'):'',
+   +cm.perNew>0?T('RM'+(+cm.perNew).toFixed(2)+' bagi setiap klien baharu yang selesai membayar rawatan pertama','RM'+(+cm.perNew).toFixed(2)+' for each new client who pays for a first treatment'):''].filter(Boolean).join(T(', serta ',', plus '))+'. '+
+   T('Klien dikira sebagai rujukan KOL jika menggunakan kod <b>'+esc(k.code||'')+'</b>, mendaftar melalui pautan khas KOL, atau dinyatakan oleh klien semasa pendaftaran. Komisen dikira daripada rekod sistem Syarikat setiap bulan dan dibayar dalam '+C.payDays+' hari selepas akhir bulan.',
+    'A client counts as the KOL\'s referral if they use the code <b>'+esc(k.code||'')+'</b>, register through the KOL\'s own link, or name the KOL when registering. Commission is worked out monthly from the Company\'s system records and paid within '+C.payDays+' days of the month end.'));}
+ if(o.code&&o.code.on&&k.code)offer.push(T('<b>Kod untuk pengikut</b>: <b>'+esc(k.code)+'</b> — ','<b>Code for followers</b>: <b>'+esc(k.code)+'</b> — ')+kolCodeWorth(o,L)+T(', sah dari '+kolLongDate(d.start,L)+' hingga '+kolLongDate(o.code.until||d.end,L),', valid from '+kolLongDate(d.start,L)+' to '+kolLongDate(o.code.until||d.end,L))+(+o.code.cap>0?T(', terhad kepada '+o.code.cap+' penggunaan',', limited to '+o.code.cap+' uses'):'')+'. '+T('Syarikat berhak menolak penggunaan kod yang tidak mematuhi terma.','The Company may refuse a use of the code that does not meet its terms.'));
+ offer.push(T('Anggaran jumlah nilai tawaran: <b>'+rm(V.total)+'</b>','Estimated total value of the offer: <b>'+rm(V.total)+'</b>')+(V.tv||V.pv||V.fee?' ('+[V.tv?T('rawatan ','treatments ')+rm(V.tv):'',V.pv?T('produk ','products ')+rm(V.pv):'',V.fee?T('yuran ','fee ')+rm(V.fee):''].filter(Boolean).join(' + ')+')':'')+(+cm.pct>0||+cm.perNew>0?T(', tidak termasuk komisen yang bergantung kepada prestasi',', not counting commission, which depends on results'):'')+'.');
+ S(T('Apa yang Syarikat tawarkan','What the Company offers'),offer);
+ /* 4 · content */
+ const dl=(d.deliv||[]);
+ const s4=S(T('Kandungan yang perlu dihasilkan','Content to be produced'),[
+  dl.length?'<table class="kldt"><tr><th>#</th><th>'+T('Platform','Platform')+'</th><th>'+T('Jenis','Type')+'</th><th class="n">'+T('Bil.','Qty')+'</th><th>'+T('Siar sebelum','Post by')+'</th><th>'+T('Catatan','Notes')+'</th></tr>'+
+   dl.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc((KOL_PF[x.pf]||KOL_PF.other)[0])+'</td><td>'+esc((KOL_KIND[x.kind]||KOL_KIND.other)[en?0:1])+'</td><td class="n">'+(+x.qty||1)+'</td><td>'+(x.due?kolLongDate(x.due,L):'—')+'</td><td>'+esc(x.note||'')+'</td></tr>').join('')+'</table>':T('Seperti yang dipersetujui secara bertulis.','As agreed in writing.'),
+  T('Setiap kandungan mesti menanda (tag) '+esc(t.mention||C.mention||'akaun rasmi Syarikat')+(t.tags||C.hashtags?', menggunakan '+esc(t.tags||C.hashtags):'')+', menyatakan lokasi '+esc(b.name||'Syarikat')+(k.code&&o.code&&o.code.on?' dan kod <b>'+esc(k.code)+'</b>':'')+'.',
+   'Each piece of content must tag '+esc(t.mention||C.mention||'the Company\'s official account')+(t.tags||C.hashtags?', use '+esc(t.tags||C.hashtags):'')+', show the location '+esc(b.name||'of the Company')+(k.code&&o.code&&o.code.on?' and the code <b>'+esc(k.code)+'</b>':'')+'.'),
+  t.brief?T('Taklimat / mesej utama: ','Brief / key messages: ')+esc(t.brief):'']);
+ /* 5 · KOL's duties */
+ const K=[],ref={};const add=(key,txt)=>{if(txt){K.push(txt);ref[key]=s4+1+'.'+K.length;}};
+ add('appt',T('Hadir rawatan mengikut temujanji. Sebarang pertukaran perlu dimaklumkan sekurang-kurangnya '+C.noShowHrs+' jam lebih awal; ketidakhadiran tanpa notis dikira sebagai sesi yang telah digunakan.','Attend treatments as booked. Any change must be notified at least '+C.noShowHrs+' hours ahead; a no-show without notice counts as a session used.'));
+ add('consent',T('Menjalani konsultasi dan menandatangani borang persetujuan rawatan seperti klien biasa, serta memaklumkan dengan jujur sejarah kesihatan, alahan dan rawatan atau ubat lain yang sedang diambil.','Go through consultation and sign the treatment consent form like any client, and honestly disclose health history, allergies and any other treatment or medication being taken.'));
+ if(t.approval!==false)add('draft',T('Menghantar draf kandungan (video, gambar dan kapsyen) kepada Syarikat sekurang-kurangnya '+C.reviewDays+' hari sebelum disiarkan untuk semakan fakta. Syarikat boleh meminta sehingga '+C.revisions+' kali pindaan yang munasabah.','Send a draft of the content (video, photos and caption) to the Company at least '+C.reviewDays+' days before posting so the facts can be checked. The Company may ask for up to '+C.revisions+' reasonable revisions.'));
+ add('post',T('Menyiarkan kandungan pada atau sebelum tarikh yang ditetapkan, dari akaun yang dinyatakan dalam perjanjian ini, dan mengekalkannya secara awam sekurang-kurangnya '+C.keepDays+' hari (tidak dipadam, disorok atau diarkibkan).','Post the content on or before the agreed dates, from the accounts named in this agreement, and keep it public for at least '+C.keepDays+' days (not deleted, hidden or archived).'));
+ add('disclose',T('Melabel setiap kandungan dengan jelas sebagai kolaborasi atau tajaan (contohnya fungsi "Paid partnership" platform, atau #iklan / #ad / #kolaborasi pada permulaan kapsyen) mengikut Kod Kandungan Komunikasi dan Multimedia Malaysia dan peraturan platform — termasuk kolaborasi secara barter.','Label each piece of content clearly as a collaboration or sponsorship (for example the platform\'s "Paid partnership" tool, or #ad / #iklan / #collab at the start of the caption) as the Malaysian Communications and Multimedia Content Code and the platform rules require — barter collaborations included.'));
+ add('claims',T('Berkongsi pengalaman sebenar sahaja. Tidak membuat tuntutan perubatan atau jaminan hasil (contohnya "menyembuhkan jerawat", "hasil kekal", "100% berkesan"), tidak memburukkan pesaing, dan tidak menggunakan penapis atau suntingan yang mengubah rupa hasil rawatan, terutamanya pada gambar sebelum dan selepas.','Share only genuine experience. Make no medical claims or promises of results (for example "cures acne", "permanent results", "100% effective"), do not run down competitors, and use no filter or edit that changes how the result of a treatment looks, especially in before-and-after pictures.'));
+ add('fake',T('Tidak membeli atau menggunakan pengikut, tontonan, suka atau komen palsu, dan memberikan statistik akaun yang benar.','Not buy or use fake followers, views, likes or comments, and give true account statistics.'));
+ add('stats',T('Menghantar tangkapan skrin statistik (capaian, tontonan, simpan, kongsi, klik pautan) dalam '+C.statsDays+' hari selepas setiap siaran.','Send screenshots of the statistics (reach, views, saves, shares, link clicks) within '+C.statsDays+' days of each post.'));
+ if(t.excl)add('excl',T('Dalam Tempoh dan '+(+t.exclDays||C.exclDays)+' hari selepasnya, tidak mempromosi spa, salun kecantikan atau klinik estetik lain di '+esc(t.exclArea||C.exclArea)+' tanpa kebenaran bertulis Syarikat.','During the Term and for '+(+t.exclDays||C.exclDays)+' days after it, not promote any other spa, beauty salon or aesthetic clinic in '+esc(t.exclArea||C.exclArea)+' without the Company\'s written consent.'));
+ add('privacy',T('Tidak merakam atau menyiarkan klien lain, staf tanpa izin mereka, rekod klien, skrin sistem atau kawasan larangan di premis Syarikat.','Not film or post other clients, staff without their consent, client records, system screens or restricted areas of the premises.'));
+ add('conf',T('Tidak mendedahkan terma perjanjian ini, harga dalaman atau maklumat sulit Syarikat.','Not disclose the terms of this agreement, internal prices or the Company\'s confidential information.'));
+ add('rep',T('Sepanjang Tempoh, tidak menyiarkan kandungan yang menyalahi undang-undang, lucah, berunsur kebencian atau yang boleh menjejaskan nama baik Syarikat.','During the Term, not post content that is unlawful, obscene, hateful or that could harm the Company\'s good name.'));
+ S(T('Kewajipan KOL','The KOL\'s obligations'),K);
+ /* 6 · company's duties */
+ S(T('Kewajipan Syarikat','The Company\'s obligations'),[T('Menyediakan rawatan dan produk yang dijanjikan, dilakukan oleh terapis terlatih, mengikut slot yang dipersetujui.','Provide the promised treatments and products, carried out by trained therapists, in the agreed slots.'),
+  T('Memberi taklimat dan maklumat rawatan atau produk yang tepat sebelum penggambaran.','Give a brief and accurate treatment or product information before filming.'),
+  t.approval!==false?T('Memberi maklum balas atas draf dalam 2 hari bekerja.','Reply on drafts within 2 working days.'):'',
+  +o.fee>0||+cm.pct>0||+cm.perNew>0?T('Membuat bayaran mengikut Fasal 3 dan memberikan penyata bayaran apabila diminta.','Pay as set out in clause 3 and give a payment statement on request.'):'',
+  T('Memberi kredit (tag) kepada KOL apabila berkongsi semula kandungan KOL.','Credit (tag) the KOL whenever it reshares the KOL\'s content.')]);
+ /* 7 · usage rights */
+ S(T('Hak penggunaan kandungan','Use of the content'),[T('KOL kekal sebagai pemilik hak cipta kandungan. KOL memberi Syarikat lesen bukan eksklusif, tanpa bayaran tambahan, untuk berkongsi semula, membuat suntingan ringkas (memotong, sari kata, logo) dan menggunakan kandungan itu di akaun media sosial, laman web dan bahan pemasaran Syarikat selama <b>'+(+t.usage||C.usageMonths)+' bulan</b> dari tarikh siaran.',
+   'The KOL keeps the copyright in the content. The KOL gives the Company a non-exclusive licence, at no extra cost, to reshare, lightly edit (trim, subtitle, add a logo) and use the content on the Company\'s social media, website and marketing material for <b>'+(+t.usage||C.usageMonths)+' months</b> from the posting date.'),
+  t.ads?T('Lesen ini termasuk penggunaan dalam iklan berbayar, termasuk menjalankan iklan melalui akaun KOL ("whitelisting" / Spark Ads / Partnership Ads) dalam tempoh yang sama. KOL akan memberikan kod kebenaran yang diperlukan.','This licence includes paid advertising, including running ads through the KOL\'s account ("whitelisting" / Spark Ads / Partnership Ads) for the same period. The KOL will provide the authorisation codes needed.')
+   :T('Penggunaan dalam iklan berbayar memerlukan persetujuan bertulis KOL yang berasingan.','Use in paid advertising needs the KOL\'s separate written consent.'),
+  T('Bahan bercetak yang telah dihasilkan dalam tempoh lesen tidak perlu ditarik balik selepas tempoh itu tamat.','Printed material produced during the licence period need not be withdrawn after it ends.')]);
+ /* 8 · money, tax, records */
+ S(T('Bayaran, cukai dan rekod','Payment, tax and records'),[T('KOL bertanggungjawab atas cukai pendapatan sendiri. Bayaran wang tunai dan nilai rawatan atau produk yang diterima tanpa caj adalah pendapatan KOL.','The KOL is responsible for their own income tax. Cash payments and the value of treatments or products received free of charge are the KOL\'s income.'),
+  T('Jika jumlah insentif wang tunai dan bukan wang tunai dalam setahun melebihi had yang ditetapkan oleh LHDN, Syarikat akan mengeluarkan Borang CP58, dan KOL bersetuju memberikan nombor kad pengenalan dan alamat yang betul untuk tujuan itu.','If the cash and non-cash incentives in a year exceed the limit set by LHDN, the Company will issue Form CP58, and the KOL agrees to give a correct identity card number and address for that purpose.'),
+  +o.fee>0||+cm.pct>0||+cm.perNew>0?T('Bayaran dibuat ke akaun bank atas nama KOL sendiri','Payments are made to a bank account in the KOL\'s own name')+(pv.bank?' ('+esc(pv.bank)+(pv.acc?' · ••••'+esc(String(pv.acc).slice(-4)):'')+')':'')+'.':'']);
+ /* 9 · failure and ending */
+ const r=(...ks)=>ks.map(x=>ref[x]).filter(Boolean).join(', ');
+ S(T('Kegagalan dan penamatan','Failure and ending'),[T('Jika KOL tidak menyiarkan kandungan dalam '+C.lateDays+' hari selepas tarikh yang ditetapkan tanpa sebab yang munasabah, Syarikat boleh: (a) menahan bayaran yang belum dibuat; (b) menuntut balik nilai rawatan dan produk yang telah diterima, mengikut kadar kandungan yang tidak dihantar; dan/atau (c) menamatkan perjanjian ini.',
+   'If the KOL does not post content within '+C.lateDays+' days of the agreed date without good reason, the Company may: (a) withhold payments not yet made; (b) claim back the value of the treatments and products already received, in proportion to the content not delivered; and/or (c) end this agreement.'),
+  T('Mana-mana pihak boleh menamatkan perjanjian ini dengan notis bertulis 7 hari (termasuk melalui WhatsApp). Syarikat boleh menamatkannya serta-merta jika KOL melanggar fasal '+r('disclose','claims','fake','rep')+'.','Either side may end this agreement with 7 days\' written notice (WhatsApp included). The Company may end it at once if the KOL breaches clause '+r('disclose','claims','fake','rep')+'.'),
+  T('Selepas perjanjian tamat atau ditamatkan, rawatan dan kredit yang belum digunakan terbatal, dan kandungan yang telah disiarkan kekal tertakluk kepada Fasal 7.','When the agreement ends, unused treatments and credit lapse, and content already posted stays subject to clause 7.')]);
+ /* 10 · personal data */
+ S(T('Data peribadi','Personal data'),[T('Syarikat memproses data peribadi KOL (nama, nombor kad pengenalan, alamat, telefon, butiran bank dan statistik akaun) untuk melaksanakan perjanjian ini, membuat bayaran dan mematuhi undang-undang cukai, selaras dengan Akta Perlindungan Data Peribadi 2010. Data ini tidak dijual dan hanya didedahkan kepada pihak berkuasa atau penasihat perakaunan dan perundangan Syarikat.',
+  'The Company processes the KOL\'s personal data (name, identity card number, address, phone, bank details and account statistics) to carry out this agreement, make payments and comply with tax law, in line with the Personal Data Protection Act 2010. The data is not sold and is shared only with the authorities or the Company\'s accounting and legal advisers.')]);
+ /* 11 · general */
+ S(T('Am','General'),[T('Perjanjian ini tertakluk kepada undang-undang Malaysia.','This agreement is governed by the laws of Malaysia.'),
+  T('Perjanjian ini ialah keseluruhan persetujuan antara kedua-dua pihak berkenaan kolaborasi ini. Sebarang pindaan mesti dibuat secara bertulis dan dipersetujui kedua-dua pihak.','This agreement is the whole understanding between the parties on this collaboration. Any change must be in writing and agreed by both.'),
+  T('Tandatangan elektronik melalui sistem Syarikat adalah sah dan mengikat mengikut Akta Perdagangan Elektronik 2006. Setiap pihak menerima satu salinan.','Electronic signatures made through the Company\'s system are valid and binding under the Electronic Commerce Act 2006. Each party receives a copy.')]);
+ const extra=[t.extra,C.extra].filter(x=>String(x||'').trim());
+ if(extra.length)S(T('Terma tambahan','Additional terms'),extra.map(x=>esc(x).replace(/\n/g,'<br>')));
+ /* signatures */
+ const sg=d.sig||{},sb=sg.biz||{},sk=sg.kol||{};
+ const sigBox=(who,img,lines)=>'<div class="klsig"><div class="klsigh">'+who+'</div><div class="klsigimg">'+(img?'<img src="'+img+'" alt="">':'')+'</div><div class="klsigl">'+lines.join('<br>')+'</div></div>';
+ return '<div class="kldoc'+(opt.cls?' '+opt.cls:'')+'" lang="'+(en?'en':'ms')+'">'+
+  '<div class="kldh"><div class="kldbrand">'+esc(b.name||coBrand()||'')+'</div><div class="kldtitle">'+T('Perjanjian Kolaborasi KOL','KOL Collaboration Agreement')+'</div>'+
+  '<div class="kldno">'+esc(d.no||'')+(d.ver>1?' · '+T('Versi','Version')+' '+d.ver:'')+'</div></div>'+
+  '<p>'+T('Perjanjian ini dibuat pada '+kolLongDate(sb.at||sk.at||d.created||today(),L)+' antara:','This agreement is made on '+kolLongDate(sb.at||sk.at||d.created||today(),L)+' between:')+'</p>'+
+  '<ol class="klparty"><li><b>'+esc(coTA(en?'en':'bm'))+'</b>'+(kolBizAddr()?T(', beralamat di ',', of ')+esc(kolBizAddr()):'')+' ('+T('"Syarikat"','the "Company"')+'); '+T('dan','and')+'</li>'+
+  '<li><b>'+kName+'</b>, '+T('No. Kad Pengenalan','Identity card no.')+' '+kIc+', '+T('beralamat di','of')+' '+kAddr+', '+T('pemilik akaun','owner of the accounts')+' '+handles+' ("KOL").</li></ol>'+
+  sec.map(s=>'<div class="kls"><h4>'+s.n+'. '+s.h+'</h4>'+(s.items.length===1?'<p>'+s.items[0]+'</p>':'<ol>'+s.items.map((x,i)=>'<li><span class="kln">'+s.n+'.'+(i+1)+'</span> '+x+'</li>').join('')+'</ol>')+'</div>').join('')+
+  '<div class="klsigs">'+sigBox(T('Untuk dan bagi pihak Syarikat','For and on behalf of the Company'),sb.img,[esc(sb.name||C.signer||blank),esc(sb.title||C.signerTitle||''),T('Tarikh: ','Date: ')+(sb.at?kolLongDate(sb.at,L):blank)])+
+   sigBox('KOL',sk.img,[esc(sk.name||pv.legalName||k.name||blank),T('No. K/P: ','IC no.: ')+(sk.ic?esc(sk.ic):kIc),T('Tarikh: ','Date: ')+(sk.at?kolLongDate(sk.at,L):blank)])+'</div>'+
+  (opt.foot!==false?'<p class="kldfoot">'+esc(d.no||'')+' · '+T('Dijana oleh sistem','Generated by the system')+' '+esc(b.name||'')+(sg.kol&&sg.kol.via?' · '+T('Ditandatangani KOL melalui pautan peribadi','Signed by the KOL through a private link'):'')+'</p>':'')+'</div>';}
+
+/* ---------- the screen ---------- */
+window.kolGo=(v,id,deal)=>{KOLV.v=v||KOLV.v;KOLV.id=id||'';KOLV.deal=deal||'';if(TAB!=='kol'){TAB='kol';}render();window.scrollTo(0,0);};
+window.kolQ=v=>{KOLV.q=v;const b=document.getElementById('kl-body');if(b)b.innerHTML=kolListBody();};
+window.kolSt=v=>{KOLV.st=v;render();};
+const kolAva=k=>'<span class="klava" style="--h:'+((String(k.name||'').split('').reduce((a,c)=>a+c.charCodeAt(0),0)*37)%360)+'">'+esc(String(k.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())+'</span>';
+const kolStars=n=>n?'<span class="klstars">'+'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i></span>':'';
+function vKol(){
+ if(!KOLS){kolLoad();return '<div class="card"><div class="skel" style="width:40%"></div><div class="skel" style="width:70%;margin-top:10px"></div></div>';}
+ if((boss()||isAcct())&&!KOLEXP)kolExpLoad().then(()=>{if(TAB==='kol')render();});
+ kolImportSigs();
+ if(KOLV.deal){const d=kolDeal(KOLV.deal);if(d)return kolDealPage(d);KOLV.deal='';}
+ if(KOLV.id){const k=kolOf(KOLV.id);if(k)return kolProfile(k);KOLV.id='';}
+ const tabs=[['over','Overview','chart'],['list','KOLs','users'],['deals','Deals','note'],['content','Content','camera'],...(boss()||isAcct()?[['money','Money','wallet']]:[])];
+ const body={over:kolOverview,list:kolList,deals:kolDealsList,content:kolContent,money:kolMoney}[KOLV.v]||kolOverview;
+ return '<div class="card klhead"><div class="spread"><div><h2 style="margin:0">'+ic('star',18)+' KOL &amp; influencers</h2><p class="tiny muted" style="margin:4px 0 0">Profiles, deals, the signed agreement, content, cost and what each one brings in.</p></div>'+
+  (boss()?'<button class="btn" onclick="kolForm()">'+ic('plus',15)+'KOL</button>':'')+'</div>'+
+  '<div class="seg klseg">'+tabs.map(t=>'<button class="'+(KOLV.v===t[0]?'on':'')+'" onclick="kolGo(\''+t[0]+'\')">'+ic(t[2],13)+'<span>'+t[1]+'</span></button>').join('')+'</div></div>'+body();}
+
+function kolAttention(){const A=[],t=today(),C=kolCfg();
+ KOLD.forEach(d=>{const k=kolOf(d.kolId)||{name:d.kolName},s=kolDState(d);
+  if(s==='sent')A.push(['sign',d,'<b>'+esc(k.name)+'</b> · '+esc(d.no)+' is waiting to be signed'+(d.sig&&d.sig.kol&&!d.sig.biz?' by us':d.sig&&d.sig.biz&&!d.sig.kol?' by the KOL':'')]);
+  if(s==='draft'&&d.start&&d.start<=ymd(addDays(new Date(),7)))A.push(['draft',d,'<b>'+esc(k.name)+'</b> · '+esc(d.no)+' starts '+dshort(d.start)+' but the agreement is not signed yet']);
+  if(s==='over')A.push(['over',d,'<b>'+esc(k.name)+'</b> · '+esc(d.no)+' ended '+dshort(d.end)+' — check the content and close it']);
+  if(['live','over','signed'].includes(s))kolSlots(d).forEach(x=>{const st=kolSlotSt(d,x),p=kolPostOf(x.key);
+   if(st==='late')A.push(['late',d,'<b>'+esc(k.name)+'</b> · '+esc((KOL_KIND[x.kind]||KOL_KIND.other)[0])+' #'+x.n+' was due '+dshort(x.due),x.key]);
+   else if(st==='live'&&p&&!p.metricsAt&&p.postedAt&&p.postedAt<=ymd(addDays(new Date(),-C.statsDays)))A.push(['stats',d,'<b>'+esc(k.name)+'</b> · ask for the stats of '+esc((KOL_KIND[x.kind]||KOL_KIND.other)[0])+' #'+x.n+' (posted '+dshort(p.postedAt)+')',x.key]);});});
+ (KOLEXP||[]).filter(x=>x.status==='unpaid').forEach(x=>A.push(['pay',kolDeal(x.dealId)||{},'<b>'+esc(x.supplier)+'</b> · '+rm(x.amount)+' '+(x.kolKind==='comm'?'commission':'fee')+' to pay'+(x.dueDate?' by '+dshort(x.dueDate):'')]));
+ return A;}
+function kolOverview(){const t=today(),y=t.slice(0,4);
+ const act=(KOLS||[]).filter(k=>k.stage==='active').length,live=KOLD.filter(d=>kolDState(d)==='live');
+ const slots=KOLD.filter(d=>['live','signed','over'].includes(kolDState(d))).flatMap(d=>kolSlots(d).map(s=>({d,s,st:kolSlotSt(d,s)})));
+ const due7=slots.filter(x=>x.st!=='live'&&x.st!=='removed'&&x.s.due&&x.s.due>=t&&x.s.due<=ymd(addDays(new Date(),7))).length,late=slots.filter(x=>x.st==='late').length;
+ const withDeals=(KOLS||[]).filter(k=>KOLD.some(d=>d.kolId===k.id&&kolSigned(d)));
+ withDeals.forEach(k=>{if(!KOLREV[k.id])kolResLoad(k.id).then(()=>{if(TAB==='kol'&&KOLV.v==='over'&&!KOLV.id&&!KOLV.deal)render();});});
+ const rows=withDeals.map(k=>{const R=KOLREV[k.id],c=kolCost(k.id),posts=KOLC.filter(p=>p.kolId===k.id&&p.status==='live'),views=posts.reduce((a,p)=>a+(+((p.metrics||{}).views)||0),0);
+  const nw=R?R.clients.filter(c=>c.isNew).length:0;return {k,R,c,posts:posts.length,views,nw,rev:R?R.rev:0};}).sort((a,b)=>b.rev-a.rev);
+ const tot=rows.reduce((a,r)=>({cost:a.cost+r.c.total,rev:a.rev+r.rev,nw:a.nw+r.nw,views:a.views+r.views}),{cost:0,rev:0,nw:0,views:0});
+ const A=kolAttention();
+ return '<div class="crmkpis klkpis">'+kpi('Active KOLs',act,(KOLS||[]).length+' on file','users')+kpi('Deals running',live.length,KOLD.filter(d=>kolDState(d)==='sent').length+' waiting to be signed','note')+
+  kpi('Content due',due7,late?'<b class="red">'+late+' late</b>':'next 7 days','camera')+kpi('Sales from KOLs',rm(tot.rev),tot.nw+' new client'+(tot.nw===1?'':'s')+(tot.cost?' · cost '+rm(tot.cost):''),'wallet')+'</div>'+
+  '<div class="card"><div class="sec-h"><h3 style="margin:0">'+ic('alert',15)+' Needs attention</h3><span class="tiny muted">'+A.length+'</span></div>'+
+  (A.length?A.slice(0,12).map(a=>'<div class="klrow" onclick="'+(a[3]?'kolPostEdit(\''+a[3]+'\')':a[1].id?'kolGo(\'deals\',\'\',\''+a[1].id+'\')':'')+'"><span class="kldot '+a[0]+'"></span><span>'+a[2]+'</span>'+ic('right',14)+'</div>').join(''):'<p class="tiny muted" style="margin:0">Nothing waiting. Every deal is signed, the content is on time and nobody is owed money.</p>')+'</div>'+
+  '<div class="card"><div class="sec-h"><h3 style="margin:0">'+ic('chart',15)+' Who is paying off</h3></div>'+
+  (rows.length?'<div class="scroll"><table class="kltable"><tr><th>KOL</th><th class="num">Followers</th><th class="num">Posted</th><th class="num">Views</th><th class="num">Cost</th><th class="num">Sales</th><th class="num">New clients</th><th class="num">Cost / new client</th><th class="num">Return</th></tr>'+
+   rows.map(r=>'<tr onclick="kolGo(\'list\',\''+r.k.id+'\')" style="cursor:pointer"><td><b>'+esc(r.k.name)+'</b><div class="tiny muted">'+esc(kolMainH(r.k))+'</div></td><td class="num">'+kolNum(kolFol(r.k))+'</td><td class="num">'+r.posts+'</td><td class="num">'+kolNum(r.views)+'</td>'+
+    '<td class="num">'+rm(r.c.total)+'</td><td class="num">'+(r.R?rm(r.rev):'<span class="skel" style="width:50px;display:inline-block"></span>')+'</td><td class="num">'+r.nw+'</td><td class="num">'+(r.nw?rm(r.c.total/r.nw):'—')+'</td>'+
+    '<td class="num"><b class="'+(r.c.total&&r.rev/r.c.total>=1?'roasok':'roaslow')+'">'+(r.c.total?(r.rev/r.c.total).toFixed(1)+'×':'—')+'</b></td></tr>').join('')+'</table></div>'+
+   '<p class="tiny muted" style="margin:8px 0 0">Cost = free treatments given (at their price) + fees, commission and other payouts'+(boss()||isAcct()?'':' (payouts are shown to the owner and managers only)')+'. Sales = what the clients they brought paid (without SST) within '+kolCfg().window+' days, plus every bill that used their code.</p>'
+   :'<p class="tiny muted" style="margin:0">Once a deal is signed, each KOL\'s cost against the sales they bring in shows here.</p>')+'</div>';}
+
+function kolListBody(){const q=String(KOLV.q||'').toLowerCase().trim(),st=KOLV.st;
+ const L=(KOLS||[]).filter(k=>(st==='all'||(st==='live'?!['ended','blocked'].includes(k.stage):k.stage===st))&&(!q||[k.name,k.code,k.phone,...(k.handles||[]).map(h=>h.h),...(k.niche||[])].join(' ').toLowerCase().includes(q)));
+ if(!L.length)return '<p class="tiny muted" style="padding:10px 2px">'+((KOLS||[]).length?'Nobody matches.':'No KOL yet. Add the first one with the KOL button.')+'</p>';
+ return '<div class="klgrid">'+L.map(k=>{const dl=kolDealsOf(k.id),lv=dl.find(d=>kolDState(d)==='live');
+  return '<button class="klcard" onclick="kolGo(\'list\',\''+k.id+'\')">'+kolAva(k)+'<span class="klcb"><b>'+esc(k.name)+'</b><small>'+esc(kolMainH(k))+' · '+kolNum(kolFol(k))+' · '+kolTier(kolFol(k))+'</small>'+
+   '<span class="kltags">'+kolStageTag(k)+(lv?'<span class="pill klst mint">'+esc(lv.no)+'</span>':'')+((k.niche||[]).slice(0,2).map(n=>'<span class="pill">'+esc(n)+'</span>').join(''))+'</span></span>'+kolStars(+k.rating||0)+'</button>';}).join('')+'</div>';}
+function kolList(){return '<div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><input class="f" style="margin:0;flex:1;min-width:180px" placeholder="Search name, handle, code, niche" value="'+esc(KOLV.q)+'" oninput="kolQ(this.value)">'+
+  '<div class="seg" style="margin:0">'+[['live','Current'],['prospect','Prospects'],['active','Active'],['ended','Ended'],['all','All']].map(([k,l])=>'<button class="'+(KOLV.st===k?'on':'')+'" onclick="kolSt(\''+k+'\')">'+l+'</button>').join('')+'</div></div>'+
+  '<div id="kl-body">'+kolListBody()+'</div></div>';}
+function kolDealsList(){const L=KOLD.slice().sort((a,b)=>String(b.start||'').localeCompare(String(a.start||'')));
+ return '<div class="card">'+(L.length?'<div class="scroll"><table class="kltable"><tr><th>Deal</th><th>KOL</th><th>Type</th><th>Period</th><th>Status</th><th class="num">Value</th><th class="num">Content</th></tr>'+
+  L.map(d=>{const sl=kolSlots(d),done=sl.filter(s=>kolSlotSt(d,s)==='live').length;return '<tr style="cursor:pointer" onclick="kolGo(\'deals\',\'\',\''+d.id+'\')"><td><b>'+esc(d.no)+'</b><div class="tiny muted">'+esc(d.title||'')+'</div></td><td>'+esc((kolOf(d.kolId)||{}).name||d.kolName||'')+'</td><td>'+esc((KOL_TYPE[d.type]||KOL_TYPE.barter)[0])+'</td>'+
+   '<td class="tiny">'+dshort(d.start)+' – '+dshort(d.end)+'</td><td>'+kolStTag(d)+'</td><td class="num">'+rm(kolOfferVal(d).total)+'</td><td class="num">'+done+' / '+sl.length+'</td></tr>';}).join('')+'</table></div>'
+  :'<p class="tiny muted" style="margin:0">No deal yet. Open a KOL and press New deal.</p>')+'</div>';}
+function kolContent(){const t=today(),all=KOLD.filter(d=>!['cancelled','draft'].includes(kolDState(d))).flatMap(d=>kolSlots(d).map(s=>({d,s,st:kolSlotSt(d,s),p:kolPostOf(s.key)})));
+ const grp=[['Late',x=>x.st==='late'],['Coming up',x=>!['late','live','removed'].includes(x.st)],['Posted',x=>x.st==='live'],['Taken down',x=>x.st==='removed']];
+ const row=x=>{const k=kolOf(x.d.kolId)||{name:x.d.kolName},m=(x.p&&x.p.metrics)||{};return '<div class="klrow" onclick="kolPostEdit(\''+x.s.key+'\')">'+kolAva(k)+'<span style="flex:1;min-width:0"><b>'+esc(k.name)+'</b> · '+esc((KOL_PF[x.s.pf]||KOL_PF.other)[0])+' '+esc((KOL_KIND[x.s.kind]||KOL_KIND.other)[0])+(x.s.qty>1?' #'+x.s.n:'')+
+  '<div class="tiny muted">'+esc(x.d.no)+(x.s.due?' · due '+dshort(x.s.due):'')+(x.p&&x.p.postedAt?' · posted '+dshort(x.p.postedAt):'')+(m.views?' · '+kolNum(m.views)+' views':'')+'</div></span>'+kolSlotTag(x.st)+'</div>';};
+ return grp.map(([h,f])=>{const L=all.filter(f).sort((a,b)=>String(h==='Posted'?(b.p&&b.p.postedAt||''):a.s.due||'9').localeCompare(String(h==='Posted'?(a.p&&a.p.postedAt||''):b.s.due||'9')));
+  return L.length||h!=='Taken down'?'<div class="card"><div class="sec-h"><h3 style="margin:0">'+h+'</h3><span class="tiny muted">'+L.length+'</span></div>'+(L.length?L.slice(0,h==='Posted'?30:60).map(row).join(''):'<p class="tiny muted" style="margin:0">'+(h==='Late'?'Nothing late.':'Nothing here.')+'</p>')+'</div>':'';}).join('');}
+
+/* ---------- one KOL ---------- */
+function kolProfile(k){const pv=KOLPV[k.id]||{},dl=kolDealsOf(k.id),R=KOLREV[k.id],c=kolCost(k.id),cl=k.customerId&&cust(k.customerId);
+ if(!R)kolResLoad(k.id).then(()=>{if(TAB==='kol'&&KOLV.id===k.id)render();});
+ const posts=KOLC.filter(p=>p.kolId===k.id&&p.status==='live'),m=posts.reduce((a,p)=>{const x=p.metrics||{};['views','likes','comments','shares','saves','reach'].forEach(f=>a[f]=(a[f]||0)+(+x[f]||0));return a;},{});
+ const eng=m.views?((m.likes||0)+(m.comments||0)+(m.shares||0)+(m.saves||0))/m.views*100:0;
+ return '<div class="row noprint" style="margin-bottom:10px"><button class="btn sm ghost" onclick="kolGo(\'list\')">'+ic('left',14)+'All KOLs</button></div>'+
+  '<div class="card klprof"><div class="klph">'+kolAva(k)+'<div style="flex:1;min-width:0"><h2 style="margin:0">'+esc(k.name)+'</h2><div class="tiny muted">'+kolTier(kolFol(k))+' · '+kolNum(kolFol(k))+' followers'+(k.city?' · '+esc(k.city):'')+'</div>'+
+   '<div class="kltags" style="margin-top:6px">'+kolStageTag(k)+(k.code?'<span class="pill">'+ic('tag',11)+' '+esc(k.code)+'</span>':'')+(k.niche||[]).map(n=>'<span class="pill">'+esc(n)+'</span>').join('')+kolStars(+k.rating||0)+'</div></div></div>'+
+  '<div class="klhandles">'+(k.handles||[]).map(h=>{const u=kolHUrl(h);return (u?'<a target="_blank" rel="noopener" href="'+esc(u)+'"':'<span')+' class="klh"><b>'+esc((KOL_PF[h.p]||KOL_PF.other)[0])+'</b> '+esc(h.h)+(h.f?' · '+kolNum(h.f):'')+(u?'</a>':'</span>');}).join('')+'</div>'+
+  '<div class="row klacts">'+(k.phone?'<a class="btn sm ghost" target="_blank" href="'+kolWa(k.phone,'Hi '+String(k.name).split(' ')[0]+'! ')+'">'+ic('msg',13)+'WhatsApp</a>':'')+
+   (boss()?'<button class="btn sm" onclick="kolDealForm(\'\',\''+k.id+'\')">'+ic('plus',13)+'New deal</button><button class="btn sm ghost" onclick="kolForm(\''+k.id+'\')">'+ic('edit',13)+'Edit</button>':'')+
+   (k.code?'<button class="btn sm ghost" onclick="kolBioLink(\''+k.id+'\')">'+ic('link',13)+'Link for bio</button>':'')+
+   (cl?'<button class="btn sm ghost" onclick="openCust(\''+cl.id+'\')">'+ic('user',13)+'Client record</button>':'')+'</div>'+
+  (k.mgr||k.mgrPhone?'<p class="tiny muted" style="margin:8px 0 0">'+ic('user',11)+' Manager / agency: '+esc(k.mgr||'')+(k.mgrPhone?' · '+esc(k.mgrPhone):'')+'</p>':'')+
+  (k.notes?'<p class="tiny" style="margin:8px 0 0;white-space:pre-wrap">'+esc(k.notes)+'</p>':'')+'</div>'+
+  (boss()?'<div class="card"><div class="sec-h"><h3 style="margin:0">'+ic('lock',14)+' Private details</h3><button class="btn sm ghost" onclick="kolPvForm(\''+k.id+'\')">'+ic('edit',13)+'Edit</button></div>'+
+   '<p class="tiny muted" style="margin:0 0 8px">For the agreement, payments and CP58. Only the owner and managers see this.</p><table class="kltable">'+
+   [['Name as on IC',pv.legalName],['IC no.',pv.ic?String(pv.ic).replace(/^(.{6}).*(.{2})$/,'$1-••-••$2'):''],['Address',pv.addr],['Bank',[pv.bank,pv.acc?'••••'+String(pv.acc).slice(-4):''].filter(Boolean).join(' · ')],['Tax no. (TIN)',pv.tin]].map(r=>'<tr><td class="muted">'+r[0]+'</td><td>'+(r[1]?esc(r[1]):'<span class="muted">—</span>')+'</td></tr>').join('')+'</table></div>':'')+
+  '<div class="crmkpis klkpis">'+kpi('Brought in',R?rm(R.rev):'…',R?R.clients.length+' client'+(R.clients.length===1?'':'s')+' · '+R.clients.filter(c=>c.isNew).length+' new':'adding up','wallet')+kpi('Cost',rm(c.total),'treatments '+rm(c.barter)+(boss()||isAcct()?' · paid '+rm(c.cash):''),'tag')+
+   kpi('Return',c.total&&R?(R.rev/c.total).toFixed(1)+'×':'—',R&&R.leads.length?R.leads.length+' leads from their link':'sales ÷ cost','chart')+kpi('Content',posts.length+' posted',m.views?kolNum(m.views)+' views · '+eng.toFixed(1)+'% engagement':'no stats yet','camera')+'</div>'+
+  '<div class="card"><div class="sec-h"><h3 style="margin:0">'+ic('note',15)+' Deals</h3></div>'+(dl.length?dl.map(d=>{const sl=kolSlots(d),done=sl.filter(s=>kolSlotSt(d,s)==='live').length;
+   return '<div class="klrow" onclick="kolGo(\'deals\',\'\',\''+d.id+'\')"><span style="flex:1;min-width:0"><b>'+esc(d.no)+'</b> · '+esc(d.title||(KOL_TYPE[d.type]||KOL_TYPE.barter)[0])+'<div class="tiny muted">'+dshort(d.start)+' – '+dshort(d.end)+' · '+rm(kolOfferVal(d).total)+' · content '+done+'/'+sl.length+'</div></span>'+kolStTag(d)+'</div>';}).join('')
+   :'<p class="tiny muted" style="margin:0">No deal yet.'+(boss()?' Press New deal to write one — the agreement is made from it.':'')+'</p>')+'</div>'+
+  (R&&R.clients.length?'<div class="card"><div class="sec-h"><h3 style="margin:0">'+ic('users',15)+' Clients they brought</h3><span class="tiny muted">'+R.clients.length+'</span></div><div class="scroll"><table class="kltable"><tr><th>Client</th><th>How</th><th>From</th><th class="num">Spent</th></tr>'+
+   R.clients.slice(0,40).map(c=>{const sp=R.sales.filter(s=>s.customerId===c.id).reduce((a,s)=>a+kolBase(s),0);return '<tr onclick="openCust(\''+c.id+'\')" style="cursor:pointer"><td>'+esc(c.name)+(c.isNew?' <span class="pill klst mint">new</span>':'')+'</td><td class="tiny">'+esc(c.how)+'</td><td class="tiny">'+dshort(c.from)+'</td><td class="num">'+rm(sp)+'</td></tr>';}).join('')+'</table></div></div>':'')+
+  (k.log&&k.log.length?'<details class="card"><summary class="tiny">History</summary>'+k.log.slice().reverse().map(l=>'<div class="tiny muted" style="margin-top:6px">'+esc(dstr(String(l.at).slice(0,10)))+' · '+esc(l.byName||'')+' · '+esc(l.what)+'</div>').join('')+'</details>':'');}
+window.kolBioLink=async id=>{const k=kolOf(id);if(!k)return;await kolCampaignSync(k);await window.webFormSheet();setTimeout(()=>{const s=document.getElementById('wf-c');if(s){if(![...s.options].some(o=>o.value===k.code)){const o=document.createElement('option');o.value=k.code;o.textContent='KOL · '+k.name;s.appendChild(o);}s.value=k.code;window.wfPaint();}},60);};
+
+/* ---------- add / edit a KOL ---------- */
+window.kolForm=id=>{if(!boss())return;const k=id?kolOf(id):null;
+ window.KF=k?{...k,handles:(k.handles||[]).map(h=>({...h})),niche:[...(k.niche||[])]}:{name:'',phone:'',email:'',city:'',handles:[{p:'ig',h:'',f:0}],niche:[],stage:'prospect',rating:0,mgr:'',mgrPhone:'',notes:'',code:''};
+ modal(id?'Edit KOL':'New KOL','<div class="card" id="kf-box"></div>');kfPaint();};
+function kfPaint(){const b=document.getElementById('kf-box');if(!b)return;const k=KF;
+ b.innerHTML='<label>Name *</label><input class="f" id="kf-n" value="'+esc(k.name)+'" placeholder="Alya Rahman" oninput="KF.name=this.value">'+
+  '<div class="grid g2"><div><label>WhatsApp *</label><input class="f" id="kf-p" inputmode="tel" value="'+esc(k.phone)+'" placeholder="012-345 6789" oninput="KF.phone=this.value"></div>'+
+   '<div><label>Email</label><input class="f" id="kf-e" type="email" value="'+esc(k.email||'')+'" oninput="KF.email=this.value"></div></div>'+
+  '<label>Accounts</label>'+k.handles.map((h,i)=>'<div class="klhrow"><select class="f" onchange="KF.handles['+i+'].p=this.value">'+Object.entries(KOL_PF).map(([v,x])=>'<option value="'+v+'"'+(h.p===v?' selected':'')+'>'+x[0]+'</option>').join('')+'</select>'+
+   '<input class="f" placeholder="@handle or link" value="'+esc(h.h||'')+'" oninput="KF.handles['+i+'].h=this.value.trim()"><input class="f" type="number" min="0" placeholder="Followers" value="'+(+h.f||'')+'" oninput="KF.handles['+i+'].f=+this.value||0">'+
+   '<button class="iconbtn sm" title="Remove" onclick="KF.handles.splice('+i+',1);kfPaint()">'+ic('close',14)+'</button></div>').join('')+
+  '<button class="btn sm ghost" onclick="KF.handles.push({p:\'tt\',h:\'\',f:0});kfPaint()">'+ic('plus',13)+'Another account</button>'+
+  '<label>Content about</label><div class="klchips">'+KOL_NICHE.map(n=>'<button type="button" class="'+(k.niche.includes(n)?'on':'')+'" onclick="kfNiche(\''+n+'\')">'+n+'</button>').join('')+'</div>'+
+  '<div class="grid g2"><div><label>Stage</label><select class="f" onchange="KF.stage=this.value">'+Object.entries(KOL_ST).map(([v,x])=>'<option value="'+v+'"'+(k.stage===v?' selected':'')+'>'+x[0]+'</option>').join('')+'</select></div>'+
+   '<div><label>Our rating</label><select class="f" onchange="KF.rating=+this.value">'+[0,1,2,3,4,5].map(n=>'<option value="'+n+'"'+((+k.rating||0)===n?' selected':'')+'>'+(n?'★'.repeat(n):'Not rated')+'</option>').join('')+'</select></div></div>'+
+  '<div class="grid g2"><div><label>Area</label><input class="f" value="'+esc(k.city||'')+'" placeholder="Kulai, Johor" oninput="KF.city=this.value"></div>'+
+   '<div><label>Code <small class="muted">— for followers & tracking</small></label><input class="f" id="kf-c" value="'+esc(k.code||'')+'" placeholder="auto, e.g. ALYA" oninput="KF.code=this.value.toUpperCase().replace(/[^A-Z0-9]/g,\'\').slice(0,14);this.value=KF.code"'+(k.id&&k.code&&KOLD.some(d=>d.kolId===k.id&&kolSigned(d))?' disabled':'')+'></div></div>'+
+  '<div class="grid g2"><div><label>Manager / agency</label><input class="f" value="'+esc(k.mgr||'')+'" oninput="KF.mgr=this.value"></div><div><label>Manager\'s phone</label><input class="f" value="'+esc(k.mgrPhone||'')+'" oninput="KF.mgrPhone=this.value"></div></div>'+
+  '<label>Notes</label><textarea class="f" rows="3" oninput="KF.notes=this.value" placeholder="Rate card, audience, what worked, things to avoid">'+esc(k.notes||'')+'</textarea>'+
+  '<div id="kf-er" class="tiny" style="color:var(--rose);margin:6px 0"></div>'+
+  '<button class="btn" id="kf-go" style="width:100%;justify-content:center" onclick="kolSave()">'+ic('check',16)+'Save KOL</button>';}
+window.kfPaint=kfPaint;
+window.kfNiche=n=>{const i=KF.niche.indexOf(n);if(i>=0)KF.niche.splice(i,1);else KF.niche.push(n);kfPaint();};
+window.kolSave=async()=>{const k=KF,e=$('#kf-er');k.name=String(k.name||'').trim();k.phone=String(k.phone||'').trim();
+ if(k.name.length<2){e.textContent='Write their name.';return;}if(digits(k.phone).length<9){e.textContent='Their WhatsApp number is needed — the agreement link and reminders go there.';return;}
+ k.handles=k.handles.filter(h=>h.h);if(!k.handles.length){e.textContent='Add at least one account.';return;}
+ if(!k.code)k.code=kolCodeFrom(k);let code=k.code;
+ const clash=c=>(KOLS||[]).some(x=>x.id!==k.id&&x.code===c)||(D.vouchers||[]).some(v=>String(v.id).toUpperCase()===c&&v.kolId!==k.id)||(typeof CAMPAIGNS!=='undefined'&&CAMPAIGNS.some(x=>x.code===c&&x.kolId!==k.id));
+ if(clash(code)){if(k.id&&kolOf(k.id)&&kolOf(k.id).code===code){}else{let i=2;while(clash(code+i)&&i<99)i++;if(!confirm('The code '+code+' is already used. Use '+code+i+' instead?'))return;code=code+i;}}
+ $('#kf-go').disabled=true;
+ const ex=k.customerId?null:(CUSTS.find(x=>x.active!==false&&!x.mergedInto&&digits(x.phone)===digits(k.phone))||(typeof clDupes==='function'?(await clDupes(k.phone,'').catch(()=>[]))[0]:null));
+ const data={name:k.name,phone:k.phone,phoneDigits:digits(k.phone),email:String(k.email||'').trim(),city:String(k.city||'').trim(),handles:k.handles.map(h=>({p:h.p,h:h.h,f:+h.f||0})),followers:kolFol(k),
+  niche:k.niche,stage:k.stage||'prospect',rating:+k.rating||0,mgr:String(k.mgr||'').trim(),mgrPhone:String(k.mgrPhone||'').trim(),notes:String(k.notes||'').slice(0,2000),code,
+  customerId:k.customerId||(ex?ex.id:''),updatedAt:kolNow(),updatedBy:UID};
+ try{if(k.id){data.log=kolLog(kolOf(k.id),'Profile updated');await updateDoc(doc(db,'kols',k.id),data);Object.assign(kolOf(k.id),data);}
+  else{Object.assign(data,{createdAt:kolNow(),by:UID,byName:ME.name||'',branchId:ME.branchId,log:[{at:kolNow(),by:UID,byName:ME.name||'',what:'Added'}]});
+   const r=await addDoc(collection(db,'kols'),data);KOLS.push({id:r.id,...data});k.id=r.id;}
+  if(ex&&!k.customerId){try{await updateDoc(doc(db,'customers',ex.id),{isKol:k.id});ex.isKol=k.id;}catch(err){}}
+  await audit(KF.createdAt?'KOL updated':'KOL added',data.name+' · '+code);window.closeModal();KOLV={...KOLV,id:k.id,deal:''};TAB='kol';render();
+  toast(ex&&!KF.customerId?'Saved — linked to the client record of '+ex.name:'KOL saved');}
+ catch(err){e.textContent=friendly(err);$('#kf-go').disabled=false;}};
+/* private details */
+window.kolPvForm=id=>{if(!boss())return;const k=kolOf(id),p=KOLPV[id]||{};
+ modal('Private details · '+esc(k.name),'<div class="card"><p class="tiny muted" style="margin-top:0">Used in the agreement, for payments and for CP58. Kept apart from the profile — only the owner and managers can read it.</p>'+
+  '<label>Name as on IC</label><input class="f" id="kp-n" value="'+esc(p.legalName||k.name)+'">'+
+  '<div class="grid g2"><div><label>IC no.</label><input class="f" id="kp-i" value="'+esc(p.ic||'')+'" placeholder="990101-01-1234"></div><div><label>Tax no. (TIN) <small class="muted">optional</small></label><input class="f" id="kp-t" value="'+esc(p.tin||'')+'"></div></div>'+
+  '<label>Address</label><textarea class="f" id="kp-a" rows="2">'+esc(p.addr||'')+'</textarea>'+
+  '<div class="grid g2"><div><label>Bank</label><input class="f" id="kp-b" value="'+esc(p.bank||'')+'" placeholder="Maybank"></div><div><label>Account no.</label><input class="f" id="kp-c" value="'+esc(p.acc||'')+'"></div></div>'+
+  '<div id="kp-er" class="tiny" style="color:var(--rose);margin:6px 0"></div><button class="btn" style="width:100%;justify-content:center" onclick="kolPvSave(\''+id+'\')">'+ic('lock',15)+'Save</button></div>');};
+window.kolPvSave=async id=>{const v={legalName:$('#kp-n').value.trim().slice(0,120),ic:$('#kp-i').value.trim().slice(0,20),tin:$('#kp-t').value.trim().slice(0,30),addr:$('#kp-a').value.trim().slice(0,300),
+  bank:$('#kp-b').value.trim().slice(0,60),acc:$('#kp-c').value.replace(/[^0-9-]/g,'').slice(0,30),updatedAt:kolNow(),updatedBy:UID};
+ try{await setDoc(doc(db,'kolPrivate',id),v,{merge:true});KOLPV[id]={...(KOLPV[id]||{}),...v};await audit('KOL private details',(kolOf(id)||{}).name||'');window.closeModal();render();toast('Saved');}
+ catch(err){$('#kp-er').textContent=friendly(err);}};
+
+/* ---------- a deal ---------- */
+const kdfDef=kid=>{const C=kolCfg();return {kolId:kid,title:'',type:'barter',start:today(),end:ymd(addDays(new Date(),60)),lang:'ms',
+ offer:{svc:[],credit:0,prod:[],fee:0,feeWhen:'after',feeNote:'',comm:{pct:0,perNew:0,window:C.window},code:{on:false,type:'pct',value:10,min:0,first:true,cap:0,until:''}},
+ deliv:[{id:'d1',pf:'ig',kind:'reel',qty:1,due:ymd(addDays(new Date(),14)),note:''},{id:'d2',pf:'ig',kind:'story',qty:1,due:ymd(addDays(new Date(),14)),note:''}],
+ terms:{approval:true,usage:C.usageMonths,ads:false,excl:false,exclDays:C.exclDays,exclArea:C.exclArea,tags:C.hashtags,mention:C.mention,brief:'',extra:''}};};
+window.kolDealForm=(id,kid)=>{if(!boss())return;const d=id?kolDeal(id):null;
+ if(d&&kolSigned(d)&&!confirm('This agreement is signed. Changing it makes version '+((+d.ver||1)+1)+', and both sides must sign again. Go on?'))return;
+ window.KDF=d?JSON.parse(JSON.stringify({...d,log:undefined})):kdfDef(kid);KDF.id=id||'';
+ const k=kolOf(KDF.kolId);modal((id?'Change ':'New deal · ')+esc(k?k.name:''),'<div class="card" id="kd-box"></div>');kdfPaint();};
+const kdSvcOpts=sel=>D.services.filter(s=>s.active!==false||s.id===sel).map(s=>'<option value="'+s.id+'"'+(s.id===sel?' selected':'')+'>'+esc(s.name)+' · '+rm(s.price)+'</option>').join('');
+const kdPrdOpts=sel=>(D.products||[]).filter(p=>p.active!==false||p.id===sel).map(p=>'<option value="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+esc(p.name)+' · '+rm(p.price)+'</option>').join('');
+function kdfPaint(){const b=document.getElementById('kd-box');if(!b)return;const d=KDF,o=d.offer,t=d.terms,V=kolOfferVal(d),k=kolOf(d.kolId)||{};
+ const sec=(h,x)=>'<div class="kdsec"><h4>'+h+'</h4>'+x+'</div>';
+ b.innerHTML=sec('The deal','<label>Name of the campaign</label><input class="f" value="'+esc(d.title||'')+'" placeholder="Hydra Glow · December" oninput="KDF.title=this.value">'+
+   '<label>Type</label><div class="seg kdseg">'+Object.entries(KOL_TYPE).map(([v,x])=>'<button class="'+(d.type===v?'on':'')+'" onclick="KDF.type=\''+v+'\';kdfPaint()">'+x[0]+'</button>').join('')+'</div>'+
+   '<div class="grid g3"><div><label>Starts</label><input class="f" type="date" value="'+esc(d.start)+'" onchange="KDF.start=this.value"></div><div><label>Ends</label><input class="f" type="date" value="'+esc(d.end)+'" onchange="KDF.end=this.value"></div>'+
+   '<div><label>Agreement in</label><select class="f" onchange="KDF.lang=this.value"><option value="ms"'+(d.lang!=='en'?' selected':'')+'>Bahasa Melayu</option><option value="en"'+(d.lang==='en'?' selected':'')+'>English</option></select></div></div>')+
+  sec('What we give','<label>Free treatments</label>'+(o.svc.length?o.svc.map((s,i)=>'<div class="kdline"><select class="f" onchange="kdSvc('+i+',this.value)">'+kdSvcOpts(s.id)+'</select><input class="f" type="number" min="1" value="'+(+s.qty||1)+'" title="Sessions" onchange="KDF.offer.svc['+i+'].qty=Math.max(1,+this.value||1);kdfPaint()"><span class="tiny muted">× '+rm(+s.price||0)+'</span><button class="iconbtn sm" onclick="KDF.offer.svc.splice('+i+',1);kdfPaint()">'+ic('close',14)+'</button></div>').join(''):'')+
+   '<button class="btn sm ghost" onclick="kdSvc(-1)">'+ic('plus',13)+'Treatment</button>'+
+   '<div class="grid g2"><div><label>Or a credit for any treatment (RM)</label><input class="f" type="number" min="0" step="10" value="'+(+o.credit||0)+'" onchange="KDF.offer.credit=Math.max(0,+this.value||0);kdfPaint()"></div>'+
+    '<div><label>Products</label>'+o.prod.map((p,i)=>'<div class="kdline"><select class="f" onchange="kdPrd('+i+',this.value)">'+kdPrdOpts(p.id)+'</select><input class="f" type="number" min="1" value="'+(+p.qty||1)+'" onchange="KDF.offer.prod['+i+'].qty=Math.max(1,+this.value||1);kdfPaint()"><button class="iconbtn sm" onclick="KDF.offer.prod.splice('+i+',1);kdfPaint()">'+ic('close',14)+'</button></div>').join('')+
+    ((D.products||[]).length?'<button class="btn sm ghost" onclick="kdPrd(-1)">'+ic('plus',13)+'Product</button>':'<span class="tiny muted">No products in the catalogue</span>')+'</div></div>'+
+   (d.type!=='barter'||+o.fee>0?'<div class="grid g2"><div><label>Fee (RM)</label><input class="f" type="number" min="0" step="50" value="'+(+o.fee||0)+'" onchange="KDF.offer.fee=Math.max(0,+this.value||0);kdfPaint()"></div>'+
+    '<div><label>Paid</label><select class="f" onchange="KDF.offer.feeWhen=this.value;kdfPaint()">'+[['after','All after the content is up'],['split','Half on signing, half after'],['before','All on signing'],['custom','Other (write it)']].map(([v,l])=>'<option value="'+v+'"'+(o.feeWhen===v?' selected':'')+'>'+l+'</option>').join('')+'</select></div></div>'+
+    (o.feeWhen==='custom'?'<input class="f" placeholder="e.g. RM300 after the first reel, RM200 after the second" value="'+esc(o.feeNote||'')+'" oninput="KDF.offer.feeNote=this.value">':''):'')+
+   (['aff','hybrid'].includes(d.type)||+o.comm.pct>0||+o.comm.perNew>0?'<div class="grid g3"><div><label>Commission (%)</label><input class="f" type="number" min="0" max="50" step="0.5" value="'+(+o.comm.pct||0)+'" onchange="KDF.offer.comm.pct=Math.max(0,Math.min(50,+this.value||0))"></div>'+
+    '<div><label>Per new client (RM)</label><input class="f" type="number" min="0" step="5" value="'+(+o.comm.perNew||0)+'" onchange="KDF.offer.comm.perNew=Math.max(0,+this.value||0)"></div><div><label>For sales within (days)</label><input class="f" type="number" min="7" max="365" value="'+(+o.comm.window||90)+'" onchange="KDF.offer.comm.window=Math.max(7,+this.value||90)"></div></div>':'')+
+   '<label class="row" style="gap:8px;margin-top:10px"><input type="checkbox"'+(o.code.on?' checked':'')+' onchange="KDF.offer.code.on=this.checked;kdfPaint()"> A discount code for their followers: <b>'+esc(k.code||'')+'</b></label>'+
+   (o.code.on?'<div class="grid g4"><div><label>Type</label><select class="f" onchange="KDF.offer.code.type=this.value"><option value="pct"'+(o.code.type==='pct'?' selected':'')+'>% off</option><option value="rm"'+(o.code.type==='rm'?' selected':'')+'>RM off</option></select></div>'+
+    '<div><label>Value</label><input class="f" type="number" min="1" value="'+(+o.code.value||10)+'" onchange="KDF.offer.code.value=Math.max(1,+this.value||10)"></div><div><label>Min. spend</label><input class="f" type="number" min="0" value="'+(+o.code.min||0)+'" onchange="KDF.offer.code.min=Math.max(0,+this.value||0)"></div>'+
+    '<div><label>Uses (0 = no limit)</label><input class="f" type="number" min="0" value="'+(+o.code.cap||0)+'" onchange="KDF.offer.code.cap=Math.max(0,+this.value||0)"></div></div>'+
+    '<div class="grid g2"><label class="row" style="gap:8px"><input type="checkbox"'+(o.code.first?' checked':'')+' onchange="KDF.offer.code.first=this.checked"> First-time clients only</label><div><label>Code valid until</label><input class="f" type="date" value="'+esc(o.code.until||'')+'" placeholder="end of deal" onchange="KDF.offer.code.until=this.value"></div></div>':'')+
+   '<div class="kdval">Value of what we give: <b>'+rm(V.total)+'</b>'+(V.tv?' · treatments '+rm(V.tv):'')+(V.pv?' · products '+rm(V.pv):'')+(V.fee?' · fee '+rm(V.fee):'')+(+o.comm.pct||+o.comm.perNew?' · + commission':'')+'</div>')+
+  sec('What they give us',d.deliv.map((x,i)=>'<div class="kdline kddl"><select class="f" onchange="KDF.deliv['+i+'].pf=this.value">'+Object.entries(KOL_PF).map(([v,p])=>'<option value="'+v+'"'+(x.pf===v?' selected':'')+'>'+p[0]+'</option>').join('')+'</select>'+
+   '<select class="f" onchange="KDF.deliv['+i+'].kind=this.value">'+Object.entries(KOL_KIND).map(([v,p])=>'<option value="'+v+'"'+(x.kind===v?' selected':'')+'>'+p[0]+'</option>').join('')+'</select>'+
+   '<input class="f" type="number" min="1" max="30" value="'+(+x.qty||1)+'" title="How many" onchange="KDF.deliv['+i+'].qty=Math.max(1,+this.value||1)"><input class="f" type="date" value="'+esc(x.due||'')+'" title="Post by" onchange="KDF.deliv['+i+'].due=this.value">'+
+   '<input class="f kdnote" placeholder="Notes (e.g. show the steps, before & after)" value="'+esc(x.note||'')+'" oninput="KDF.deliv['+i+'].note=this.value"><button class="iconbtn sm" onclick="KDF.deliv.splice('+i+',1);kdfPaint()">'+ic('close',14)+'</button></div>').join('')+
+   '<button class="btn sm ghost" onclick="kdDl()">'+ic('plus',13)+'Content</button>'+
+   '<div class="grid g2"><div><label>Tag</label><input class="f" value="'+esc(t.mention||'')+'" placeholder="@luuna.skinspa" oninput="KDF.terms.mention=this.value"></div><div><label>Hashtags</label><input class="f" value="'+esc(t.tags||'')+'" oninput="KDF.terms.tags=this.value"></div></div>'+
+   '<label>Brief / key messages</label><textarea class="f" rows="3" oninput="KDF.terms.brief=this.value" placeholder="What to show and say, what not to say">'+esc(t.brief||'')+'</textarea>')+
+  sec('Terms','<label class="row" style="gap:8px"><input type="checkbox"'+(t.approval!==false?' checked':'')+' onchange="KDF.terms.approval=this.checked"> We check the draft before it goes up</label>'+
+   '<div class="grid g2"><div><label>We may reuse the content for (months)</label><input class="f" type="number" min="0" max="60" value="'+(+t.usage||0)+'" onchange="KDF.terms.usage=Math.max(0,+this.value||0)"></div>'+
+   '<label class="row" style="gap:8px;align-self:end"><input type="checkbox"'+(t.ads?' checked':'')+' onchange="KDF.terms.ads=this.checked"> …including in paid ads (whitelisting / Spark Ads)</label></div>'+
+   '<label class="row" style="gap:8px"><input type="checkbox"'+(t.excl?' checked':'')+' onchange="KDF.terms.excl=this.checked;kdfPaint()"> No other spa or aesthetic clinic</label>'+
+   (t.excl?'<div class="grid g2"><div><label>For (days after the deal)</label><input class="f" type="number" min="0" value="'+(+t.exclDays||0)+'" onchange="KDF.terms.exclDays=Math.max(0,+this.value||0)"></div><div><label>In</label><input class="f" value="'+esc(t.exclArea||'')+'" oninput="KDF.terms.exclArea=this.value"></div></div>':'')+
+   '<label>Anything else to add to the agreement</label><textarea class="f" rows="2" oninput="KDF.terms.extra=this.value">'+esc(t.extra||'')+'</textarea>')+
+  '<div id="kd-er" class="tiny" style="color:var(--rose);margin:6px 0"></div>'+
+  '<div class="row" style="gap:8px"><button class="btn ghost" style="flex:1;justify-content:center" onclick="kolDealSave(true)">'+ic('eye',15)+'Save & see the agreement</button><button class="btn" id="kd-go" style="flex:1;justify-content:center" onclick="kolDealSave()">'+ic('check',15)+'Save deal</button></div>';}
+window.kdfPaint=kdfPaint;
+window.kdSvc=(i,id)=>{const s=(id&&D.services.find(x=>x.id===id))||D.services.find(x=>x.active!==false);if(!s)return;const line={id:s.id,name:s.name,qty:1,price:+s.price||0};if(i<0)KDF.offer.svc.push(line);else KDF.offer.svc[i]={...line,qty:KDF.offer.svc[i].qty||1};kdfPaint();};
+window.kdPrd=(i,id)=>{const p=(D.products||[]).find(x=>x.id===id)||(D.products||[]).find(x=>x.active!==false);if(!p)return;const line={id:p.id,name:p.name,qty:1,price:+p.price||0};if(i<0)KDF.offer.prod.push(line);else KDF.offer.prod[i]={...line,qty:KDF.offer.prod[i].qty||1};kdfPaint();};
+window.kdDl=()=>{const n=KDF.deliv.reduce((a,x)=>Math.max(a,+String(x.id).replace(/\D/g,'')||0),0)+1;KDF.deliv.push({id:'d'+n,pf:'tt',kind:'tiktok',qty:1,due:KDF.end||'',note:''});kdfPaint();};
+window.kolDealSave=async see=>{const d=KDF,e=$('#kd-er'),k=kolOf(d.kolId);if(!k)return;
+ if(!d.start||!d.end||d.end<d.start){e.textContent='Check the dates — the deal must end after it starts.';return;}
+ const V=kolOfferVal(d);if(!V.total&&!(+d.offer.comm.pct||+d.offer.comm.perNew)&&!d.offer.code.on){e.textContent='Say what we give: treatments, a credit, products, a fee or commission.';return;}
+ if(!d.deliv.length){e.textContent='Add the content they will post.';return;}
+ if(d.deliv.some(x=>!x.due)){e.textContent='Each piece of content needs a post-by date.';return;}
+ if(d.deliv.some(x=>x.due<d.start||x.due>ymd(addDays(new Date(d.end+'T12:00:00'),C_GRACE())))){if(!confirm('Some content is due outside the deal dates. Save anyway?'))return;}
+ const old=d.id?kolDeal(d.id):null;const resign=old&&(old.sig&&(old.sig.kol||old.sig.biz)||old.signToken);
+ const data={kolId:k.id,kolName:k.name,title:String(d.title||'').trim().slice(0,80),type:d.type,start:d.start,end:d.end,lang:d.lang==='en'?'en':'ms',offer:d.offer,deliv:d.deliv,terms:d.terms,code:k.code||'',
+  cfg:kolCfg(),updatedAt:kolNow(),updatedBy:UID};
+ if(resign)Object.assign(data,{ver:(+old.ver||1)+1,sig:{},signToken:'',status:'draft'});
+ $('#kd-go').disabled=true;
+ if(old)old._tok0=old.signToken||'';
+ try{if(old){data.log=kolLog(old,resign?'Changed — version '+data.ver+', to be signed again':'Changed');await updateDoc(doc(db,'kolDeals',old.id),data);Object.assign(old,data);
+    }
+  if(resign&&old&&old._tok0)try{await deleteDoc(doc(db,'kolSign',old._tok0));}catch(x){}
+  if(!old){const n=KOLD.filter(x=>String(x.no||'').startsWith('KOL-'+today().slice(2,4))).length+1;
+   Object.assign(data,{no:'KOL-'+today().slice(2,4)+String(n).padStart(3,'0'),ver:1,status:'draft',sig:{},created:today(),createdAt:kolNow(),by:UID,byName:ME.name||'',branchId:ME.branchId,log:[{at:kolNow(),by:UID,byName:ME.name||'',what:'Deal written'}]});
+   while(KOLD.some(x=>x.no===data.no))data.no=data.no.replace(/(\d+)$/,m=>String(+m+1).padStart(3,'0'));
+   const r=await addDoc(collection(db,'kolDeals'),data);KOLD.push({id:r.id,...data});d.id=r.id;}
+  if(['prospect'].includes(k.stage)){try{await updateDoc(doc(db,'kols',k.id),{stage:'talk'});k.stage='talk';}catch(x){}}
+  await kolCodeSync(kolDeal(d.id));await kolCampaignSync(k);
+  await audit(old?'KOL deal changed':'KOL deal written',k.name+' · '+(kolDeal(d.id)||{}).no+' · '+rm(V.total));
+  window.closeModal();KOLV={...KOLV,deal:d.id};TAB='kol';render();if(see)setTimeout(()=>kolDoc(d.id),50);}
+ catch(err){e.textContent=friendly(err);$('#kd-go').disabled=false;}};
+const C_GRACE=()=>+kolCfg().lateDays||7;
+/* the follower code is a voucher, and the KOL has a campaign with the same code (CRM → Marketing, web-form link) */
+async function kolCodeSync(d){if(!d||!boss())return;const k=kolOf(d.kolId),o=(d.offer||{}).code||{};if(!k||!k.code)return;
+ const id=k.code,ex=(D.vouchers||[]).find(v=>v.id===id);
+ if(!o.on){if(ex&&ex.dealId===d.id&&ex.expiry>today()){try{await updateDoc(doc(db,'vouchers',id),{expiry:ymd(addDays(new Date(),-1))});ex.expiry=ymd(addDays(new Date(),-1));}catch(e){}}return;}
+ const v={kind:'kol',type:o.type==='rm'?'rm':'pct',value:+o.value||10,min:+o.min||0,firstOnly:!!o.first,cap:+o.cap||0,used:ex?(+ex.used||0):0,validFrom:d.start,expiry:o.until||d.end,
+  kolId:k.id,kolName:k.name,dealId:d.id,label:'KOL · '+k.name,branchId:d.branchId||ME.branchId,issuedBy:UID,issuedAt:kolNow()};
+ try{await setDoc(doc(db,'vouchers',id),v,{merge:true});if(ex)Object.assign(ex,v);else (D.vouchers=D.vouchers||[]).push({id,...v});}catch(e){console.warn('kol code',e);toast('The follower code could not be saved: '+friendly(e));}}
+async function kolCampaignSync(k){if(!k||!k.code||!boss()||typeof CAMPAIGNS==='undefined')return;
+ const deals=kolDealsOf(k.id).filter(d=>kolDState(d)!=='cancelled'),cost=r2(deals.reduce((a,d)=>a+kolOfferVal(d).total,0));
+ const ex=CAMPAIGNS.find(c=>c.code===k.code),start=deals.map(d=>d.start).sort()[0]||today(),end=deals.map(d=>d.end).sort().slice(-1)[0]||'';
+ const d={name:'KOL · '+k.name,code:k.code,channel:'Influencer',cost,start,end,active:deals.some(x=>kolLive(x)||kolDState(x)==='draft'||kolDState(x)==='sent'),kolId:k.id,branchId:ME.branchId,updatedAt:kolNow()};
+ try{if(ex){await updateDoc(doc(db,'campaigns',ex.id),d);Object.assign(ex,d);}else{const r=await addDoc(collection(db,'campaigns'),{...d,createdAt:kolNow()});CAMPAIGNS.push({id:r.id,...d});}}catch(e){console.warn('kol campaign',e);}}
+
+/* ---------- one deal ---------- */
+function kolDealPage(d){const k=kolOf(d.kolId)||{name:d.kolName,id:d.kolId},s=kolDState(d),o=d.offer||{},V=kolOfferVal(d),sl=kolSlots(d),u=KOLUSE[d.id],L=u?kolLeft(d):null;
+ if(!u)kolUseLoad(d.id).then(()=>{if(TAB==='kol'&&KOLV.deal===d.id)render();});
+ const R=KOLREV[d.kolId];if(!R&&kolSigned(d))kolResLoad(d.kolId).then(()=>{if(TAB==='kol'&&KOLV.deal===d.id)render();});
+ const cm=kolComm(d,R),fee=+o.fee||0,feePaid=kolPaid(d.id,'fee'),feeOwed=kolOwed(d.id,'fee'),cmPaid=kolPaid(d.id,'comm'),cmOwed=kolOwed(d.id,'comm');
+ const sg=d.sig||{},B=boss();
+ const act=[];
+ act.push('<button class="btn sm" onclick="kolDoc(\''+d.id+'\')">'+ic('note',13)+'Agreement</button>');
+ if(B&&!['done','cancelled'].includes(s))act.push('<button class="btn sm ghost" onclick="kolDealForm(\''+d.id+'\')">'+ic('edit',13)+(kolSigned(d)?'Change (sign again)':'Edit')+'</button>');
+ if(B&&['draft','sent'].includes(s)&&!sg.kol)act.push('<button class="btn sm ghost" onclick="kolSendSign(\''+d.id+'\')">'+ic('send',13)+(d.signToken?'Send the link again':'Send to sign')+'</button>','<button class="btn sm ghost" onclick="kolSignHere(\''+d.id+'\',\'kol\')">'+ic('edit',13)+'KOL signs here</button>');
+ if(B&&['draft','sent'].includes(s)&&!sg.biz)act.push('<button class="btn sm ghost" onclick="kolSignHere(\''+d.id+'\',\'biz\')">'+ic('check',13)+'Sign for the company</button>');
+ if(B&&['live','over','signed'].includes(s))act.push('<button class="btn sm ghost" onclick="kolClose(\''+d.id+'\',\'done\')">'+ic('check',13)+'Mark completed</button>');
+ if(B&&!['done','cancelled'].includes(s))act.push('<button class="btn sm ghost" onclick="kolClose(\''+d.id+'\',\'cancelled\')">'+ic('close',13)+'Cancel deal</button>');
+ const usage=(o.svc||[]).length||+o.credit>0?'<div class="card"><div class="sec-h"><h3 style="margin:0">'+ic('spark',15)+' Treatments given</h3><span class="tiny muted">'+(u?rm(u.value)+' so far':'')+'</span></div>'+
+  (L?L.svc.map(x=>'<div class="klbar"><span>'+esc(x.name)+'</span><div class="bar"><i style="width:'+((+x.qty?x.used/x.qty:0)*100)+'%"></i></div><b>'+x.used+' / '+(+x.qty||0)+'</b></div>').join('')+
+   (+o.credit>0?'<div class="klbar"><span>Credit for any treatment</span><div class="bar"><i style="width:'+Math.min(100,((+o.credit-L.credit)/(+o.credit))*100)+'%"></i></div><b>'+rm(+o.credit-L.credit)+' / '+rm(o.credit)+'</b></div>':'')+
+   '<p class="tiny muted" style="margin:6px 0 0">Taken at Checkout: open the bill for '+esc(k.name)+(kolSigned(d)?'':' (once the agreement is signed)')+' and press <b>Take as KOL collaboration</b>.</p>'+
+   (u.sales.length?'<details style="margin-top:6px"><summary class="tiny">Bills</summary>'+u.sales.map(x=>'<div class="tiny" style="margin-top:4px"><a style="cursor:pointer" onclick="showReceipt(\''+x.id+'\')">'+esc(x.invoiceNo||'')+'</a> · '+dshort(x.date)+' · '+(x.kolItems||[]).map(i=>esc(i.name)+(i.qty>1?' ×'+i.qty:'')).join(', ')+' · '+rm(x.kolValue)+'</div>').join('')+'</details>':'')
+  :'<div class="skel" style="width:60%"></div>')+'</div>':'';
+ const content='<div class="card"><div class="sec-h"><h3 style="margin:0">'+ic('camera',15)+' Content</h3><span class="tiny muted">'+sl.filter(x=>kolSlotSt(d,x)==='live').length+' / '+sl.length+' posted</span></div>'+
+  sl.map(x=>{const st=kolSlotSt(d,x),p=kolPostOf(x.key),m=(p&&p.metrics)||{};return '<div class="klrow" onclick="kolPostEdit(\''+x.key+'\')"><span style="flex:1;min-width:0"><b>'+esc((KOL_PF[x.pf]||KOL_PF.other)[0])+' · '+esc((KOL_KIND[x.kind]||KOL_KIND.other)[0])+(x.qty>1?' #'+x.n:'')+'</b>'+
+   '<div class="tiny muted">'+(x.due?'due '+dshort(x.due):'')+(p&&p.postedAt?' · posted '+dshort(p.postedAt):'')+(m.views?' · '+kolNum(m.views)+' views · '+kolNum((+m.likes||0)+(+m.comments||0)+(+m.saves||0)+(+m.shares||0))+' interactions':'')+(x.note?' · '+esc(x.note):'')+'</div></span>'+kolSlotTag(st)+'</div>';}).join('')+'</div>';
+ const money=(B||isAcct())&&(fee||+(o.comm||{}).pct||+(o.comm||{}).perNew)?'<div class="card"><div class="sec-h"><h3 style="margin:0">'+ic('wallet',15)+' Money</h3>'+(B?'<button class="btn sm" onclick="kolPay(\''+d.id+'\')">'+ic('plus',13)+'Record a payment</button>':'')+'</div><table class="kltable">'+
+  (fee?'<tr><td>Fee agreed</td><td class="num">'+rm(fee)+'</td></tr><tr><td class="muted">Paid</td><td class="num">'+rm(feePaid)+'</td></tr>'+(feeOwed?'<tr><td class="muted">Entered, not paid yet</td><td class="num">'+rm(feeOwed)+'</td></tr>':'')+'<tr><td><b>Fee still to pay</b></td><td class="num"><b>'+rm(Math.max(0,fee-feePaid-feeOwed))+'</b></td></tr>':'')+
+  (+(o.comm||{}).pct||+(o.comm||{}).perNew?'<tr><td>Commission earned'+(R?' <span class="tiny muted">('+rm(cm.base)+' sales'+(cm.news?' · '+cm.news+' new client'+(cm.news>1?'s':''):'')+')</span>':'')+'</td><td class="num">'+(R?rm(cm.due):'…')+'</td></tr><tr><td class="muted">Paid</td><td class="num">'+rm(cmPaid)+'</td></tr>'+
+   (cmOwed?'<tr><td class="muted">Entered, not paid yet</td><td class="num">'+rm(cmOwed)+'</td></tr>':'')+'<tr><td><b>Commission still to pay</b></td><td class="num"><b>'+(R?rm(Math.max(0,cm.due-cmPaid-cmOwed)):'…')+'</b></td></tr>':'')+'</table>'+
+  ((KOLEXP||[]).filter(x=>x.dealId===d.id).length?'<details style="margin-top:6px"><summary class="tiny">Payments</summary>'+(KOLEXP||[]).filter(x=>x.dealId===d.id).map(x=>'<div class="tiny" style="margin-top:4px">'+dshort(x.date)+' · '+esc({fee:'Fee',comm:'Commission',reimb:'Expenses paid back',prod:'Products',other:'Other'}[x.kolKind]||'Payment')+' · '+rm(x.amount)+' · '+(x.status==='paid'?'paid':'<b>to pay'+(x.dueDate?' by '+dshort(x.dueDate):'')+'</b>')+(x.ref?' · '+esc(x.ref):'')+'</div>').join('')+'</details>':'')+
+  '<p class="tiny muted" style="margin:6px 0 0">Each payment is an expense in Finance (account 6035 KOL &amp; influencer marketing).</p></div>':'';
+ return '<div class="row noprint" style="margin-bottom:10px;gap:6px"><button class="btn sm ghost" onclick="kolGo(\'list\',\''+k.id+'\')">'+ic('left',14)+esc(k.name)+'</button><button class="btn sm ghost" onclick="kolGo(\'deals\')">All deals</button></div>'+
+  '<div class="card"><div class="spread" style="align-items:flex-start"><div><h2 style="margin:0">'+esc(d.no)+(d.ver>1?' <small class="muted">v'+d.ver+'</small>':'')+'</h2><div class="tiny muted">'+esc(d.title||'')+(d.title?' · ':'')+esc((KOL_TYPE[d.type]||KOL_TYPE.barter)[0])+' · '+dshort(d.start)+' – '+dshort(d.end)+'</div></div>'+kolStTag(d)+'</div>'+
+  '<div class="klsigst"><span class="'+(sg.biz?'ok':'')+'">'+ic(sg.biz?'check':'clock',13)+' Company '+(sg.biz?'signed '+dshort(String(sg.biz.at).slice(0,10)):'to sign')+'</span><span class="'+(sg.kol?'ok':'')+'">'+ic(sg.kol?'check':'clock',13)+' '+esc(k.name)+' '+(sg.kol?'signed '+dshort(String(sg.kol.at).slice(0,10))+(sg.kol.via==='link'?' (link)':''):d.signToken?'— link sent'+(d.sentAt?' '+dshort(String(d.sentAt).slice(0,10)):''):'to sign')+'</span></div>'+
+  '<div class="kloffer">'+[(o.svc||[]).map(x=>(+x.qty||0)+'× '+esc(x.name)).join(', '),+o.credit>0?rm(o.credit)+' treatment credit':'',(o.prod||[]).map(x=>(+x.qty||0)+'× '+esc(x.name)).join(', '),fee?'Fee '+rm(fee):'',+(o.comm||{}).pct?o.comm.pct+'% commission':'',+(o.comm||{}).perNew?rm(o.comm.perNew)+' per new client':'',o.code&&o.code.on?'Code '+esc(d.code||k.code||'')+' · '+kolCodeWorth(o,'en'):''].filter(Boolean).map(x=>'<span>'+x+'</span>').join('')+'</div>'+
+  '<div class="tiny muted" style="margin-top:6px">Value <b>'+rm(V.total)+'</b></div>'+
+  '<div class="row klacts">'+act.join('')+'</div></div>'+usage+content+money+
+  (d.log&&d.log.length?'<details class="card"><summary class="tiny">History</summary>'+d.log.slice().reverse().map(l=>'<div class="tiny muted" style="margin-top:6px">'+esc(String(l.at).slice(0,16).replace('T',' '))+' · '+esc(l.byName||'')+' · '+esc(l.what)+'</div>').join('')+'</details>':'');}
+
+window.kolClose=async(id,st)=>{const d=kolDeal(id);if(!d)return;
+ if(st==='done'){const left=kolSlots(d).filter(x=>!['live','removed'].includes(kolSlotSt(d,x))).length;if(!confirm(left?left+' piece'+(left>1?'s':'')+' of content '+(left>1?'are':'is')+' not marked as posted. Close the deal anyway?':'Close this deal as completed?'))return;}
+ else{if(!confirm('Cancel '+d.no+'? Treatments not yet taken can no longer be used, and the follower code stops.'))return;}
+ const note=st==='cancelled'?(prompt('Why? (kept in the history)','')||''):'';
+ try{const p={status:st,closedAt:kolNow(),closedBy:UID,log:kolLog(d,st==='done'?'Completed':'Cancelled'+(note?' · '+note:''))};await updateDoc(doc(db,'kolDeals',id),p);Object.assign(d,p);
+  if(st==='cancelled'&&d.offer&&d.offer.code&&d.offer.code.on){d.offer.code.on=false;await kolCodeSync(d);d.offer.code.on=true;}
+  if(d.signToken)try{await deleteDoc(doc(db,'kolSign',d.signToken));}catch(x){}
+  await kolCampaignSync(kolOf(d.kolId));await audit(st==='done'?'KOL deal completed':'KOL deal cancelled',d.kolName+' · '+d.no);render();toast(st==='done'?'Deal completed':'Deal cancelled');}
+ catch(e){toast(friendly(e));}};
+
+/* ---------- the agreement on screen, to print or save as PDF ---------- */
+let KOLDL='';
+window.kolDoc=(id,L)=>{const d=kolDeal(id);if(!d)return;KOLDL=L||KOLDL||d.lang||'ms';
+ let ov=document.getElementById('klov');if(!ov){ov=document.createElement('div');ov.id='klov';ov.className='klov';document.body.appendChild(ov);}
+ ov.innerHTML='<div class="klovbar noprint"><div class="seg" style="margin:0"><button class="'+(KOLDL!=='en'?'on':'')+'" onclick="kolDoc(\''+id+'\',\'ms\')">BM</button><button class="'+(KOLDL==='en'?'on':'')+'" onclick="kolDoc(\''+id+'\',\'en\')">EN</button></div>'+
+  '<button class="btn sm" onclick="kolPrint()">'+ic('print',14)+'Print / PDF</button>'+(boss()&&!kolSigned(d)&&!['done','cancelled'].includes(kolDState(d))?'<button class="btn sm ghost" onclick="kolDocClose();kolSendSign(\''+id+'\')">'+ic('send',14)+'Send to sign</button>':'')+
+  '<button class="iconbtn" aria-label="Close" onclick="kolDocClose()">'+ic('close',18)+'</button></div><div class="klpaper">'+kolDocHTML(d,KOLDL)+'</div>';
+ ov.onclick=e=>{if(e.target===ov)kolDocClose();};document.body.classList.add('klopen');};
+window.kolDocClose=()=>{const o=document.getElementById('klov');if(o)o.remove();document.body.classList.remove('klopen','klprint');};
+window.kolPrint=()=>{document.body.classList.add('klprint');setTimeout(()=>{try{window.print();}catch(e){}setTimeout(()=>document.body.classList.remove('klprint'),800);},60);};
+
+/* ---------- signing: on this device ---------- */
+window.kolSignHere=async(id,who)=>{const d=kolDeal(id);if(!d)return;const k=kolOf(d.kolId)||{},pv=KOLPV[d.kolId]||{},L=d.lang||'ms',en=L==='en';
+ let saved='';if(who==='biz'){try{const s=await getDoc(doc(db,'hrStaff',UID));saved=(s.exists()&&s.data().sig)||'';}catch(e){}}
+ modal(who==='biz'?'Sign for the company':(en?'KOL signature':'Tandatangan KOL'),'<div class="card"><div class="klmini">'+kolDocHTML(d,L,{foot:false})+'</div>'+
+  (who==='kol'?'<div class="grid g2"><div><label>'+(en?'Full name as on IC':'Nama penuh seperti dalam K/P')+'</label><input class="f" id="ks-n" value="'+esc(pv.legalName||k.name||'')+'"></div><div><label>'+(en?'IC no.':'No. K/P')+'</label><input class="f" id="ks-i" value="'+esc(pv.ic||'')+'" placeholder="990101-01-1234"></div></div>'
+   :'<div class="grid g2"><div><label>Name</label><input class="f" id="ks-n" value="'+esc(kolCfg().signer||ME.name||'')+'"></div><div><label>Title</label><input class="f" id="ks-t" value="'+esc(kolCfg().signerTitle||'')+'"></div></div>')+
+  (saved?'<label class="row" style="gap:8px;margin:8px 0"><input type="checkbox" id="ks-saved" checked onchange="document.getElementById(\'ks-pad\').style.display=this.checked?\'none\':\'\'"> Use my saved signature <img src="'+saved+'" style="height:34px;vertical-align:middle;margin-left:6px"></label>':'')+
+  '<div id="ks-pad"'+(saved?' style="display:none"':'')+'><canvas id="sigpad" class="sigpad" width="900" height="300"></canvas><div class="spread" style="margin:6px 0 10px"><button class="btn sm ghost" onclick="sigClear()">'+ic('refresh',13)+(en?'Clear':'Padam')+'</button><span class="tiny muted">'+(who==='kol'?(en?'Sign inside the box':'Tandatangan dalam kotak'):'Sign inside the box')+'</span></div></div>'+
+  '<label class="row" style="gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" id="ks-ok" style="margin-top:3px"> '+(who==='kol'?(en?'I have read and understood this agreement and agree to all its terms.':'Saya telah membaca dan memahami perjanjian ini dan bersetuju dengan semua termanya.'):'I sign this agreement on behalf of '+esc(coName()))+'</label>'+
+  '<div id="ks-e" class="tiny" style="color:var(--rose);margin:6px 0"></div><button class="btn" id="ks-go" style="width:100%;justify-content:center" onclick="kolSignSave(\''+id+'\',\''+who+'\')">'+ic('check',15)+(who==='kol'&&!en?'Tandatangan':'Sign')+'</button></div>');
+ window.__KOLSAVEDSIG=saved;setTimeout(sigInit,40);};
+window.kolSignSave=async(id,who)=>{const d=kolDeal(id),e=$('#ks-e');if(!d)return;const useSaved=$('#ks-saved')&&$('#ks-saved').checked;
+ if(!useSaved&&(!SIGCTX||SIGCTX.ink<8)){e.textContent='Please sign in the box first.';return;}
+ if(!$('#ks-ok').checked){e.textContent=who==='kol'&&d.lang!=='en'?'Tandakan kotak persetujuan dahulu.':'Tick the box to confirm.';return;}
+ const name=$('#ks-n').value.trim();if(name.length<3){e.textContent='Write the name.';return;}
+ const img=useSaved?window.__KOLSAVEDSIG:SIGCTX.cv.toDataURL('image/png');
+ const s=who==='kol'?{img,name,ic:($('#ks-i')||{}).value?$('#ks-i').value.trim():'',at:kolNow(),via:'device',witness:ME.name||''}:{img,name,title:($('#ks-t')||{}).value||'',at:kolNow(),by:UID};
+ const sig={...(d.sig||{}),[who]:s};$('#ks-go').disabled=true;
+ try{const p={sig,log:kolLog(d,(who==='kol'?'Signed by the KOL on this device':'Signed for the company')+' · '+name)};if(sig.kol&&sig.biz)Object.assign(p,{status:'signed',signedAt:kolNow()});
+  await updateDoc(doc(db,'kolDeals',id),p);Object.assign(d,p);
+  if(who==='kol'&&s.ic&&boss()){try{await setDoc(doc(db,'kolPrivate',d.kolId),{ic:s.ic,legalName:name},{merge:true});KOLPV[d.kolId]={...(KOLPV[d.kolId]||{}),ic:s.ic,legalName:name};}catch(x){}}
+  await kolSignedNext(d);await audit('KOL agreement signed',d.kolName+' · '+d.no+' · '+(who==='kol'?'KOL':'company'));window.closeModal();render();
+  toast(kolSigned(d)?'Signed by both — the deal is on':'Signed. Waiting for the other signature');}
+ catch(err){e.textContent=friendly(err);$('#ks-go').disabled=false;}};
+async function kolSignedNext(d){if(!kolSigned(d))return;const k=kolOf(d.kolId);
+ if(k&&['prospect','talk','paused','ended'].includes(k.stage)){try{await updateDoc(doc(db,'kols',k.id),{stage:'active'});k.stage='active';}catch(e){}}
+ if(d.signToken){try{await deleteDoc(doc(db,'kolSign',d.signToken));}catch(e){}try{await updateDoc(doc(db,'kolDeals',d.id),{signToken:''});d.signToken='';}catch(e){}}
+ await kolCodeSync(d);await kolCampaignSync(k);delete KOLREV[d.kolId];}
+
+/* ---------- signing: a private link on WhatsApp ---------- */
+window.kolSendSign=async id=>{const d=kolDeal(id);if(!d||!boss())return;const k=kolOf(d.kolId)||{},b=D.meta.biz||{},en=d.lang==='en';
+ if(!KOLPV[d.kolId]||!KOLPV[d.kolId].ic){if(!confirm('Their IC number and address are not filled in. They can write the IC number when they sign, but the address stays blank. Send anyway?'))return;}
+ const tok=d.signToken||kolTok();
+ const html=kolDocHTML({...d,sig:{biz:(d.sig||{}).biz}},d.lang||'ms',{foot:false});
+ const v={by:UID,at:kolNow(),expiresMs:Date.now()+30*864e5,dealId:d.id,no:d.no,lang:d.lang||'ms',first:String(k.name||'').split(' ')[0],biz:{name:b.name||coBrand()||'',wa:b.whatsapp||b.phone||''},html};
+ if(html.length>290000){toast('The agreement is too long to send as a link. Print it instead.');return;}
+ try{await setDoc(doc(db,'kolSign',tok),v);if(!d.signToken){const p={signToken:tok,sentAt:kolNow(),status:'sent',log:kolLog(d,'Link sent to sign')};await updateDoc(doc(db,'kolDeals',id),p);Object.assign(d,p);}
+  const link=(()=>{let u='';try{u=location.origin+location.pathname;}catch(e){}return u;})()+'?kol='+tok;
+  const msg=en?'Hi '+v.first+'! Here is our collaboration agreement ('+d.no+') from '+v.biz.name+'. Please read it and sign on the page (private link, valid 30 days): '+link
+   :'Hai '+v.first+'! Ini perjanjian kolaborasi ('+d.no+') dari '+v.biz.name+'. Sila baca dan tandatangan di halaman ini (pautan peribadi, sah 30 hari): '+link;
+  await audit('KOL agreement sent',d.kolName+' · '+d.no);render();window.open(kolWa(k.phone,msg),'_blank');}
+ catch(e){toast(friendly(e)+' — if this says permission, update the database rules (build 31f)');}};
+/* when the KOL has signed through the link, bring the signature into the deal and remove the link */
+let KOLIMP=0;
+async function kolImportSigs(){if(!boss()||Date.now()-KOLIMP<60000)return;KOLIMP=Date.now();
+ for(const d of KOLD.filter(x=>x.signToken&&!(x.sig&&x.sig.kol))){
+  try{const s=await getDoc(doc(db,'kolSign',d.signToken));if(!s.exists())continue;const v=s.data();if(!v.kolSig)continue;
+   const sig={...(d.sig||{}),kol:{img:v.kolSig,name:v.kolName||'',ic:v.kolIc||'',at:v.kolSignedAt||kolNow(),via:'link',agent:String(v.kolAgent||'').slice(0,160)}};
+   const p={sig,log:kolLog(d,'Signed by the KOL through the link · '+(v.kolName||''))};if(sig.kol&&sig.biz)Object.assign(p,{status:'signed',signedAt:kolNow()});
+   await updateDoc(doc(db,'kolDeals',d.id),p);Object.assign(d,p);
+   if(v.kolIc&&!(KOLPV[d.kolId]||{}).ic){try{await setDoc(doc(db,'kolPrivate',d.kolId),{ic:v.kolIc,legalName:v.kolName||''},{merge:true});KOLPV[d.kolId]={...(KOLPV[d.kolId]||{}),ic:v.kolIc,legalName:v.kolName||''};}catch(x){}}
+   if(kolSigned(d))await kolSignedNext(d);else{try{await deleteDoc(doc(db,'kolSign',d.signToken));await updateDoc(doc(db,'kolDeals',d.id),{signToken:''});d.signToken='';}catch(x){}}
+   await audit('KOL agreement signed',d.kolName+' · '+d.no+' · KOL, through the link');toast(d.kolName+' has signed '+d.no);if(TAB==='kol')render();}
+  catch(e){console.warn('kol sign import',e);}}}
+/* the page the KOL opens (no sign-in) */
+async function kolSignPage(tok){document.title='Perjanjian';const root=document.getElementById('root');root.innerHTML='<div class="fbpage wbpage"><div class="center"><div class="spin"></div></div></div>';
+ let v=null;try{const s=await getDoc(doc(db,'kolSign',tok));if(s.exists())v=s.data();}catch(e){}
+ const en=v&&v.lang==='en',T=(a,b)=>en?b:a;
+ const head=n=>'<div class="fbhead"><div class="fbmark">'+ic('star',22)+'</div><div class="fbbiz">'+esc(n||'')+'</div><div class="fbbr">'+T('Perjanjian kolaborasi','Collaboration agreement')+'</div></div>';
+ if(!v||Date.now()>(+v.expiresMs||0)){root.innerHTML='<div class="fbpage wbpage">'+head('')+'<div class="fbbox"><p style="text-align:center">Pautan ini sudah tamat atau tidak sah. Sila hubungi kami.<br><small>This link has expired or is not valid.</small></p></div></div>';return;}
+ if(v.kolSig){root.innerHTML='<div class="fbpage wbpage">'+head(v.biz.name)+'<div class="fbbox klpub"><h2>'+T('Terima kasih','Thank you')+', '+esc(v.first)+'!</h2><p>'+T('Perjanjian '+esc(v.no)+' telah ditandatangani pada '+esc(String(v.kolSignedAt||'').slice(0,10))+'. Salinan akan dihantar kepada anda.','Agreement '+esc(v.no)+' was signed on '+esc(String(v.kolSignedAt||'').slice(0,10))+'. A copy will be sent to you.')+'</p></div></div>';return;}
+ root.innerHTML='<div class="fbpage wbpage klpubw">'+head(v.biz.name)+'<div class="fbbox klpub"><p class="tiny muted">'+T('Sila baca perjanjian di bawah sehingga habis, kemudian isi butiran dan tandatangan di bahagian bawah.','Please read the agreement below to the end, then fill in your details and sign at the bottom.')+'</p>'+
+  '<div class="klpaper">'+v.html+'</div>'+
+  '<h3>'+T('Tandatangan anda','Your signature')+'</h3><label>'+T('Nama penuh seperti dalam K/P','Full name as on your IC')+'</label><input class="f" id="kp-n" maxlength="120">'+
+  '<label>'+T('No. kad pengenalan','IC number')+'</label><input class="f" id="kp-i" maxlength="20" placeholder="990101-01-1234">'+
+  '<canvas id="sigpad" class="sigpad" width="900" height="300"></canvas><div class="spread" style="margin:6px 0 10px"><button class="btn sm ghost" id="kp-c">'+T('Padam','Clear')+'</button><span class="tiny muted">'+T('Tandatangan dalam kotak','Sign inside the box')+'</span></div>'+
+  '<label class="row" style="gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" id="kp-ok" style="margin-top:3px"> '+T('Saya telah membaca dan memahami perjanjian ini dan bersetuju dengan semua termanya.','I have read and understood this agreement and agree to all its terms.')+'</label>'+
+  '<div id="kp-e" class="tiny" style="color:#c0392b;margin:6px 0"></div><button class="btn" id="kp-go" style="width:100%;justify-content:center">'+T('Tandatangan','Sign')+'</button></div></div>';
+ setTimeout(sigInit,40);document.getElementById('kp-c').onclick=()=>window.sigClear();
+ document.getElementById('kp-go').onclick=async()=>{const e=document.getElementById('kp-e'),n=document.getElementById('kp-n').value.trim(),ic=document.getElementById('kp-i').value.trim();
+  if(n.length<3){e.textContent=T('Tulis nama penuh anda.','Write your full name.');return;}
+  if(String(ic).replace(/\D/g,'').length<6){e.textContent=T('Tulis nombor kad pengenalan anda.','Write your IC number.');return;}
+  if(!SIGCTX||SIGCTX.ink<8){e.textContent=T('Sila tandatangan dalam kotak.','Please sign in the box.');return;}
+  if(!document.getElementById('kp-ok').checked){e.textContent=T('Tandakan kotak persetujuan.','Tick the box to agree.');return;}
+  const b=document.getElementById('kp-go');b.disabled=true;
+  try{await updateDoc(doc(db,'kolSign',tok),{kolSig:SIGCTX.cv.toDataURL('image/png'),kolName:n.slice(0,120),kolIc:ic.slice(0,20),kolSignedAt:new Date().toISOString(),kolAgent:String(navigator.userAgent||'').slice(0,160)});
+   v.kolSig='1';v.kolSignedAt=new Date().toISOString();root.innerHTML='<div class="fbpage wbpage">'+head(v.biz.name)+'<div class="fbbox klpub"><h2>'+T('Terima kasih','Thank you')+', '+esc(v.first)+'!</h2><p>'+T('Perjanjian telah ditandatangani. Kami akan hubungi anda untuk langkah seterusnya.','The agreement is signed. We will be in touch with the next steps.')+'</p>'+
+    (v.biz.wa?'<a class="btn" style="text-decoration:none;display:block;text-align:center;margin-top:12px" target="_blank" href="https://wa.me/'+String(v.biz.wa).replace(/\D/g,'').replace(/^0/,'60')+'">'+T('WhatsApp kami','WhatsApp us')+'</a>':'')+'</div></div>';}
+  catch(err){e.textContent=T('Tidak dapat disimpan. Cuba lagi.','Could not be saved. Please try again.');b.disabled=false;}};}
+
+/* ---------- each piece of content ---------- */
+let KPOST=null;
+window.kolPostEdit=key=>{const [did,dlid,n]=String(key).split('_'),d=kolDeal(did);if(!d)return;const x=kolSlots(d).find(s=>s.key===key);if(!x)return;const p=kolPostOf(key)||{},m=p.metrics||{},k=kolOf(d.kolId)||{};KPOST={img:p.proof||''};
+ modal(esc(k.name)+' · '+esc((KOL_KIND[x.kind]||KOL_KIND.other)[0])+(x.qty>1?' #'+x.n:''),'<div class="card"><p class="tiny muted" style="margin-top:0">'+esc(d.no)+' · '+esc((KOL_PF[x.pf]||KOL_PF.other)[0])+(x.due?' · post by '+dstr(x.due):'')+(x.note?' · '+esc(x.note):'')+'</p>'+
+  '<label>Where it is</label><div class="seg kdseg">'+Object.entries(KOL_PST).map(([v,l])=>'<button class="'+((p.status||'plan')===v?'on':'')+'" onclick="kpSt(this,\''+v+'\')">'+l[0]+'</button>').join('')+'</div><input type="hidden" id="kp-st" value="'+esc(p.status||'plan')+'">'+
+  '<label>Link to the post</label><input class="f" id="kp-u" value="'+esc(p.url||'')+'" placeholder="https://www.instagram.com/reel/…">'+
+  '<label>Posted on</label><input class="f" id="kp-d" type="date" value="'+esc(p.postedAt||'')+'">'+
+  '<label>Stats <small class="muted">— from their insights screenshot</small></label><div class="grid g3 klstats">'+[['views','Views'],['reach','Reach'],['likes','Likes'],['comments','Comments'],['shares','Shares'],['saves','Saves'],['clicks','Link clicks']].map(([f,l])=>'<div><small>'+l+'</small><input class="f" type="number" min="0" id="kp-'+f+'" value="'+(m[f]!=null?m[f]:'')+'"></div>').join('')+'</div>'+
+  '<label>Screenshot of the stats</label><input type="file" accept="image/*" id="kp-f" onchange="kpImg(this)"><div id="kp-img">'+(p.proof?'<img src="'+p.proof+'" class="klproof">':'')+'</div>'+
+  '<label>Notes</label><input class="f" id="kp-n" value="'+esc(p.note||'')+'" placeholder="e.g. changes asked for, comments worth noting">'+
+  '<div id="kp-e" class="tiny" style="color:var(--rose);margin:6px 0"></div><button class="btn" id="kp-go" style="width:100%;justify-content:center" onclick="kolPostSave(\''+key+'\')">'+ic('check',15)+'Save</button>'+
+  (p.url?'<a class="btn ghost" style="width:100%;justify-content:center;margin-top:8px;text-decoration:none" target="_blank" rel="noopener" href="'+esc(p.url)+'">'+ic('right',14)+'Open the post</a>':'')+'</div>');};
+window.kpSt=(b,v)=>{$('#kp-st').value=v;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));if(v==='live'&&!$('#kp-d').value)$('#kp-d').value=today();};
+window.kpImg=async inp=>{const f=inp.files&&inp.files[0];if(!f)return;try{const url=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});
+ const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});const W=Math.min(720,im.width),H=Math.round(im.height*W/im.width),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);
+ let q=.72,out=c.toDataURL('image/jpeg',q);while(out.length>140000&&q>.3){q-=.1;out=c.toDataURL('image/jpeg',q);}KPOST.img=out;$('#kp-img').innerHTML='<img src="'+out+'" class="klproof">';}catch(e){toast('That picture could not be read');}};
+window.kolPostSave=async key=>{const [did]=String(key).split('_'),d=kolDeal(did);if(!d)return;const x=kolSlots(d).find(s=>s.key===key),e=$('#kp-e');
+ const st=$('#kp-st').value,url=$('#kp-u').value.trim();if(url&&!/^https?:\/\//i.test(url)){e.textContent='The link should start with https://';return;}
+ if(st==='live'&&!$('#kp-d').value){e.textContent='When was it posted?';return;}
+ const m={};['views','reach','likes','comments','shares','saves','clicks'].forEach(f=>{const v=$('#kp-'+f).value;if(v!=='')m[f]=Math.max(0,+v||0);});
+ const ex=kolPostOf(key);const hasM=Object.keys(m).length>0,chg=JSON.stringify(m)!==JSON.stringify((ex&&ex.metrics)||{});
+ const p={dealId:d.id,kolId:d.kolId,delivId:x.id,n:x.n,pf:x.pf,kind:x.kind,due:x.due||'',status:st,url:url.slice(0,400),postedAt:$('#kp-d').value||'',metrics:m,...(hasM&&chg?{metricsAt:today()}:{}),
+  note:$('#kp-n').value.trim().slice(0,300),...(KPOST.img?{proof:KPOST.img}:{}),by:UID,byName:ME.name||'',at:kolNow()};
+ if(p.proof&&p.proof.length>150000){e.textContent='The screenshot is too large.';return;}
+ $('#kp-go').disabled=true;
+ try{await setDoc(doc(db,'kolPosts',key),p,{merge:true});if(ex)Object.assign(ex,p);else KOLC.push({id:key,...p});
+  await audit('KOL content',d.kolName+' · '+(KOL_KIND[x.kind]||KOL_KIND.other)[0]+' · '+(KOL_PST[st]||[st])[0]);window.closeModal();render();toast('Saved');}
+ catch(err){e.textContent=friendly(err);$('#kp-go').disabled=false;}};
+
+/* ---------- paying a KOL: each payment is an expense in Finance ---------- */
+window.kolPay=(did,kind)=>{const d=kolDeal(did);if(!d||!boss())return;const o=d.offer||{},R=KOLREV[d.kolId],cm=kolComm(d,R);
+ const feeLeft=r2(Math.max(0,(+o.fee||0)-kolPaid(did,'fee')-kolOwed(did,'fee'))),cmLeft=r2(Math.max(0,cm.due-kolPaid(did,'comm')-kolOwed(did,'comm')));
+ kind=kind||(feeLeft>0?'fee':cmLeft>0?'comm':'reimb');const pv=KOLPV[d.kolId]||{};
+ modal('Pay '+esc(d.kolName),'<div class="card"><label>For</label><select class="f" id="ky-k" onchange="kyAmt()">'+[['fee','Fee'],['comm','Commission'],['reimb','Paying back their expenses'],['prod','Products bought for them'],['other','Other']].map(([v,l])=>'<option value="'+v+'"'+(kind===v?' selected':'')+'>'+l+'</option>').join('')+'</select>'+
+  '<div class="grid g2"><div><label>Amount (RM)</label><input class="f" id="ky-a" type="number" step="0.01" min="0.01" value="'+(kind==='fee'?feeLeft:kind==='comm'?cmLeft:'')+'"></div><div><label>Date</label><input class="f" id="ky-d" type="date" value="'+today()+'"></div></div>'+
+  '<label>Status</label><div class="seg kdseg"><button class="on" id="ky-p1" onclick="kyStat(\'paid\')">Paid</button><button id="ky-p0" onclick="kyStat(\'unpaid\')">To pay later</button></div>'+
+  '<div id="ky-paid"><div class="grid g2"><div><label>Paid from</label><select class="f" id="ky-f"><option value="1010">Bank</option><option value="1000">Cash</option></select></div><div><label>Reference</label><input class="f" id="ky-r" placeholder="Transfer ref."></div></div></div>'+
+  '<div id="ky-due" style="display:none"><label>Pay by</label><input class="f" id="ky-dd" type="date" value="'+ymd(addDays(new Date(),+kolCfg().payDays||14))+'"></div>'+
+  (pv.bank?'<p class="tiny muted">To: '+esc(pv.legalName||d.kolName)+' · '+esc(pv.bank)+' '+esc(pv.acc||'')+'</p>':'<p class="tiny muted">Their bank details are not on file yet (Private details).</p>')+
+  '<div id="ky-e" class="tiny" style="color:var(--rose);margin:6px 0"></div><button class="btn" id="ky-go" style="width:100%;justify-content:center" onclick="kolPaySave(\''+did+'\')">'+ic('check',15)+'Save</button>'+
+  '<p class="tiny muted" style="margin:8px 0 0">Goes into Finance as an expense under 6035 KOL &amp; influencer marketing'+(kind==='comm'||kind==='fee'?', and into their CP58 for the year':'')+'.</p></div>');
+ window.__KY={feeLeft,cmLeft,st:'paid'};};
+window.kyAmt=()=>{const k=$('#ky-k').value,a=$('#ky-a');a.value=k==='fee'?window.__KY.feeLeft:k==='comm'?window.__KY.cmLeft:'';};
+window.kyStat=s=>{window.__KY.st=s;$('#ky-p1').classList.toggle('on',s==='paid');$('#ky-p0').classList.toggle('on',s!=='paid');$('#ky-paid').style.display=s==='paid'?'':'none';$('#ky-due').style.display=s==='paid'?'none':'';};
+window.kolPaySave=async did=>{const d=kolDeal(did),e=$('#ky-e');const amt=r2(+$('#ky-a').value||0),kind=$('#ky-k').value,date=$('#ky-d').value||today(),st=window.__KY.st;
+ if(!(amt>0)){e.textContent='Enter the amount.';return;}
+ const lab={fee:'KOL fee',comm:'KOL commission',reimb:'KOL expenses paid back',prod:'Products for KOL',other:'KOL payment'}[kind];
+ const x={date,amount:amt,supplier:String(d.kolName||'').slice(0,80),desc:(lab+' · '+d.no+(d.title?' · '+d.title:'')).slice(0,160),account:'6035',lines:[],ref:st==='paid'?String($('#ky-r').value||'').trim().slice(0,40):'',status:st,
+  ...(st==='paid'?{paidFrom:$('#ky-f').value,paidAt:date,dueDate:''}:{dueDate:$('#ky-dd').value||date,paidFrom:'',paidAt:''}),
+  branchId:d.branchId||ME.branchId,createdAt:kolNow(),createdBy:UID,updatedAt:kolNow(),updatedBy:UID,source:'kol',kolId:d.kolId,dealId:d.id,kolKind:kind};
+ $('#ky-go').disabled=true;
+ try{const r=await addDoc(collection(db,'expenses'),x);(KOLEXP=KOLEXP||[]).unshift({id:r.id,...x});if(typeof EXPENSES!=='undefined'&&Array.isArray(EXPENSES))EXPENSES.unshift({id:r.id,...x});
+  const p={log:kolLog(d,lab+' '+rm(amt)+(st==='paid'?' paid':' entered, to pay'))};await updateDoc(doc(db,'kolDeals',d.id),p).catch(()=>{});Object.assign(d,p);
+  await audit('KOL payment',d.kolName+' · '+lab+' · '+rm(amt)+(st==='paid'?'':' · to pay'));window.closeModal();render();toast(st==='paid'?'Payment recorded':'Entered — it shows under bills to pay in Finance');}
+ catch(err){e.textContent=friendly(err)+(/permission/i.test(String(err))?' — the date may be in a closed month':'');$('#ky-go').disabled=false;}};
+
+/* ---------- Money: what each deal cost and what is owed, and the CP58 figures ---------- */
+let KOLY=String(new Date().getFullYear());
+window.kolYear=y=>{KOLY=y;render();};
+function kolMoney(){if(!KOLEXP)return '<div class="card"><div class="skel" style="width:50%"></div></div>';
+ const ds=KOLD.filter(d=>kolSigned(d)&&d.status!=='cancelled');ds.forEach(d=>{if(!KOLUSE[d.id])kolUseLoad(d.id).then(()=>{if(TAB==='kol'&&KOLV.v==='money')render();});if(!KOLREV[d.kolId])kolResLoad(d.kolId).then(()=>{if(TAB==='kol'&&KOLV.v==='money')render();});});
+ const rows=ds.map(d=>{const o=d.offer||{},u=KOLUSE[d.id],cm=kolComm(d,KOLREV[d.kolId]);return {d,given:u?u.value:null,fee:+o.fee||0,feePaid:kolPaid(d.id,'fee'),cmDue:cm.due,cmPaid:kolPaid(d.id,'comm'),owed:kolOwed(d.id),other:kolPaid(d.id,'reimb')+kolPaid(d.id,'prod')+kolPaid(d.id,'other')};});
+ const ys=[...new Set([String(new Date().getFullYear()),...KOLEXP.map(x=>String(x.date).slice(0,4)),...KOLD.map(d=>String(d.start).slice(0,4))])].sort().reverse();
+ const cp=kolCp58(KOLY);
+ return '<div class="card"><div class="sec-h"><h3 style="margin:0">'+ic('wallet',15)+' By deal</h3></div>'+(rows.length?'<div class="scroll"><table class="kltable"><tr><th>Deal</th><th class="num">Treatments given</th><th class="num">Fee paid</th><th class="num">Commission earned</th><th class="num">Commission paid</th><th class="num">Other paid</th><th class="num">Still to pay</th><th></th></tr>'+
+  rows.map(r=>{const left=Math.max(0,r.fee-r.feePaid)+Math.max(0,r.cmDue-r.cmPaid);return '<tr><td><a style="cursor:pointer" onclick="kolGo(\'deals\',\'\',\''+r.d.id+'\')"><b>'+esc(r.d.no)+'</b></a><div class="tiny muted">'+esc(r.d.kolName)+'</div></td><td class="num">'+(r.given==null?'…':rm(r.given))+'</td>'+
+   '<td class="num">'+rm(r.feePaid)+(r.fee?' <small class="muted">/ '+rm(r.fee)+'</small>':'')+'</td><td class="num">'+rm(r.cmDue)+'</td><td class="num">'+rm(r.cmPaid)+'</td><td class="num">'+rm(r.other)+'</td><td class="num"><b'+(left>0.009?' class="red"':'')+'>'+rm(left)+'</b>'+(r.owed?'<div class="tiny muted">'+rm(r.owed)+' entered</div>':'')+'</td>'+
+   '<td>'+(boss()?'<button class="btn sm ghost" onclick="kolPay(\''+r.d.id+'\')">Pay</button>':'')+'</td></tr>';}).join('')+'</table></div>':'<p class="tiny muted" style="margin:0">No signed deal yet.</p>')+'</div>'+
+  '<div class="card"><div class="sec-h"><h3 style="margin:0">'+ic('note',15)+' CP58 · incentives in a year</h3><select class="f" style="width:auto;margin:0" onchange="kolYear(this.value)">'+ys.map(y=>'<option'+(y===KOLY?' selected':'')+'>'+y+'</option>').join('')+'</select></div>'+
+  '<p class="tiny muted" style="margin:0 0 8px">Cash = fees and commission paid in the year. Non-cash = treatments given (at their price) and products. LHDN expects a CP58 for anyone whose total is over RM5,000 in the year, issued by 31 March of the next year. Check the figures with your accountant.</p>'+
+  (cp.length?'<div class="scroll"><table class="kltable"><tr><th>KOL</th><th class="num">Cash</th><th class="num">Non-cash</th><th class="num">Total</th><th></th></tr>'+cp.map(r=>'<tr><td><b>'+esc(r.k.name)+'</b>'+(r.ready?'':' <span class="pill klst coral">IC/address missing</span>')+'</td><td class="num">'+rm(r.cash)+'</td><td class="num">'+(r.nc==null?'…':rm(r.nc))+'</td><td class="num"><b>'+rm(r.cash+(r.nc||0))+'</b>'+(r.cash+(r.nc||0)>5000?'<div class="tiny red">CP58 needed</div>':'')+'</td>'+
+   '<td><button class="btn sm ghost" onclick="kolCp58Doc(\''+r.k.id+'\')">'+ic('print',13)+'Statement</button></td></tr>').join('')+'</table></div>':'<p class="tiny muted" style="margin:0">Nothing given or paid in '+KOLY+'.</p>')+'</div>';}
+function kolCp58(y){const out=[];(KOLS||[]).forEach(k=>{const cash=r2((KOLEXP||[]).filter(x=>x.kolId===k.id&&x.status==='paid'&&String(x.paidAt||x.date).startsWith(y)&&['fee','comm','other'].includes(x.kolKind)).reduce((a,x)=>a+(+x.amount||0),0));
+ const prod=r2((KOLEXP||[]).filter(x=>x.kolId===k.id&&x.status==='paid'&&String(x.paidAt||x.date).startsWith(y)&&x.kolKind==='prod').reduce((a,x)=>a+(+x.amount||0),0));
+ const R=KOLREV[k.id];if(!R&&KOLD.some(d=>d.kolId===k.id))kolResLoad(k.id).then(()=>{if(TAB==='kol'&&KOLV.v==='money')render();});
+ const nc=R?r2(R.barter.filter(s=>String(s.date).startsWith(y)).reduce((a,s)=>a+(+s.kolValue||0),0)+prod):null;
+ if(cash||nc||prod){const pv=KOLPV[k.id]||{};out.push({k,cash,nc,ready:!!(pv.ic&&pv.addr)});}});return out.sort((a,b)=>(b.cash+(b.nc||0))-(a.cash+(a.nc||0)));}
+window.kolCp58Doc=id=>{const k=kolOf(id),pv=KOLPV[id]||{},y=KOLY,b=D.meta.biz||{};const R=KOLREV[id];
+ const ex=(KOLEXP||[]).filter(x=>x.kolId===id&&x.status==='paid'&&String(x.paidAt||x.date).startsWith(y));
+ const fee=r2(ex.filter(x=>x.kolKind==='fee').reduce((a,x)=>a+(+x.amount||0),0)),comm=r2(ex.filter(x=>x.kolKind==='comm').reduce((a,x)=>a+(+x.amount||0),0)),oth=r2(ex.filter(x=>x.kolKind==='other').reduce((a,x)=>a+(+x.amount||0),0)),prod=r2(ex.filter(x=>x.kolKind==='prod').reduce((a,x)=>a+(+x.amount||0),0));
+ const tr=R?R.barter.filter(s=>String(s.date).startsWith(y)):[],trv=r2(tr.reduce((a,s)=>a+(+s.kolValue||0),0));
+ let ov=document.getElementById('klov');if(!ov){ov=document.createElement('div');ov.id='klov';ov.className='klov';document.body.appendChild(ov);}
+ ov.innerHTML='<div class="klovbar noprint"><button class="btn sm" onclick="kolPrint()">'+ic('print',14)+'Print / PDF</button><button class="iconbtn" onclick="kolDocClose()">'+ic('close',18)+'</button></div><div class="klpaper"><div class="kldoc">'+
+  '<div class="kldh"><div class="kldbrand">'+esc(coName())+'</div><div class="kldtitle">Penyata insentif kepada ejen · Statement of incentives</div><div class="kldno">Tahun / Year '+y+' · untuk penyediaan Borang CP58 / for preparing Form CP58</div></div>'+
+  '<table class="kldt"><tr><th colspan="2">Pembayar / Payer</th></tr><tr><td>Nama / Name</td><td>'+esc(coName())+'</td></tr><tr><td>No. pendaftaran / Registration no.</td><td>'+esc(b.ssm||'—')+'</td></tr><tr><td>Alamat / Address</td><td>'+esc(kolBizAddr()||'—')+'</td></tr>'+
+  '<tr><th colspan="2">Penerima / Recipient</th></tr><tr><td>Nama / Name</td><td>'+esc(pv.legalName||k.name)+'</td></tr><tr><td>No. K/P / IC no.</td><td>'+esc(pv.ic||'—')+'</td></tr><tr><td>No. cukai / TIN</td><td>'+esc(pv.tin||'—')+'</td></tr><tr><td>Alamat / Address</td><td>'+esc(pv.addr||'—')+'</td></tr></table>'+
+  '<table class="kldt"><tr><th>Insentif / Incentive</th><th class="n">RM</th></tr><tr><td colspan="2"><b>A. Wang tunai / Monetary</b></td></tr><tr><td>Yuran / Fees</td><td class="n">'+fee.toFixed(2)+'</td></tr><tr><td>Komisen / Commission</td><td class="n">'+comm.toFixed(2)+'</td></tr><tr><td>Lain-lain / Others</td><td class="n">'+oth.toFixed(2)+'</td></tr>'+
+  '<tr><td colspan="2"><b>B. Bukan wang tunai / Non-monetary</b></td></tr><tr><td>Rawatan tanpa caj (nilai harga) / Free treatments (at price) — '+tr.length+' bil / bills</td><td class="n">'+trv.toFixed(2)+'</td></tr><tr><td>Produk / Products</td><td class="n">'+prod.toFixed(2)+'</td></tr>'+
+  '<tr><td><b>Jumlah / Total</b></td><td class="n"><b>'+(fee+comm+oth+trv+prod).toFixed(2)+'</b></td></tr></table>'+
+  '<p class="kldfoot">Disediakan daripada rekod sistem pada '+dstr(today())+'. Nilai rawatan dicatat pada harga jualan; LHDN menilai insentif bukan wang tunai pada kos sebenar kepada syarikat — semak dengan akauntan sebelum mengisi Borang CP58. / Prepared from the system records. Treatments are valued at their selling price; LHDN values non-monetary incentives at the actual cost to the company — check with your accountant before filling in Form CP58.</p></div></div>';
+ ov.onclick=e=>{if(e.target===ov)kolDocClose();};document.body.classList.add('klopen');};
+
+/* ---------- Checkout: the KOL's treatments come off the bill ---------- */
+function kolCartAlloc(d){const L=kolLeft(d);if(!L)return null;const items=[],left={};L.svc.forEach(s=>{left[s.id]=s.left;});let credit=L.credit,val=0;
+ cart.items.forEach((i,ix)=>{if(i.kind!=='service'||!(+i.qty>0))return;const unit=r2(lineAmt(i)/i.qty);
+  const n=Math.min(+i.qty,left[i.id]||0);if(n>0){left[i.id]-=n;items.push({id:i.id,name:i.name,qty:n,value:r2(unit*n),ix});val+=unit*n;}
+  const rest=+i.qty-n;if(rest>0&&credit>0){const c=r2(Math.min(credit,unit*rest));if(c>0){credit=r2(credit-c);items.push({id:i.id,name:i.name,qty:0,value:c,credit:true,ix});val+=c;}}});
+ return {items,value:r2(val)};}
+function kolSync(){if(!cart.kolDeal)return;const d=kolDeal(cart.kolDeal),k=d&&kolOf(d.kolId);
+ if(!d||!k||k.customerId!==cart.customerId||!kolLive(d)){window.kolUntake(true);return;}
+ const a=kolCartAlloc(d);if(!a)return;if(Math.abs(a.value-(+cart.kolDisc||0))>0.009){cart.discount=r2(Math.max(0,(+cart.discount||0)-(+cart.kolDisc||0)+a.value));cart.kolDisc=a.value;}cart.kolItems=a.items;}
+{const _q=quoteBar;quoteBar=function(){let h=_q.apply(this,arguments);if(!cart.customerId||cart.customerId==='__walkin')return h;
+ if(!KOLS){kolLoad();return h;}const k=kolByCust(cart.customerId);if(!k){if(cart.kolDeal)window.kolUntake(true);return h;}
+ const ds=kolDealsOf(k.id).filter(d=>kolDState(d)==='live'&&((d.offer||{}).svc||[]).length+(+(d.offer||{}).credit||0)>0);
+ const pend=kolDealsOf(k.id).filter(d=>['draft','sent','signed'].includes(kolDState(d)));
+ if(!ds.length){if(cart.kolDeal)window.kolUntake(true);return (pend.length?'<div class="membar klbar0"><span>'+ic('star',13)+' '+esc(k.name)+' is a KOL — deal '+esc(pend[0].no)+' is '+(kolDState(pend[0])==='signed'?'signed but starts '+dshort(pend[0].start):'not signed yet')+', so this bill is charged as normal.</span></div>':'')+h;}
+ ds.forEach(d=>{if(!KOLUSE[d.id])kolUseLoad(d.id).then(()=>{if(TAB==='pos')render();});});
+ if(cart.kolDeal)kolSync();
+ const bar='<div class="membar klbar0">'+ds.map(d=>{const L=kolLeft(d);if(!L)return '<span>'+ic('star',13)+' KOL '+esc(k.name)+' · '+esc(d.no)+' · checking what is left…</span>';
+  const left=L.svc.filter(s=>s.left>0).map(s=>s.left+'× '+esc(s.name)).concat(L.credit>0?[rm(L.credit)+' credit']:[]).join(', ');
+  if(cart.kolDeal===d.id)return '<span>'+ic('star',13)+' KOL collaboration '+esc(d.no)+' · <b>'+rm(cart.kolDisc||0)+'</b> taken off ('+(cart.kolItems||[]).map(i=>esc(i.name)+(i.qty>1?' ×'+i.qty:'')+(i.credit?' (credit)':'')).join(', ')+') <button class="btn sm ghost" onclick="kolUntake()">Undo</button></span>';
+  const a=kolCartAlloc(d);return '<span>'+ic('star',13)+' KOL '+esc(k.name)+' · '+esc(d.no)+' · left: '+(left||'nothing')+(a&&a.value>0?' <button class="btn sm ghost" onclick="kolTake(\''+d.id+'\')">Take as KOL collaboration ('+rm(a.value)+')</button>':left?' <span class="muted">— add the treatment to the bill</span>':'')+'</span>';}).join('')+'</div>';
+ return bar+h;};}
+window.kolTake=did=>{const d=kolDeal(did);if(!d)return;if(cart.kolDeal&&cart.kolDeal!==did)window.kolUntake(true);const a=kolCartAlloc(d);if(!a||!(a.value>0)){toast('Nothing on this bill is covered by the deal');return;}
+ cart.discount=r2((+cart.discount||0)-(+cart.kolDisc||0)+a.value);cart.kolDeal=did;cart.kolDisc=a.value;cart.kolItems=a.items;render();toast(rm(a.value)+' taken off as KOL collaboration');};
+window.kolUntake=quiet=>{if(!cart.kolDeal)return;cart.discount=r2(Math.max(0,(+cart.discount||0)-(+cart.kolDisc||0)));cart.kolDeal='';cart.kolDisc=0;cart.kolItems=[];if(quiet!==true)render();};
+/* stamped on the bill when it is saved */
+function kolSaleX(c){const x={};
+ if(c&&c.kolDeal&&+c.kolDisc>0){const d=kolDeal(c.kolDeal);if(d)Object.assign(x,{kolId:d.kolId,kolDealId:d.id,kolName:d.kolName||'',kolNo:d.no||'',kolValue:r2(+c.kolDisc),kolItems:(c.kolItems||[]).map(i=>({id:i.id,name:i.name,qty:i.qty,value:i.value,...(i.credit?{credit:true}:{})}))});}
+ const v=c&&c.voucher;if(v&&v.kind==='kol'&&v.kolId){x.kolRef=v.kolId;if(c.customerId&&c.customerId!=='__walkin')KOLPENDC={cid:c.customerId,kid:v.kolId,code:v.id,how:'code'};}
+ if(x.kolDealId)delete KOLUSE[x.kolDealId];return x;}
+{const _co=window.checkout;window.checkout=async function(){const r=await _co.apply(this,arguments);const P=KOLPENDC;KOLPENDC=null;
+ if(P){const c=cust(P.cid);if(c&&!c.kolId&&!(kolByCust(P.cid))){const p={kolId:P.kid,kolCode:P.code,kolAt:today(),kolHow:P.how};try{await updateDoc(doc(db,'customers',P.cid),p);Object.assign(c,p);delete KOLREV[P.kid];}catch(e){console.warn('kol attribution',e);}}}
+ return r;};}
+/* a new client from a KOL's web-form link or an online booking made with their code */
+{const _ra=refAttach;refAttach=async function(data){const r=await _ra.apply(this,arguments);
+ try{if(data&&!data.kolId){if(!KOLS)await kolLoad();let code='';
+  if(data.leadId&&typeof LEADS!=='undefined'){const l=LEADS.find(x=>x.id===data.leadId);if(l&&l.campaign)code=String(l.campaign).toUpperCase();}
+  if(!code&&KOLHINT)code=String(KOLHINT).toUpperCase().replace(/\s/g,'');
+  const k=code&&(KOLS||[]).find(x=>x.code===code);if(k)Object.assign(data,{kolId:k.id,kolCode:k.code,kolAt:today(),kolHow:data.leadId?'web form':'online booking',...(data.source==='Other'||!data.source?{source:'KOL / Influencer'}:{})});}}catch(e){}
+ return r;};}
+if(typeof window.wbNewClient==='function'){const _wn=window.wbNewClient;window.wbNewClient=async function(id){try{const a=wbFind(id);KOLHINT=(a&&a.refCode)||'';}catch(e){}try{return await _wn.apply(this,arguments);}finally{KOLHINT='';}};}
+if(Array.isArray(SOURCES)&&!SOURCES.includes('KOL / Influencer'))SOURCES.splice(Math.max(0,SOURCES.length-1),0,'KOL / Influencer');
+if(Array.isArray(LEAD_SOURCES)&&!LEAD_SOURCES.includes('KOL / Influencer'))LEAD_SOURCES.splice(Math.max(0,LEAD_SOURCES.length-1),0,'KOL / Influencer');
+
+/* ---------- the client's profile ---------- */
+{const _cp=custProfile;custProfile=function(c){const h=_cp.apply(this,arguments);if(!KOLS){kolLoad();return h;}
+ const me=kolByCust(c.id),from=c.kolId&&kolOf(c.kolId);let card='';
+ if(me){const ds=kolDealsOf(me.id),lv=ds.find(d=>kolDState(d)==='live');
+  card='<div class="card klccard"><div class="sec-h"><h3>'+ic('star',14)+' KOL</h3>'+(can('report')?'<button class="btn sm ghost" onclick="kolGo(\'list\',\''+me.id+'\')">Open</button>':'')+'</div><p class="tiny" style="margin:0">'+esc(kolMainH(me))+' · '+kolNum(kolFol(me))+' followers · '+kolStageTag(me)+'</p>'+
+   (lv?'<p class="tiny muted" style="margin:6px 0 0">'+esc(lv.no)+' running until '+dshort(lv.end)+'. Their free treatments come off the bill at Checkout.</p>':ds.length?'<p class="tiny muted" style="margin:6px 0 0">No deal running now.</p>':'')+'</div>';}
+ else if(from)card='<div class="card klccard"><div class="sec-h"><h3>'+ic('star',14)+' Came from a KOL</h3>'+(boss()?'<button class="btn sm ghost" onclick="kolAttr(\''+c.id+'\')">Change</button>':'')+'</div><p class="tiny" style="margin:0"><b>'+esc(from.name)+'</b> '+esc(kolMainH(from))+' · '+esc(c.kolHow||'marked')+' · '+dshort(c.kolAt||'')+'</p></div>';
+ else if((KOLS||[]).length&&(c.source==='KOL / Influencer'||boss()))card='<div class="card klccard klcmini"><span class="tiny muted">'+ic('star',12)+' Came from a KOL?</span><button class="btn sm ghost" onclick="kolAttr(\''+c.id+'\')">Choose</button></div>';
+ if(!card)return h;const i=h.indexOf('<div class="card clcard">');return i<0?h+card:h.slice(0,i)+card+h.slice(i);};}
+window.kolAttr=cid=>{const c=cust(cid);if(!c)return;const L=(KOLS||[]).filter(k=>k.stage!=='blocked');
+ modal('Which KOL brought '+esc(c.name)+'?','<div class="card"><select class="f" id="ka-k"><option value="">— nobody —</option>'+L.map(k=>'<option value="'+k.id+'"'+(c.kolId===k.id?' selected':'')+'>'+esc(k.name)+' · '+esc(kolMainH(k))+'</option>').join('')+'</select>'+
+  '<label>Since</label><input class="f" type="date" id="ka-d" value="'+esc(c.kolAt||today())+'"><p class="tiny muted">Their bills for the next '+kolCfg().window+' days count towards the KOL\'s results'+(KOLD.some(d=>+((d.offer||{}).comm||{}).pct>0)?' and commission':'')+'.</p>'+
+  '<button class="btn" style="width:100%;justify-content:center" onclick="kolAttrSave(\''+cid+'\')">'+ic('check',15)+'Save</button></div>');};
+window.kolAttrSave=async cid=>{const c=cust(cid),kid=$('#ka-k').value,k=kolOf(kid);const p=kid?{kolId:kid,kolCode:k.code||'',kolAt:$('#ka-d').value||today(),kolHow:'marked'}:{kolId:'',kolCode:'',kolAt:'',kolHow:''};
+ try{await updateDoc(doc(db,'customers',cid),p);Object.assign(c,p);Object.keys(KOLREV).forEach(x=>delete KOLREV[x]);await audit('Client KOL source',c.name+' · '+(k?k.name:'none'));window.closeModal();render();}catch(e){toast(friendly(e));}};
+
+/* ---------- Settings ---------- */
+{const _w=stgWrap;stgWrap=function(html){if(!boss())return _w.call(this,html);const C=kolCfg();
+ const n=(id,l,v,a)=>'<div><label>'+l+'</label><input class="f" id="'+id+'" type="number" '+(a||'min="0"')+' value="'+v+'"></div>';
+ const card='<div class="card"><div class="sec-h"><h2>'+ic('star',16)+' KOL collaborations</h2></div><p class="tiny muted" style="margin-top:0">The starting terms of every new KOL agreement. Each deal can change its own.</p>'+
+  '<div class="grid g2"><div><label>Signs for the company</label><input class="f" id="kc-s" value="'+esc(C.signer||'')+'" placeholder="'+esc(ME.name||'')+'"></div><div><label>Title</label><input class="f" id="kc-t" value="'+esc(C.signerTitle||'')+'"></div></div>'+
+  '<div class="grid g3">'+n('kc-keep','Keep posts up (days)',C.keepDays)+n('kc-use','Reuse content (months)',C.usageMonths)+n('kc-rev','Draft in (days before)',C.reviewDays)+n('kc-rv','Revisions allowed',C.revisions)+n('kc-pay','Pay within (days)',C.payDays)+n('kc-ns','Change notice (hours)',C.noShowHrs)+
+   n('kc-st','Stats within (days)',C.statsDays)+n('kc-win','Sales count for (days)',C.window,'min="7" max="365"')+n('kc-late','Late after (days)',C.lateDays)+'</div>'+
+  '<div class="grid g2"><div><label>No other spa for (days after)</label><input class="f" id="kc-ed" type="number" min="0" value="'+C.exclDays+'"></div><div><label>In</label><input class="f" id="kc-ea" value="'+esc(C.exclArea||'')+'"></div></div>'+
+  '<div class="grid g2"><div><label>Tag</label><input class="f" id="kc-m" value="'+esc(C.mention||'')+'" placeholder="@luuna.skinspa"></div><div><label>Hashtags</label><input class="f" id="kc-h" value="'+esc(C.hashtags||'')+'"></div></div>'+
+  '<label>Extra clause in every agreement <small class="muted">(optional)</small></label><textarea class="f" id="kc-x" rows="3" maxlength="1500">'+esc(C.extra||'')+'</textarea>'+
+  '<p class="tiny muted">The agreement is a starting template. Have a lawyer read it once before the first one is signed.</p>'+
+  '<button class="btn sm" onclick="kolCfgSave()">'+ic('check',13)+'Save</button></div>';
+ return _w.call(this,html+card);};}
+window.kolCfgSave=async()=>{const g=(id,lo,hi,def)=>Math.max(lo,Math.min(hi,Math.round(+$('#'+id).value)||def));
+ const v={signer:$('#kc-s').value.trim().slice(0,80),signerTitle:$('#kc-t').value.trim().slice(0,60),keepDays:g('kc-keep',0,730,90),usageMonths:g('kc-use',0,60,6),reviewDays:g('kc-rev',0,30,3),revisions:g('kc-rv',0,10,2),payDays:g('kc-pay',1,90,14),
+  noShowHrs:g('kc-ns',0,168,24),statsDays:g('kc-st',1,60,7),window:g('kc-win',7,365,90),lateDays:g('kc-late',1,60,7),exclDays:g('kc-ed',0,365,30),exclArea:$('#kc-ea').value.trim().slice(0,60),
+  mention:$('#kc-m').value.trim().slice(0,60),hashtags:$('#kc-h').value.trim().slice(0,120),extra:$('#kc-x').value.trim().slice(0,1500)};
+ try{await setDoc(doc(db,'meta','settings'),{kolCfg:v},{merge:true});D.meta.kolCfg=v;await audit('KOL settings','');toast('Saved');render();}catch(e){toast(friendly(e));}};
+STG_DESC.push([/^KOL collaborations/,'Starting terms of KOL agreements: who signs, how long posts stay up, reuse, payment']);
+{const g=STG_GROUPS.find(x=>x.k==='mkt');if(g){g.m=/^(Scratch|Come-back|Referral|Leads|Games|KOL)/;g.d=g.d+', KOL agreements';}}
+
+/* ---------- the tab, the home tile, the books ---------- */
+TABS.splice(TABS.findIndex(t=>t.id==='crm')+1,0,{id:'kol',ic:'star',label:'KOL',perm:'report',group:'Clients',desc:'Influencers: deals, agreements, content, cost and results'});
+{const _tb=tileBadge;tileBadge=function(t){if(t.id!=='kol')return _tb.apply(this,arguments);if(!KOLS){kolLoad();return '';}
+ const late=KOLD.filter(d=>['live','over'].includes(kolDState(d))).flatMap(d=>kolSlots(d).filter(s=>kolSlotSt(d,s)==='late')).length,sign=KOLD.filter(d=>kolDState(d)==='sent').length,live=KOLD.filter(d=>kolDState(d)==='live').length;
+ return late?late+' late':sign?sign+' to sign':live?live+' running':'';};}
+if(!COA.some(a=>a[0]==='6035'))COA.splice(COA.findIndex(a=>a[0]==='6040'),0,['6035','KOL & influencer marketing','expense']);
+
+/* a KOL's code is for their followers: not for the KOL, and "first visit only" means it */
+{const _vp=voucherProblem;voucherProblem=function(v,sub,customerId,line){const p=_vp.apply(this,arguments);if(p||!v||v.kind!=='kol')return p;
+ const k=kolOf(v.kolId);if(k&&customerId&&k.customerId===customerId)return 'This is '+k.name+'\'s own code — it is for their followers.';
+ const d=v.dealId&&kolDeal(v.dealId);if(d&&['cancelled'].includes(kolDState(d)))return 'This KOL deal was cancelled, so the code no longer works.';
+ if(v.firstOnly&&customerId){const c=cust(customerId);if(SALES.some(s=>s.customerId===customerId&&!s.voided)||(c&&(+c.visits||0)>0))return 'This code is for first-time clients only.';}
+ return '';};}
+
+NV_IMG.kol='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22c%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2212%22/%3E%3C/clipPath%3E%3C/defs%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2212%22%20fill%3D%22%23F9DCE7%22/%3E%3Cg%20clip-path%3D%22url%28%23c%29%22%3E%3C/g%3E%3Crect%20x%3D%2215%22%20y%3D%229.5%22%20width%3D%2218%22%20height%3D%2229%22%20rx%3D%224%22%20fill%3D%22%23FCFAF7%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M21.5%2013h5%22%20fill%3D%22none%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M24%2018.5l1.9%203.9%204.3.6-3.1%203%20.7%204.3-3.8-2-3.8%202%20.7-4.3-3.1-3%204.3-.6z%22%20fill%3D%22%23F2D21E%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Crect%20x%3D%2229.5%22%20y%3D%2226%22%20width%3D%2210.5%22%20height%3D%228.5%22%20rx%3D%223%22%20fill%3D%22%23E8696E%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32.2%2034.5l-1.2%203%203.4-3%22%20fill%3D%22%23E8696E%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34.75%2032.6c-1.6-1-2.4-1.9-2.4-2.8%200-.8.6-1.3%201.3-1.3.5%200%20.9.3%201.1.7.2-.4.6-.7%201.1-.7.7%200%201.3.5%201.3%201.3%200%20.9-.8%201.8-2.4%202.8z%22%20fill%3D%22%23FCFAF7%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%222.6%22/%3E%3C/svg%3E';
 
 </script>
