@@ -4146,6 +4146,17 @@ html.alm .klcard:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(-
 html.alm .klava{border-width:1.5px}
 html.alm .kdval{background:#F5F1ED;border:1.5px dashed #2F2E2C}
 html.alm [onclick*="go('kol')"]{--tc:#F9DCE7;--td:#D9577E}
+/* 31g · unlimited packages */
+.unlper{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.unlper button{font:inherit;font-size:11.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;color:inherit}.unlper button.on{background:var(--ink,#2f2e2c);color:#fff;border-color:var(--ink,#2f2e2c)}
+.unlrules{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.unlrules>b{display:inline-flex;gap:5px;align-items:center;margin-right:8px}.unlrules .grid{margin-top:6px}.unlrules .f{margin:0}
+.unlpill{background:#e7defa;color:#4b3591;font-size:10.5px;vertical-align:middle}
+.unlbox{border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}.unlhead{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.unlstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.unlstats div{background:#f6f1ea;border-radius:10px;padding:7px 9px}.unlstats small{display:block;font-size:10.5px;color:var(--ink-3,#777)}.unlstats b{font-size:15px}
+@media(max-width:480px){.unlstats{grid-template-columns:repeat(2,1fr)}}
+.unlline{padding:7px 0;border-top:1px solid var(--line);margin-top:6px}
+.pkdtype{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.pkdtype{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.pkdtype{grid-template-columns:1fr}}
+html.alm .unlstats div{background:#F5F1ED;border:1.5px solid #2F2E2C}html.alm .unlbox{border:1.5px solid #2F2E2C;box-shadow:3px 3px 0 #2F2E2C;background:var(--surface,#FCFAF7)}
+.unlbal{margin:7px 0;padding:7px 9px;border-radius:10px;background:#f1ecfb}html.alm .unlbal{background:#EFE9FA;border:1.5px dashed #2F2E2C}
 </style>
 <div id="splash" class="spl" role="status" aria-live="polite"><div class="spl-in">
  <div class="spl-mark"><span class="spl-ring"></span><span class="spl-ring"></span><img id="spl-logo" alt="" hidden><b id="spl-ini">S</b></div>
@@ -4444,7 +4455,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-03a';
+const BUILD='2026-12-04a';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -5747,7 +5758,7 @@ function custHistory(c){
  H.redemptions.forEach(r=>events.push({at:r.at,kind:'redeem',icon:'check',
   open:"redeemDetail('"+r.id+"')",
   title:'Redeemed '+(r.serviceName||'session'),meta:(r.staffName||'')+
-  (r.remaining!==undefined?' · '+r.remaining+' left after this':''),tag:'Package'}));
+  (r.unl?' · unlimited, visit '+(r.useNo||1):r.remaining!=null?' · '+r.remaining+' left after this':''),tag:'Package'}));
  events.sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
  const pkgCard=H.packages.length?'<div class="card"><div class="sec-h"><h3>'+ic('package',15)+
   ' Packages and balances</h3><span class="pill">'+H.packages.length+'</span></div>'+
@@ -5759,21 +5770,21 @@ function custHistory(c){
    const reds=H.redemptions.filter(r=>r.customerPackageId===p.id)
      .sort((a,b)=>String(b.at).localeCompare(String(a.at)));
    return '<div class="item" style="cursor:default"><div class="spread"><b>'+esc(pk.name||'Package')+'</b>'+
-    (d<0?'<span class="pill r">Expired '+dshort(p.expiry)+'</span>':
+    (p.unlimited&&unlStart(p)>today()?'<span class="pill b">Starts '+dshort(unlStart(p))+'</span>':d<0?'<span class="pill r">Expired '+dshort(p.expiry)+'</span>':
      '<span class="pill '+(d<=45?'a':'g')+'">'+d+' days left</span>')+'</div>'+
     '<div class="tiny muted" style="margin:6px 0">Bought '+dstr(p.soldAt)+' for '+rm(p.price)+
-    ' · value still owed '+rm(tot?p.price*left/tot:0)+'</div>'+
-    (p.balances||[]).map(b=>'<div style="margin:7px 0">'+
+    ' · value still owed '+rm(p.unlimited?cpVal(p):(tot?p.price*left/tot:0))+'</div>'+
+    (p.unlimited?unlBalHTML(p):(p.balances||[]).map(b=>'<div style="margin:7px 0">'+
      '<div class="spread tiny"><span>'+esc(svc(b.serviceId).name||b.serviceId)+'</span>'+
      '<span><b>'+b.left+'</b> of '+b.total+' left</span></div>'+
      '<div class="bar"><i class="brass" style="width:'+(b.total?(b.total-b.left)/b.total*100:0)+
-     '%"></i></div></div>').join('')+
+     '%"></i></div></div>').join(''))+
     (reds.length?'<div class="tiny muted" style="margin-top:9px">'+ic('history',12)+' Sessions used</div>'+
      reds.map(r=>'<div class="item" style="margin:6px 0 0;padding:8px 10px" onclick="redeemDetail(\''+
       r.id+'\')"><div class="spread"><span class="tiny">'+esc(r.serviceName||'')+'</span>'+
       '<span class="tiny muted">'+dshort(r.at)+' · '+tstr(r.at)+'</span></div>'+
       '<div class="tiny muted">'+esc(r.staffName||'')+
-      (r.remaining!==undefined?' · '+r.remaining+' left after':'')+'</div></div>').join('')
+      (r.unl?' · visit '+(r.useNo||1):r.remaining!=null?' · '+r.remaining+' left after':'')+'</div></div>').join('')
      :'<div class="tiny muted" style="margin-top:8px">No sessions used yet.</div>')+
     '</div>';}).join('')+'</div>':'';
  let h='<div class="grid g3" style="margin-bottom:12px">'+
@@ -6271,7 +6282,7 @@ function posClientNote(){
   new Date(p.expiry)>=new Date());
  const bits=[];
  if(held.length)bits.push(ic('package',12)+' '+held.length+' active package'+(held.length>1?'s':'')+': '+
-  held.map(p=>esc(cpName(p))+' ('+(p.balances||[]).reduce((a,b)=>a+b.left,0)+' left)').join(', '));
+  held.map(p=>esc(cpName(p))+' ('+(p.unlimited?'unlimited':(p.balances||[]).reduce((a,b)=>a+b.left,0)+' left')+')').join(', '));
  const owe=owedBy(c.id);
  if(owe.length)bits.push('<span class="odue">'+ic('wallet',12)+' Owes '+rm(owedSum(owe))+' on '+owe.length+
   ' bill'+(owe.length>1?'s':'')+'</span> <button class="btn sm ghost" style="padding:3px 9px" '+
@@ -6568,7 +6579,7 @@ function memberPkgCard(cid){
  if(!list.length)return '<div class="card"><div class="sec-h"><h3>'+ic('package',15)+
   ' Packages</h3></div><div class="tiny muted">No packages bought yet.</div></div>';
  const active=list.filter(p=>(p.balances||[]).some(x=>x.left>0)&&!pkgExpired(p));
- const left=active.reduce((a,p)=>a+(p.balances||[]).reduce((x,b)=>x+b.left,0),0);
+ const left=active.reduce((a,p)=>a+(p.unlimited?0:(p.balances||[]).reduce((x,b)=>x+b.left,0)),0);
  return '<div class="card"><div class="sec-h"><h3>'+ic('package',15)+' Packages</h3>'+
   '<span class="pill g">'+left+' session'+(left===1?'':'s')+' left</span></div>'+
   list.map(p=>{
@@ -6580,12 +6591,12 @@ function memberPkgCard(cid){
     (rem===0?'<span class="pill">Used up</span>':exp?'<span class="pill r">Expired '+dshort(p.expiry)+'</span>':
      '<span class="pill '+(d<=30?'a':'g')+'">'+d+' days left</span>')+'</div>'+
     '<div class="tiny muted" style="margin:4px 0 6px">Bought '+dstr(p.soldAt)+
-    (p.invoiceNo?' · '+esc(p.invoiceNo):'')+' · '+rem+' of '+tot+' sessions left</div>'+
+    (p.invoiceNo?' · '+esc(p.invoiceNo):'')+' · '+(p.unlimited?'unlimited · used '+(+((p.unlState||{}).used)||0)+'×':rem+' of '+tot+' sessions left')+'</div>'+
     (p.saleId&&!p.prepaid?pkgConfLine(p):'')+
-    (p.balances||[]).map(b=>'<div style="margin:6px 0"><div class="spread tiny"><span>'+
+    (p.unlimited?unlBalHTML(p):(p.balances||[]).map(b=>'<div style="margin:6px 0"><div class="spread tiny"><span>'+
      esc(svc(b.serviceId).name||b.serviceId)+'</span><span><b>'+b.left+'</b> of '+b.total+
      '</span></div><div class="bar"><i class="brass" style="width:'+
-     (b.total?(b.total-b.left)/b.total*100:0)+'%"></i></div></div>').join('')+
+     (b.total?(b.total-b.left)/b.total*100:0)+'%"></i></div></div>').join(''))+
     (bill?'<div class="tiny odue" style="margin-top:6px">'+ic('alert',11)+' Bill '+esc(bill.invoiceNo||'')+
      ' still has '+rm(saleBalance(bill))+' owing</div>':'')+'</div>';}).join('')+
   (active.length?'<button class="btn sm" style="margin-top:4px" onclick="redeemAtCheckout(\''+cid+'\')">'+
@@ -10942,7 +10953,7 @@ function buildReceiptPDF(s,jsPDF){
   if(it.kind==='package'){const pi=pkgItemsOf(it);
    notes.push('Prepaid package'+(pi.length?': '+pi.map(z=>z.n+'x '+(svc(z.serviceId).name||'')).join(', '):''));}
   if(it.kind==='redeem')notes.push('Package session'+(it.pkgName?' from '+it.pkgName:'')+
-   (it.remaining!==undefined?' - '+it.remaining+' left after this':'')+' - no charge');
+   (it.unl?' - unlimited, visit '+(it.useNo||1):it.remaining!==undefined?' - '+it.remaining+' left after this':'')+' - no charge');
   if(it.handsOnName)notes.push('Performed by '+it.handsOnName);
   if(it.later)notes.push('Prepaid - to be done on a later visit, valid '+(it.laterDays||90)+' days');
   lineNotes(it).forEach(t=>notes.push(t.replace(/−/g,'-')));
@@ -11354,11 +11365,12 @@ window.checkout=async()=>{
     if(d.customerId!==cart.customerId&&!(d.shareWith||[]).includes(cart.customerId))throw new Error('That package belongs to another client.');if(pkFrozenNow(d))throw new Error('That package is frozen until '+dstr(d.frozen.until)+'.');
     const bal=(d.balances||[]).map(b=>({...b}));
     for(const r of lines){
+     if(bal[r.line]&&bal[r.line].unl){r.useNo=unlTake(d,r.qty,r.name)-r.qty+1;r.unl=true;r.remaining=0;r.packageId=d.packageId;continue;}
      if(!bal[r.line]||bal[r.line].left<r.qty)
       throw new Error('Not enough sessions left for '+r.name+'. Someone may have just redeemed one.');
      bal[r.line].left-=r.qty;r.remaining=bal[r.line].left;r.packageId=d.packageId;
     }
-    tx.update(pref,{balances:bal,lastRedeemedAt:nowIso,lastRedeemedBy:UID});
+    tx.update(pref,{balances:bal,...(d.unlimited?{unlState:d.unlState}:{}),lastRedeemedAt:nowIso,lastRedeemedBy:UID});
     after=bal;
    });
    const local=HELD.find(h=>h.id===cpId);if(local)local.balances=after;
@@ -11385,7 +11397,7 @@ window.checkout=async()=>{
    for(let k=0;k<r.qty;k++){
     await addDoc(collection(db,'redemptions'),{customerId:cart.customerId,customerName:c?c.name:'',
      customerPackageId:r.cpId,packageId:r.packageId||'',serviceId:r.id,serviceName:r.name,
-     remaining:r.remaining+(r.qty-1-k),branchId:ME.branchId,staffId:actorId()||UID,staffName:actorName(),
+     remaining:r.unl?null:r.remaining+(r.qty-1-k),...(r.unl?{unl:true,useNo:(r.useNo||1)+k}:{}),branchId:ME.branchId,staffId:actorId()||UID,staffName:actorName(),
      therapistId:r.handsOnId||r.staffId,therapistName:r.handsOnName||stf(r.staffId).name||'',
      handsOnComm:r.qty?r2((r.handsOnComm||0)/r.qty):0,saleId:ref.id,invoiceNo,
      at:nowIso,date:today()});
@@ -11403,7 +11415,7 @@ window.checkout=async()=>{
      customerName:c?c.name:'',packageId:pk.id,price:paid,listPrice:pk.price,branchId:ME.branchId,
      soldAt:new Date().toISOString(),expiry:ymd(addDays(new Date(),i.pkgDays||pk.days||365)),soldBy:i.staffId||UID,
      saleId:ref.id,invoiceNo,...(i.pkgCustom?{custom:true}:{}),
-     balances:pkgItemsOf(i).map(z=>({serviceId:z.serviceId,left:z.n,total:z.n}))});
+     balances:pkgItemsOf(i).map(z=>({serviceId:z.serviceId,left:z.n,total:z.n})),...(pk.type==='unl'?unlCpX(pk,i,cart.customerId):{})});
     newPkgs.push(pk.name+(i.pkgCustom?' (changed: '+pkgItemsOf(i).map(z=>z.n+'× '+(svc(z.serviceId).name||'')).join(' + ')+', '+(i.pkgDays||pk.days||365)+' days)':''));
    }
   }
@@ -11611,7 +11623,7 @@ function receiptHTML(s){
   (i.handsOnName?'<div class="tiny muted">Performed by '+esc(i.handsOnName)+'</div>':'')+
   (i.later?'<div class="tiny muted">Prepaid — to be done on a later visit · valid '+(i.laterDays||90)+' days</div>':'')+
   (i.kind==='redeem'?'<div class="tiny muted">Package session'+(i.pkgName?' · '+esc(i.pkgName):'')+
-   (i.remaining!==undefined?' · '+i.remaining+' left after this':'')+' — no charge</div>':
+   (i.unl?' · unlimited, visit '+(i.useNo||1):i.remaining!==undefined?' · '+i.remaining+' left after this':'')+' — no charge</div>':
    (i.price===0?'<div class="tiny muted">Package session — no charge</div>':''))+
   '</td><td class="num">'+i.qty+'</td><td class="num">'+rm(i.price)+'</td>'+
   '<td class="num">'+rm(lineAmt(i))+'</td></tr>').join('');
@@ -15723,7 +15735,7 @@ window.pkgDeleteGo=async id=>{
  if(!reason){e.textContent='Choose the reason.';return;}
  if(note.length<5){e.textContent='Write a short explanation (at least a few words).';return;}
  if(!$('#pd-ok').checked){e.textContent='Tick the box to confirm.';return;}
- const tot=(cp.balances||[]).reduce((a,b)=>a+(+b.total||0),0),left=(cp.balances||[]).reduce((a,b)=>a+(+b.left||0),0);
+ const _ud=cp.unlimited?unlDaysOf(cp):null,tot=_ud?_ud.total:(cp.balances||[]).reduce((a,b)=>a+(+b.total||0),0),left=_ud?_ud.left:(cp.balances||[]).reduce((a,b)=>a+(+b.left||0),0);
  const {id:_i,...copy}=cp;
  const rec={cpId:id,customerId:cp.customerId||'',customerName:cp.customerName||'',pkgName:cpName(cp),price:+cp.price||0,
   total:tot,left,soldAt:cp.soldAt||'',invoiceNo:cp.invoiceNo||'',saleId:cp.saleId||'',branchId:cp.branchId||ME.branchId,
@@ -17469,13 +17481,13 @@ async function finJournalB(m,add,br,tr){
  await Promise.all([...new Set(reds.map(r=>r.customerPackageId))].map(cpGet));
  for(const r of reds){
   const cp=await cpGet(r.customerPackageId);
-  if(cp&&cpBooked(cp)){const v=(+cp.price||0)/(cpTot(cp)||1);
+  if(cp&&cpBooked(cp)&&!cp.unlimited){const v=cpPer(cp);
    if(v>0)add(r.date,r.invoiceNo||cp.invoiceNo||r.id,'redeem:'+r.id,'Session used · '+(r.serviceName||'')+' · '+(r.customerName||''),[['2100',v,0],[cp.prepaid?'4000':'4020',0,v]]);}
   if(cogsAuto()&&!r.saleId){const c=(svc(r.serviceId).use||[]).filter(u=>prod(u.sku).type!=='supply').reduce((t,u)=>t+unitCost(u.sku)*(+u.qty||0),0);
    if(c>0)add(r.date,r.id,'rcogs:'+r.id,'Cost of products · session '+(r.serviceName||''),[['5000',c,0],['1200',0,c]]);}
  }
  const td=today();
- exps.filter(cp=>String(cp.expiry)<td&&cpBooked(cp)&&cpLeft(cp)>0).forEach(cp=>{const v=(+cp.price||0)*cpLeft(cp)/(cpTot(cp)||1);
+ exps.filter(cp=>String(cp.expiry)<td&&cpBooked(cp)&&!cp.unlimited&&cpLeft(cp)>0).forEach(cp=>{const v=cpVal(cp);
   if(v>0)add(cp.expiry,cp.invoiceNo||cp.id,'expire:'+cp.id,'Package expired with '+cpLeft(cp)+' session(s) unused · '+(cp.customerName||''),[['2100',v,0],['4040',0,v]]);});
  for(const x of dels){
   const cp={...(x.snapshot||{}),price:x.price,soldAt:x.soldAt||(x.snapshot||{}).soldAt};
@@ -17567,7 +17579,7 @@ async function balData(m){await Promise.all(balMonths(m).L.map(finJGet));return 
 function liveChecks(){
  const mine=x=>(x.branchId||ME.branchId)===ME.branchId,td=today();
  const owed=r2((OUTSTANDING||[]).filter(mine).reduce((t,s)=>t+saleBalance(s),0));
- const act=(HELD||[]).filter(mine).filter(p=>String(p.expiry)>=td&&cpLeft(p)>0),val=p=>(+p.price||0)*cpLeft(p)/(cpTot(p)||1);
+ const act=(HELD||[]).filter(mine).filter(p=>String(p.expiry)>=td&&cpLeft(p)>0),val=p=>cpVal(p);
  const soon=act.filter(p=>daysBetween(td,p.expiry)<=30);
  const pk={n:act.length,sessions:act.reduce((t,p)=>t+cpLeft(p),0),all:r2(act.reduce((t,p)=>t+val(p),0)),
   books:r2(act.filter(cpBooked).reduce((t,p)=>t+val(p),0)),soon:soon.length,soonV:r2(soon.reduce((t,p)=>t+val(p),0))};
@@ -17786,7 +17798,7 @@ async function tpData(m){
   });
  });
  for(const r of reds){const x=tg(r.serviceId),cp=await cpGet(r.customerPackageId);
-  x.n++;x.nPkg++;x.rev+=cp?(+cp.price||0)/(cpTot(cp)||1):0;x.cost+=useCost(r.serviceId);x.mins+=mins(r.serviceId);}
+  x.n++;x.nPkg++;x.rev+=cp?cpPer(cp):0;x.cost+=useCost(r.serviceId);x.mins+=mins(r.serviceId);}
  const fin=x=>{x.profit=x.rev-x.cost-x.comm;x.margin=x.rev?x.profit/x.rev:0;x.per=x.n?x.profit/x.n:0;x.hour=x.mins?x.profit/(x.mins/60):0;return x;};
  const out={svc:Object.values(T).filter(x=>x.n>0).map(fin).sort((a,b)=>b.profit-a.profit),
   ret:Object.values(P).filter(x=>x.n>0).map(fin).sort((a,b)=>b.profit-a.profit)};
@@ -20798,7 +20810,7 @@ window.cnSave=async()=>{
  /* package money still held for unused sessions: the refund comes out of it first, and what is left of it is forfeited when the sessions are cancelled */
  let cps=[];
  if(on.some(l=>l.i.kind==='package'&&l.cancel)){try{cps=(await getDocs(query(collection(db,'customerPackages'),where('saleId','==',s.id)))).docs;}catch(err){cps=[];}}
- const heldOf=pid=>r2(cps.map(d=>d.data()).filter(v=>v.packageId===pid&&!v.prepaid&&cpBooked(v)).reduce((t,v)=>t+(+v.price||0)*cpLeft(v)/(cpTot(v)||1),0));
+ const heldOf=pid=>r2(cps.map(d=>d.data()).filter(v=>v.packageId===pid&&!v.prepaid&&cpBooked(v)).reduce((t,v)=>t+cpVal(v),0));
  const lines=on.map(l=>{const sst=r2(l.amt*sstShare),q=+l.i.qty||1;
   const restockQty=(l.restock&&(l.i.kind==='product'||l.i.kind==='set'))?q:0;
   const cost=restockQty?r2(l.i.kind==='product'?unitCost(l.i.id)*q:(l.i.setItems||[]).reduce((t,z)=>t+unitCost(z.sku)*(+z.qty||1)*q,0)):0;
@@ -23125,7 +23137,7 @@ function sdLines(from,to,o){
  return out;
 }
 function sdReds(from,to,br){return SDL.reds.filter(r=>r.date>=from&&r.date<=to&&(!br||(r.branchId||ME.branchId)===br)).map(r=>{const cp=SDL.CP[r.customerPackageId]||{};
- return {...r,value:r2((+cp.price||0)/(cpTot(cp)||1))};});}
+ return {...r,value:r2(cpPer(cp))};});}
 function sdAgg(from,to,o){
  const L=sdLines(from,to,o),bills=new Set(),clients=new Set(),byCat={},byItem={},byStaff={},byBr={};
  let v=0,g=0,disc=0,cost=0,comm=0;
@@ -23236,7 +23248,7 @@ function sdAlerts(R,X){
  return out.sort((a,b)=>(a.lv==='r'?0:1)-(b.lv==='r'?0:1));
 }
 function sdPkgIdle(){const td=today();return SDL.cps.filter(c=>sdBrOk(c.branchId)&&String(c.expiry||'9')>=td&&cpLeft(c)>0).map(c=>{const l=String(c.lastRedeemedAt||c.soldAt||'').slice(0,10);
- return {c,l,d:l?daysBetween(l,td):999,val:r2((+c.price||0)*cpLeft(c)/(cpTot(c)||1))};}).filter(x=>x.d>=60).sort((a,b)=>b.val-a.val);}
+ return {c,l,d:l?daysBetween(l,td):999,val:r2(cpVal(c))};}).filter(x=>x.d>=60).sort((a,b)=>b.val-a.val);}
 
 /* ---------- the screen ---------- */
 TABS.splice(TABS.findIndex(t=>t.id==='rep')+1,0,{id:'sd',ic:'target',label:'Sales',perm:'report',group:'Money',desc:'Where sales are, why, and what to do next'});
@@ -23322,7 +23334,7 @@ function sdSalesTab(X){
  const tbl=(L,h)=>'<div><h4 class="sdh4">'+h+'</h4><table class="mjt">'+L.map((x,i)=>'<tr><td>'+(i+1)+'. '+esc(x.name)+'<br><span class="tiny muted">'+x.c+' · '+r2(x.q)+' sold</span></td><td class="num">'+rm(r2(x.v))+'<br><span class="tiny muted">margin '+rm(x.m)+'</span></td></tr>').join('')+'</table></div>';
  const rank='<div class="card"><div class="sec-h"><h3 class="sdh" style="margin:0">'+ic('award',15)+' Top & bottom 10</h3><div class="seg"><button type="button" class="'+(SDF.rank!=='margin'?'on':'')+'" onclick="sdSet(\'rank\',\'rev\')">By sales</button><button type="button" class="'+(SDF.rank==='margin'?'on':'')+'" onclick="sdSet(\'rank\',\'margin\')">By margin</button></div></div>'+
   (it.length?'<div class="sdtwo">'+tbl(top,'Top 10')+tbl(bot,'Bottom 10')+'</div>':'<div class="empty">No sales in this period.</div>')+'</div>';
- const act=SDL.cps.filter(x=>sdBrOk(x.branchId)&&String(x.expiry||'9')>=today()),left=act.reduce((t,x)=>t+cpLeft(x),0),val=r2(act.reduce((t,x)=>t+(+x.price||0)*cpLeft(x)/(cpTot(x)||1),0));
+ const act=SDL.cps.filter(x=>sdBrOk(x.branchId)&&String(x.expiry||'9')>=today()),left=act.reduce((t,x)=>t+cpLeft(x),0),val=r2(act.reduce((t,x)=>t+cpVal(x),0));
  const yr=SDL.cps.filter(x=>sdBrOk(x.branchId)&&String(x.soldAt||'').slice(0,10)>=sdAdd(today(),-365)),tot=yr.reduce((t,x)=>t+cpTot(x),0),used=yr.reduce((t,x)=>t+cpTot(x)-cpLeft(x),0);
  const pk='<div class="card"><h3 class="sdh">'+ic('package',15)+' Packages</h3><div class="sdgrid">'+
   '<div class="kpi sdk"><div class="lab">Sessions still owed</div><div class="big">'+left+'</div><div class="sub">'+rm(val)+' — owed to clients, and '+left+' visits to come</div></div>'+
@@ -23448,7 +23460,7 @@ function sdForecastCard(X,bod){
  const d90=sdAgg(sdAdd(td,-89),td).v/90,nm=mShift(td.slice(0,7),1),ly=mShift(nm,-12),lyv=sdAgg(ly+'-01',mEnd(ly)).v,lyb=[1,2,3].map(i=>sdAgg(mShift(ly,-i)+'-01',mEnd(mShift(ly,-i))).v).filter(Boolean);
  const season=lyv&&lyb.length?lyv/(lyb.reduce((a,b)=>a+b,0)/lyb.length):1,fc=r2(d90*sdDays(nm+'-01',mEnd(nm))*season),nt=sdTarget(nm+'-01',mEnd(nm),sdBr());
  const qs=Math.floor(new Date(td+'T00:00:00').getMonth()/3)*3,qf=td.slice(0,4)+'-'+String(qs+1).padStart(2,'0')+'-01',qe=mEnd(mShift(qf.slice(0,7),2)),qa=sdAgg(qf,td).v,qfc=r2(qa+d90*daysBetween(td,qe)),qt=sdTarget(qf,qe,sdBr());
- const act=SDL.cps.filter(x=>sdBrOk(x.branchId)&&String(x.expiry||'9')>=td),val=r2(act.reduce((t,x)=>t+(+x.price||0)*cpLeft(x)/(cpTot(x)||1),0)),r90=r2(sdReds(sdAdd(td,-89),td,sdBr()).reduce((t,r)=>t+r.value,0)/3);
+ const act=SDL.cps.filter(x=>sdBrOk(x.branchId)&&String(x.expiry||'9')>=td),val=r2(act.reduce((t,x)=>t+cpVal(x),0)),r90=r2(sdReds(sdAdd(td,-89),td,sdBr()).reduce((t,r)=>t+r.value,0)/3);
  return '<div class="card"><h3 class="sdh">'+ic('target',15)+' Forecast</h3><div class="sdgrid">'+
   '<div class="kpi sdk"><div class="lab">Booked ahead</div><div class="big">'+rm(u30.v)+'</div><div class="sub">7 days '+u7.n+' · '+rm(u7.v)+'<br>14 days '+u14.n+' · '+rm(u14.v)+'<br>30 days '+u30.n+' · '+rm(u30.v)+'</div></div>'+
   '<div class="kpi sdk '+(nt?sdRag(Math.round(fc/nt*100),100,90):'')+'"><div class="lab">'+mLabel(nm)+'</div><div class="big">'+rm(fc)+'</div><div class="sub">'+(nt?Math.round(fc/nt*100)+'% of the '+rm(nt)+' target':'no target yet')+(season!==1?' · season ×'+(Math.round(season*100)/100):'')+'</div></div>'+
@@ -26493,7 +26505,7 @@ window.pvSend=async cid=>{
  let tok=c.pkTok;if(!tok){tok=typeof wbId==='function'?wbId(22):Math.random().toString(36).slice(2,14);try{await updateDoc(doc(db,'customers',cid),{pkTok:tok});c.pkTok=tok;(await pvTokens())[cid]=tok;}catch(e){toast(friendly(e));return;}}
  PVSIG[cid]='';await pvSync(cid);
  const link=(()=>{let u='';try{u=location.origin+location.pathname;}catch(e){}return u;})()+'?pk='+tok;
- const v=await pvView(cid),lines=v.pk.map(p=>'• '+p.n+': '+p.l.map(x=>x.s+' '+x.l+'/'+x.t).join(', ')+' (luput '+dstr(p.exp)+')').join('\n');
+ const v=await pvView(cid),lines=v.pk.map(p=>'• '+p.n+': '+p.l.map(x=>x.s+' '+(x.u?'tanpa had ('+(x.n||0)+'× digunakan)':x.l+'/'+x.t)).join(', ')+' (luput '+dstr(p.exp)+')').join('\n');
  const msg='Hi '+v.first+', ini baki pakej anda di '+v.biz+':\n'+(lines||'Tiada pakej aktif.')+(v.credit?'\nKredit: '+rm(v.credit):'')+'\n\nSemak bila-bila masa di sini:\n'+link;
  modal('Send balance','<div class="card"><textarea class="f" rows="8" id="pv-m">'+esc(msg)+'</textarea><p class="tiny muted" style="margin:0 0 8px">The page always shows the latest balance — the client can keep the link.</p>'+
   (c.phone?'<a class="btn" style="display:flex;justify-content:center;text-decoration:none" target="_blank" onclick="this.href=\'https://wa.me/'+waNum(c.phone)+'?text=\'+encodeURIComponent(document.getElementById(\'pv-m\').value)" href="https://wa.me/'+waNum(c.phone)+'">'+ic('msg',16)+'Open in WhatsApp</a>':'<div class="tiny muted">No phone number on file.</div>')+'</div>');
@@ -26508,7 +26520,7 @@ async function pkViewPage(tok){
  root.innerHTML='<div class="fbpage wbpage">'+head+'<div class="fbbox"><h2 style="margin-top:0">Hai '+esc(v.first)+' 👋</h2>'+
   (v.pk.length?v.pk.map(p=>{const d=daysBetween(today(),p.exp);return '<div class="pvpk"><div class="spread"><b>'+esc(p.n)+'</b>'+(p.fz?'<span class="pill a">dibekukan hingga '+dshort(p.fz)+'</span>':'<span class="pill '+(d<=30?'a':'g')+'">luput '+dshort(p.exp)+'</span>')+'</div>'+
    (p.from?'<div class="tiny muted">Dikongsi oleh '+esc(p.from)+'</div>':'')+
-   p.l.map(x=>'<div class="pvl"><span>'+esc(x.s)+'</span><b>'+x.l+' <small>/ '+x.t+' baki</small></b></div><div class="bar"><i class="brass" style="width:'+(x.t?(x.t-x.l)/x.t*100:0)+'%"></i></div>').join('')+
+   p.l.map(x=>'<div class="pvl"><span>'+esc(x.s)+'</span><b>'+(x.u?'Tanpa had <small>· '+(x.n||0)+'× digunakan</small></b></div>':x.l+' <small>/ '+x.t+' baki</small></b></div><div class="bar"><i class="brass" style="width:'+(x.t?(x.t-x.l)/x.t*100:0)+'%"></i></div>')+'').join('')+
    (d<=30&&!p.fz?'<p class="tiny" style="color:var(--amber);margin:6px 0 0">Tinggal '+d+' hari — tempah sesi anda sebelum luput.</p>':'')+'</div>';}).join(''):'<p class="tiny muted">Tiada pakej aktif.</p>')+
   (v.credit!==null&&v.credit!==undefined?'<div class="pvpk"><div class="spread"><b>Kredit</b><b style="font-size:20px">'+rm(v.credit)+'</b></div><div class="tiny muted">Boleh digunakan untuk sebarang rawatan dan produk.</div></div>':'')+
   (v.mem?'<div class="pvpk"><div class="spread"><b>Keahlian: '+esc(v.mem.n)+'</b><span class="pill '+(v.mem.st==='active'?'g':'a')+'">'+(ST[v.mem.st]||'')+'</span></div><div class="tiny">'+esc(v.mem.perks)+'</div><div class="tiny muted">'+(v.mem.auto?'Diperbaharui ':'Tamat ')+dstr(v.mem.renew)+'</div></div>':'')+
@@ -27591,7 +27603,7 @@ function kpiX(){
 function kpiFunPrev(R){const [cf,ct]=sdCmp(R),AP=SDL.appts.filter(a=>a.date>=cf&&a.date<=ct&&a.date<=today()&&sdBrOk(a.branchId)&&(!SDF.staff||a.staffId===SDF.staff));
  return {n:AP.length,no:AP.filter(a=>a.status==='no').length,cancel:AP.filter(a=>a.status==='cancel').length};}
 function kpiOwed(){const td=today(),act=SDL.cps.filter(x=>sdBrOk(x.branchId)&&String(x.expiry||'9')>=td&&cpLeft(x)>0);
- return {n:act.reduce((t,x)=>t+cpLeft(x),0),clients:new Set(act.map(x=>x.customerId)).size,v:r2(act.reduce((t,x)=>t+(+x.price||0)*cpLeft(x)/(cpTot(x)||1),0))};}
+ return {n:act.reduce((t,x)=>t+cpLeft(x),0),clients:new Set(act.map(x=>x.customerId)).size,v:r2(act.reduce((t,x)=>t+cpVal(x),0))};}
 /* rooms, machines and therapists: booked treatment time against the time they were there to be used */
 function kpiUtil(R){
  const H=Math.max(1,(D.meta.close||20)-(D.meta.open||9)),days=kpiOpenDays(R.from,R.to),cap=H*60*days;
@@ -34004,7 +34016,7 @@ function akPk(){
   h+=(d.pk||[]).length?d.pk.map(p=>{const dd=akDaysTo(p.exp);
    return '<div class="pvpk"><div class="spread"><b>'+esc(p.n)+'</b>'+(p.fz?'<span class="pill a">'+AKL('dibekukan hingga ','frozen until ')+akDay(p.fz)+'</span>':'<span class="pill '+(dd<=30?'a':'g')+'">'+AKL('luput ','expires ')+akDay(p.exp)+'</span>')+'</div>'+
     (p.from?'<div class="tiny muted">'+AKL('Dikongsi oleh ','Shared by ')+esc(p.from)+'</div>':'')+
-    p.l.map(x=>'<div class="pvl"><span>'+esc(x.s)+'</span><b>'+x.l+' <small>/ '+x.t+AKL(' baki',' left')+'</small></b></div><div class="bar"><i class="brass" style="width:'+(x.t?Math.round(x.l/x.t*100):0)+'%"></i></div>').join('')+
+    p.l.map(x=>'<div class="pvl"><span>'+esc(x.s)+'</span><b>'+(x.u?AKL('Tanpa had','Unlimited')+' <small>· '+(x.n||0)+AKL('× digunakan','× used')+'</small></b></div>':x.l+' <small>/ '+x.t+AKL(' baki',' left')+'</small></b></div><div class="bar"><i class="brass" style="width:'+(x.t?Math.round(x.l/x.t*100):0)+'%"></i></div>')+'').join('')+
     (!p.fz&&dd<=30?'<p class="tiny" style="color:var(--amber);margin:6px 0 0">'+AKL('Tinggal '+dd+' hari — tempah sesi anda sebelum luput.','Only '+dd+' days left — book your sessions before it expires.')+'</p>':'')+
     '<button class="btn sm ghost" style="margin-top:8px" onclick="akBook()">'+ic('calendar',13)+AKL('Tempah sesi','Book a session')+'</button></div>';}).join(''):
    '<p class="tiny muted" style="margin:0">'+AKL('Tiada pakej aktif.','No active packages.')+'</p>';
@@ -35171,7 +35183,7 @@ async function voidGiveBack(s){const G=voidGroups(s);if(!G.length||s.pkgBack)ret
     const bal=(snap.data().balances||[]).map(b=>({...b}));
     lines.forEach(g=>{const b=bal[g.line];if(!b){miss.push(g.name);return;}const was=+b.left||0;
      b.left=b.total!=null?Math.min(+b.total,was+g.qty):was+g.qty;back.push({cpId,line:g.line,name:g.name,pkg:g.pkg,qty:b.left-was,left:b.left});});
-    tx.update(ref,{balances:bal});after=bal;});
+    tx.update(ref,{balances:bal,...unlGiveBack(snap.data(),lines,s)});after=bal;});
    const h=(typeof HELD!=='undefined'&&HELD||[]).find(x=>x.id===cpId);if(h&&after)h.balances=after;}
   catch(err){console.warn('give back',err);lines.forEach(g=>miss.push(g.name));}}
  /* the bill's redemption records leave the history and reports */
@@ -36888,7 +36900,7 @@ function cfFile(c){const H=CF.H,t=today();
   /* packages */
   const pk=H.packages.filter(p=>!p.cancelledBy&&(!p.expiry||p.expiry>=t)&&(p.balances||[]).some(b=>+b.left>0));
   h+='<h4>'+ic('package',13)+' Packages</h4>'+(pk.length?pk.map(p=>{const L=(p.balances||[]).reduce((a,b)=>a+(+b.left||0),0),T=(p.balances||[]).reduce((a,b)=>a+(+b.total||0),0);
-   return '<div class="cfrow st"><span>'+L+(T?'/'+T:'')+' left</span><b>'+esc(cpName(p))+'</b><small>'+(p.frozen?'frozen · ':'')+(p.expiry?'until '+(String(p.expiry).slice(0,4)===today().slice(0,4)?dshort(p.expiry):dstr(p.expiry)):'no expiry')+'</small></div>';}).join(''):'<p class="cfmut">No active package.</p>');
+   return '<div class="cfrow st"><span>'+(p.unlimited?'unlimited':L+(T?'/'+T:'')+' left')+'</span><b>'+esc(cpName(p))+'</b><small>'+(p.frozen?'frozen · ':'')+(p.expiry?'until '+(String(p.expiry).slice(0,4)===today().slice(0,4)?dshort(p.expiry):dstr(p.expiry)):'no expiry')+'</small></div>';}).join(''):'<p class="cfmut">No active package.</p>');
   /* recent treatments */
   h+='<h4>'+ic('history',13)+' Recent treatments</h4>'+(done.length?done.slice(0,4).map(a=>'<div class="cfrow st"><span>'+dshort(a.date||String(a.start).slice(0,10))+'</span><b>'+esc(a.serviceName||'')+'</b><small>'+esc(a.staffName||'')+'</small></div>').join(''):'<p class="cfmut">No completed treatment yet.</p>');}
  /* skin & notes */
@@ -38210,5 +38222,204 @@ if(!COA.some(a=>a[0]==='6035'))COA.splice(COA.findIndex(a=>a[0]==='6040'),0,['60
  return '';};}
 
 NV_IMG.kol='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22c%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2212%22/%3E%3C/clipPath%3E%3C/defs%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2212%22%20fill%3D%22%23F9DCE7%22/%3E%3Cg%20clip-path%3D%22url%28%23c%29%22%3E%3C/g%3E%3Crect%20x%3D%2215%22%20y%3D%229.5%22%20width%3D%2218%22%20height%3D%2229%22%20rx%3D%224%22%20fill%3D%22%23FCFAF7%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M21.5%2013h5%22%20fill%3D%22none%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M24%2018.5l1.9%203.9%204.3.6-3.1%203%20.7%204.3-3.8-2-3.8%202%20.7-4.3-3.1-3%204.3-.6z%22%20fill%3D%22%23F2D21E%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Crect%20x%3D%2229.5%22%20y%3D%2226%22%20width%3D%2210.5%22%20height%3D%228.5%22%20rx%3D%223%22%20fill%3D%22%23E8696E%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32.2%2034.5l-1.2%203%203.4-3%22%20fill%3D%22%23E8696E%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34.75%2032.6c-1.6-1-2.4-1.9-2.4-2.8%200-.8.6-1.3%201.3-1.3.5%200%20.9.3%201.1.7.2-.4.6-.7%201.1-.7.7%200%201.3.5%201.3%201.3%200%20.9-.8%201.8-2.4%202.8z%22%20fill%3D%22%23FCFAF7%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%232F2E2C%22%20stroke-width%3D%222.6%22/%3E%3C/svg%3E';
+
+
+/* ============ 31g · unlimited packages ============
+   "Unlimited Chemical Peel for 6 months at RM1,200": the client comes as often as the rules allow while the
+   package is running, and the treatment is chosen at each visit (one treatment, or any from a category or a
+   hand-picked list — the mix & match lines). Built on the normal package:
+     · Catalogue  — a fourth package type, Unlimited, with the period, the price and the fair-use rules
+                    (sessions a day, a week, a month, days between visits)
+     · Checkout   — sold like any package; a renewal starts the day after the current one ends. Redeemed from
+                    the Redeem tab: the rules are checked on the screen and again inside the database transaction
+     · The client — profile, package card, WhatsApp balance and the client page show "Unlimited · used N×"
+     · Freeze     — works as before; frozen days push the end date and are not charged
+     · Books      — sold into Unredeemed packages (2100) and earned evenly day by day over the period
+                    (frozen days excluded), not per visit; whatever is left when it is deleted counts then
+   Data on the client's package: unlimited:true, unl {perDay, perWeek, perMonth, gap}, startDate,
+   unlState {used, last, day, wk, wn, mo, mn}; each line is {serviceId, left:1, total:1, unl:true}. */
+const UNL_DEF={perDay:1,perWeek:0,perMonth:0,gap:0};
+const isUnlP=p=>!!p&&p.type==='unl';
+const unlD=d=>{const x=new Date(String(d).slice(0,10)+'T12:00:00');return x;};
+const unlAdd=(d,n)=>ymd(addDays(unlD(d),n));
+const unlSpan=(a,b)=>a&&b&&b>=a?daysBetween(a,b)+1:0;
+function unlWeek(d){const t=unlD(d);const day=(t.getDay()+6)%7;t.setDate(t.getDate()-day+3);const y=t.getFullYear(),f=new Date(y,0,4,12);return y+'-W'+String(1+Math.round(((t-f)/864e5-3+((f.getDay()+6)%7))/7)).padStart(2,'0');}
+const unlStart=cp=>cp.startDate||String(cp.soldAt||'').slice(0,10);
+/* frozen days inside [a,b] */
+function unlFrozen(cp,a,b){let n=0;(cp.freezes||[]).forEach(f=>{const fu=f.endedAt?(f.until||String(f.endedAt).slice(0,10)):f.until;const x=f.from>a?f.from:a,y=fu<b?fu:b;if(y>=x)n+=unlSpan(x,y);});return n;}
+const unlAct=(cp,a,b)=>Math.max(0,unlSpan(a,b)-unlFrozen(cp,a,b));
+/* the package's running days: all of them, and those still to come */
+function unlDaysOf(cp,asOf){const s=unlStart(cp),e=String(cp.expiry||'').slice(0,10),total=Math.max(1,unlAct(cp,s,e));
+ /* what is still owed starts tomorrow: today is earned */
+ const from=asOf||unlAdd(today(),1),a=from>s?from:s,end=e;
+ const left=(cp.balances||[]).every(b=>!(+b.left>0))?0:Math.max(0,unlAct(cp,a,end));return {total,left:Math.min(total,left),start:s,end:e};}
+const unlStop=cp=>cp.cancelledAt?String(cp.cancelledAt).slice(0,10):'';
+/* value still owed to the client, and what one visit is worth so far */
+function cpVal(cp){if(!cp)return 0;if(cp.unlimited){const D=unlDaysOf(cp);return r2((+cp.price||0)*D.left/D.total);}return (+cp.price||0)*cpLeft(cp)/(cpTot(cp)||1);}
+function cpPer(cp){if(!cp)return 0;if(cp.unlimited)return r2((+cp.price||0)/Math.max(1,+((cp.unlState||{}).used)||1));return (+cp.price||0)/(cpTot(cp)||1);}
+/* how many more sessions the rules allow today */
+function unlAllow(cp,on,S0){const L={...UNL_DEF,...(cp.unl||{})},S=S0||cp.unlState||{},t=on||today(),wk=unlWeek(t),mo=t.slice(0,7);
+ if(unlStop(cp)||(cp.balances||[]).every(b=>!(+b.left>0)))return {n:0,why:'This package was cancelled.'};
+ const st=unlStart(cp);if(st&&t<st)return {n:0,why:'This package starts on '+dstr(st)+'.'};
+ if(String(cp.expiry||'')<t)return {n:0,why:'This package ended on '+dstr(cp.expiry)+'.'};
+ if(typeof pkFrozenNow==='function'&&pkFrozenNow(cp))return {n:0,why:'Frozen until '+dstr(cp.frozen.until)+'.'};
+ let n=Math.max(1,+L.perDay||1)-(S.last===t?(+S.day||0):0),why=n<=0?'Already used today — '+(Math.max(1,+L.perDay||1)===1?'one session a day':Math.max(1,+L.perDay)+' sessions a day')+'.':'';
+ if(+L.perWeek>0){const r=+L.perWeek-(S.wk===wk?(+S.wn||0):0);if(r<n){n=r;if(r<=0)why='This week\'s '+L.perWeek+' session'+(L.perWeek>1?'s are':' is')+' used.';}}
+ if(+L.perMonth>0){const r=+L.perMonth-(S.mo===mo?(+S.mn||0):0);if(r<n){n=r;if(r<=0)why='This month\'s '+L.perMonth+' session'+(L.perMonth>1?'s are':' is')+' used.';}}
+ if(+L.gap>0&&S.last&&S.last<t&&daysBetween(S.last,t)<+L.gap){n=0;why='Next session from '+dstr(unlAdd(S.last,+L.gap))+' ('+L.gap+' days between visits).';}
+ return {n:Math.max(0,n),why};}
+/* inside the checkout transaction: check again against the fresh record and move the counters */
+function unlTake(d,qty,name){const t=today(),a=unlAllow(d,t);if(qty>a.n)throw new Error((name||'This treatment')+': '+(a.why||'not allowed today.'));
+ const S={...(d.unlState||{})},wk=unlWeek(t),mo=t.slice(0,7);
+ S.used=(+S.used||0)+qty;S.day=(S.last===t?(+S.day||0):0)+qty;S.last=t;S.wn=(S.wk===wk?(+S.wn||0):0)+qty;S.wk=wk;S.mn=(S.mo===mo?(+S.mn||0):0)+qty;S.mo=mo;
+ d.unlState=S;return S.used;}
+/* a voided bill gives the visits back */
+function unlGiveBack(d,lines,s){if(!d||!d.unlimited)return {};const q=lines.reduce((a,g)=>a+(+g.qty||0),0);if(!q)return {};
+ const S={...(d.unlState||{})},dt=String(s&&s.date||today());S.used=Math.max(0,(+S.used||0)-q);
+ if(S.last===dt)S.day=Math.max(0,(+S.day||0)-q);if(S.wk===unlWeek(dt))S.wn=Math.max(0,(+S.wn||0)-q);if(S.mo===dt.slice(0,7))S.mn=Math.max(0,(+S.mn||0)-q);
+ return {unlState:S};}
+/* selling it: the client's record, and a renewal that follows on from the one still running */
+function unlCpX(pk,i,cid){const L={...UNL_DEF,...(pk.unl||{})},days=+(i&&i.pkgDays)||+pk.days||180;
+ const run=(HELD||[]).filter(h=>h.customerId===cid&&h.unlimited&&h.packageId===pk.id&&String(h.expiry)>=today()&&!unlStop(h)).sort((a,b)=>String(b.expiry).localeCompare(String(a.expiry)))[0];
+ const start=run?unlAdd(run.expiry,1):today();
+ return {unlimited:true,unl:{perDay:+L.perDay||1,perWeek:+L.perWeek||0,perMonth:+L.perMonth||0,gap:+L.gap||0},startDate:start,expiry:unlAdd(start,days-1),
+  unlState:{used:0},...(run?{renewOf:run.id}:{}),balances:(pk.items||[]).map(z=>({serviceId:z.serviceId,left:1,total:1,unl:true}))};}
+const unlRule=L=>{L={...UNL_DEF,...(L||{})};return [(+L.perDay||1)===1?'1 a day':L.perDay+' a day',+L.perWeek?L.perWeek+' a week':'',+L.perMonth?L.perMonth+' a month':'',+L.gap?L.gap+' days apart':''].filter(Boolean).join(' · ');};
+const unlRuleBM=L=>{L={...UNL_DEF,...(L||{})};return [(+L.perDay||1)+' sesi sehari',+L.perWeek?L.perWeek+' seminggu':'',+L.perMonth?L.perMonth+' sebulan':'',+L.gap?'jarak '+L.gap+' hari':''].filter(Boolean).join(' · ');};
+const unlPeriod=days=>{days=+days||0;const m=Math.round(days/30.4);return Math.abs(days-m*30.4)<=3&&m>0?m+' month'+(m>1?'s':''):days+' days';};
+const unlWhat=p=>(p.items||[]).map(i=>svc(i.serviceId).name||'?').join(' or ');
+
+/* ---------- the catalogue: a fourth kind of package ---------- */
+{const _ep=window.editPackage;window.editPackage=id=>{_ep(id);const p=id?(D.packages.find(x=>x.id===id)||{}):{};
+ if(isUnlP(p)){PKD.type='unl';PKD.unl={...UNL_DEF,...(p.unl||{})};PKD.items=(p.items||[]).map(i=>({...i,n:1}));paintPkgEd();}};}
+{const _ps=window.pkdSet;window.pkdSet=(k,v,quiet)=>{if(k==='type'&&v==='unl'){PKD.type='unl';PKD.unl={...UNL_DEF,...(PKD.unl||{})};PKD.items=(PKD.items||[]).map(i=>({...i,n:1}));
+  if(!PKD.items.length&&D.services[0])PKD.items=[{serviceId:D.services[0].id,n:1}];if(!PKD.days||PKD.days===365)PKD.days=180;paintPkgEd();return;}
+ if(PKD&&PKD.type==='unl'&&k==='type'){PKD.items=(PKD.items||[]).map(i=>({...i,n:i.n||1}));}
+ _ps(k,v,quiet);if(PKD&&PKD.type==='unl'&&quiet){const s=document.getElementById('pk-sum');if(s)s.innerHTML=unlSummary();}};}
+{const _pi=window.pkdItem;window.pkdItem=(k,f,v,quiet)=>{_pi(k,f,v,quiet);if(PKD&&PKD.type==='unl'){(PKD.items||[]).forEach(i=>i.n=1);if(quiet){const s=document.getElementById('pk-sum');if(s)s.innerHTML=unlSummary();}}};}
+function unlSummary(){const P=PKD,L={...UNL_DEF,...(P.unl||{})},items=(P.items||[]).filter(i=>i.serviceId);if(!items.length)return '<span class="muted">Choose the treatment first.</span>';
+ const per=Math.max(...items.map(i=>+svc(i.serviceId).price||0)),days=+P.days||0,price=+P.price||0,be=per?Math.ceil(price/per):0;
+ const maxV=Math.min(days*(+L.perDay||1),+L.perWeek?Math.ceil(days/7)*L.perWeek:1e9,+L.perMonth?Math.ceil(days/30.4)*L.perMonth:1e9,+L.gap?Math.floor((days-1)/L.gap)+1:1e9);
+ return 'Price <b class="pkdprice">'+rm(price)+'</b> for <b>'+unlPeriod(days)+'</b> of '+esc(unlWhat(P))+', '+unlRule(L)+'.<br>'+
+  (per?'A session is normally '+rm(per)+' — it pays for itself after <b>'+be+' visit'+(be>1?'s':'')+'</b>. ':'')+(maxV<1e8?'The rules allow at most <b>'+maxV+'</b> visits in the period'+(per?' (worth '+rm(maxV*per)+')':'')+'.':'');}
+{const _pe=paintPkgEd;paintPkgEd=function(){const P=PKD;
+ if(!P||P.type!=='unl'){_pe.apply(this,arguments);const t=document.querySelector('#modal .pkdtype');if(t&&!t.querySelector('[data-unl]'))t.insertAdjacentHTML('beforeend',unlTypeBtn(false));return;}
+ const L=P.unl,T=[['custom','Custom price','edit','Sessions at a price you set'],['bxgy','Buy X free Y','gift','Pay for X, get Y more free'],['disc','Discount %','tag','Sessions at % off the normal price']];
+ const per=[30,90,180,365];
+ modal(P.id?'Edit package':'New package','<div class="card">'+
+  '<label>Package type</label><div class="pkdtype">'+T.map(t=>'<button type="button" onclick="pkdSet(\'type\',\''+t[0]+'\')">'+ic(t[2],16)+'<b>'+t[1]+'</b><small>'+t[3]+'</small></button>').join('')+unlTypeBtn(true)+'</div>'+
+  '<label>Package name</label><input class="f" id="pk-n" value="'+esc(P.name)+'" oninput="pkdSet(\'name\',this.value,1)" placeholder="Unlimited Chemical Peel · 6 months">'+
+  '<label>Category</label>'+catSelect('package','pk-cat',P.cat||'',"if(this.value!=='__new')pkdSet('cat',this.value,1)")+
+  '<label>SST</label>'+taxSelect('pk-tax',P.tax,'SV').replace('<select ','<select onchange="pkdSet(\'tax\',this.value,1)" ')+
+  '<label>Treatment the client can come for</label><div id="pk-items">'+P.items.map((i,k)=>String(i.serviceId).startsWith('mix:')?mixRow(i,k).replace(/<input class="f mixn"[^>]*>\s*<span class="tiny">sessions<\/span>/,'<span class="pill">unlimited</span>'):
+   '<div class="row" style="margin-bottom:6px"><select class="f" style="margin:0;flex:1" onchange="pkdItem('+k+',\'serviceId\',this.value)">'+svcOpts(i.serviceId)+'</select><span class="pill">unlimited</span>'+
+   (P.items.length>1?'<button type="button" class="iconbtn" onclick="pkdDrop('+k+')" aria-label="Remove">'+ic('close',14)+'</button>':'')+'</div>').join('')+'</div>'+
+  '<div class="row" style="gap:6px;margin-bottom:10px;flex-wrap:wrap"><button type="button" class="btn ghost sm" onclick="pkdAdd()">'+ic('plus',14)+'Another treatment</button><button type="button" class="btn ghost sm" onclick="pkdAddMix()">'+ic('spark',14)+'Any from a category / a list</button></div>'+
+  '<p class="tiny muted" style="margin:-4px 0 10px">The treatment is chosen when the client comes — at Checkout, from the Redeem tab.</p>'+
+  '<div class="grid g2"><div><label>Price (RM)</label><input class="f" type="number" step="0.01" id="pk-p" value="'+P.price+'" oninput="pkdSet(\'price\',this.value,1)"></div>'+
+   '<div><label>Runs for (days)</label><input class="f" type="number" id="pk-d" min="7" value="'+P.days+'" oninput="pkdSet(\'days\',this.value,1)"><div class="unlper">'+per.map(d=>'<button type="button" class="'+(+P.days===d?'on':'')+'" onclick="pkdSet(\'days\','+d+')">'+unlPeriod(d)+'</button>').join('')+'</div></div></div>'+
+  '<div class="unlrules"><b>'+ic('shield',14)+' Fair use</b><span class="tiny muted">Checked at every visit. 0 = no limit.</span>'+
+   '<div class="grid g4">'+[['perDay','A day',1],['perWeek','A week',0],['perMonth','A month',0],['gap','Days between',0]].map(([k,l,mn])=>'<div><label>'+l+'</label><input class="f" type="number" min="'+mn+'" value="'+(+L[k]||0)+'" oninput="unlSetL(\''+k+'\',this.value)"></div>').join('')+'</div></div>'+
+  '<div class="pkdsum" id="pk-sum">'+unlSummary()+'</div>'+
+  '<label class="row" style="gap:8px;margin-bottom:10px"><input type="checkbox" id="pk-a"'+(P.active?' checked':'')+' onchange="pkdSet(\'active\',this.checked,1)"> Available to sell</label>'+
+  '<p class="tiny muted" style="margin:-4px 0 10px">The period starts on the day it is sold (or the day after the client\'s current one ends, when they renew). Freezing moves the end date. In the books it is earned evenly over the period.</p>'+
+  '<button class="btn" style="width:100%;justify-content:center" id="pk-go" onclick="pkdSave()">'+ic('check',16)+'Save package</button>'+
+  (P.id?'<button class="btn warn sm" style="width:100%;justify-content:center;margin-top:8px" data-id="'+esc(P.id)+'" data-name="'+esc(P.name)+'" onclick="catDelete(\'packages\',this.dataset.id,this.dataset.name)">Delete</button>':'')+'</div>');};}
+const unlTypeBtn=on=>'<button type="button" data-unl="1" class="'+(on?'on':'')+'" onclick="pkdSet(\'type\',\'unl\')">'+ic('refresh',16)+'<b>Unlimited</b><small>Come as often as allowed, for a period</small></button>';
+{const _mt=window.mixTog;window.mixTog=function(){_mt.apply(this,arguments);if(PKD&&PKD.type==='unl'){const s=document.getElementById('pk-sum');if(s)s.innerHTML=unlSummary();}};}
+window.unlSetL=(k,v)=>{PKD.unl=PKD.unl||{...UNL_DEF};PKD.unl[k]=Math.max(k==='perDay'?1:0,Math.round(+v||0));const s=document.getElementById('pk-sum');if(s)s.innerHTML=unlSummary();};
+{const _sv=window.pkdSave;window.pkdSave=function(){const P=PKD;if(!P||P.type!=='unl')return _sv.apply(this,arguments);
+ const name=String(P.name||'').trim();if(!name){toast('Name is required');return;}
+ const items=(P.items||[]).filter(i=>i.serviceId).map(i=>({serviceId:i.serviceId,n:1}));if(!items.length){toast('Choose the treatment');return;}
+ if(items.some(i=>isMix(i.serviceId)&&!mixAllowed(i.serviceId).length)){toast('A "any from" line has no treatments to choose from.');return;}
+ if(!(+P.price>0)){toast('The package needs a price');return;}if(!(+P.days>=7)){toast('The period must be at least 7 days');return;}
+ const pc=String(P.cat||'').trim();catRemember('package',pc);const L={...UNL_DEF,...(P.unl||{})};
+ const data={name,type:'unl',price:r2(+P.price),days:Math.round(+P.days),items,active:!!P.active,cat:pc,tax:P.tax||'SV',unl:{perDay:Math.max(1,+L.perDay||1),perWeek:+L.perWeek||0,perMonth:+L.perMonth||0,gap:+L.gap||0}};
+ catSave('packages',P.id||null,data,name,(P.id?'Package updated':'Package added')+' (unlimited '+unlPeriod(data.days)+', '+rm(data.price)+')');};}
+{const _pd=pkgDeal;pkgDeal=function(p){return isUnlP(p)?'Unlimited · '+unlPeriod(p.days):_pd.apply(this,arguments);};}
+{const _cp=catPackages;catPackages=function(){let h=_cp.apply(this,arguments);
+ (D.packages||[]).filter(isUnlP).forEach(p=>{const val=pkgWorth(p);
+  const old=((p.items||[]).map(i=>i.n+'× '+(svc(i.serviceId).name||'?')).join(' + ')||'no sessions set')+' · worth '+rm(val)+(val&&val>p.price?' (saves '+Math.round((1-p.price/val)*100)+'%)':'')+' · valid '+(p.days||0)+' days';
+  const k=h.indexOf('data-id="'+esc(p.id)+'"');if(k<0)return;const j=h.indexOf(old,k);if(j<0)return;
+  h=h.slice(0,j)+'Unlimited '+esc(unlWhat(p))+' · '+unlRule(p.unl)+' · '+unlPeriod(p.days)+h.slice(j+old.length);});
+ return h.replace('Three kinds: a custom price,','Four kinds: <b>unlimited</b> for a period, a custom price,');};}
+{const _pc=pk2Card;pk2Card=function(kind,x){let h=_pc.apply(this,arguments);
+ if(kind==='package'&&isUnlP(x))h=h.replace(/<small>[\s\S]*?<\/small>/,'<small><span class="pkdeal">Unlimited · '+esc(unlPeriod(x.days))+'</span> '+esc(unlWhat(x))+' · '+esc(unlRule(x.unl))+'</small>');
+ if(kind==='redeem'&&x.unl)h=h.replace(/<small>[\s\S]*?<\/small>/,'<small>'+(x.left-redeemInCart(x.cpId,x.line)>0?'Unlimited · used '+x.used+'× · until '+dshort(x.expiry):esc(x.unlWhy||'Not today'))+'</small>');
+ return h;};}
+
+/* ---------- checkout: the Redeem tab ---------- */
+{const _rl=redeemLines;redeemLines=function(cid){const L=_rl.apply(this,arguments);
+ return L.filter(x=>{const cp=HELD.find(h=>h.id===x.cpId);return !(cp&&cp.unlimited&&x.shared);}).map(x=>{const cp=HELD.find(h=>h.id===x.cpId);if(!cp||!cp.unlimited)return x;
+  const a=unlAllow(cp),other=cart.items.filter(i=>i.kind==='redeem'&&i.cpId===x.cpId&&i.line!==x.line).reduce((t,i)=>t+i.qty,0);
+  return {...x,unl:true,left:Math.max(0,a.n-other),total:'∞',unlWhy:a.n-other<=0?(a.why||'Used today'):'',used:+((cp.unlState||{}).used)||0,expired:false};});};}
+{const _pr=pickRedeem;pickRedeem=function(key){const x=redeemLines(cart.customerId).find(l=>l.key===key);
+ if(x&&x.unl&&x.left-redeemInCart(x.cpId,x.line)<=0){toast(x.unlWhy||'Not allowed today');return;}return _pr.apply(this,arguments);};}
+{const _rr=redeemRows;redeemRows=function(t){const h=_rr.apply(this,arguments);const L=redeemLines(cart.customerId).filter(x=>x.unl);if(!L.length)return h;
+ let o=h;L.forEach(x=>{const k=o.indexOf('id="pk-'+esc(x.key)+'"');if(k<0)return;const a=o.indexOf('<span class="cpmeta">',k),b=o.indexOf('</span></span>',a);if(a<0||b<0)return;const av=x.left-redeemInCart(x.cpId,x.line);
+  o=o.slice(0,a)+'<span class="cpmeta"><b>'+esc(x.name)+'</b><span>'+esc(x.pkgName)+' · <b>unlimited</b> · used '+x.used+'× · until '+dshort(x.expiry)+(av>0?'':' · <span class="odue">'+esc(x.unlWhy)+'</span>')+'</span></span>'+o.slice(b+'</span></span>'.length);});
+ return o;};}
+/* the client's package card and detail */
+{const _pr=pkgRow;pkgRow=function(cp,showCust){if(!cp||!cp.unlimited)return _pr.apply(this,arguments);
+ const d=daysBetween(new Date(),cp.expiry),a=unlAllow(cp),S=cp.unlState||{},D=unlDaysOf(cp),st=unlStart(cp);
+ const tag=unlStop(cp)?'<span class="pill r">Cancelled</span>':d<0?'<span class="pill r">Ended</span>':st>today()?'<span class="pill b">Starts '+dshort(st)+'</span>':(d<=30?'<span class="pill a">'+d+'d left</span>':'<span class="pill g">'+d+'d</span>');
+ return '<div class="item" onclick="pkgDetail(\''+cp.id+'\')"><div class="spread"><b>'+(showCust?esc(cp.customerName||'')+' · ':'')+esc(cpName(cp))+' <span class="pill unlpill">'+ic('refresh',10)+' unlimited</span></b>'+tag+'</div>'+
+  '<div class="tiny muted" style="margin:5px 0">'+esc((cp.balances||[]).map(b=>svc(b.serviceId).name||'').join(' or '))+' · used <b>'+(+S.used||0)+'×</b>'+(S.last?' · last '+dshort(S.last):'')+' · '+(a.n>0?'<span style="color:var(--mint-d,#1d6b55)">can come today</span>':esc(a.why))+'</div>'+
+  '<div class="bar"><i style="width:'+Math.round((1-D.left/D.total)*100)+'%"></i></div></div>';};}
+async function unlHist(cp){try{const s=await getDocs(query(collection(db,'redemptions'),where('customerPackageId','==',cp.id)));return s.docs.map(d=>d.data()).filter(r=>!r.voided).sort((a,b)=>String(b.at).localeCompare(String(a.at)));}catch(e){return [];}}
+{const _d=window.pkgDetail;window.pkgDetail=id=>{_d(id);const cp=HELD.find(x=>x.id===id);if(!cp||!cp.unlimited)return;const card=document.querySelector('#modal .card');if(!card)return;
+ const S=cp.unlState||{},a=unlAllow(cp),D=unlDaysOf(cp),L=cp.unl||{},st=unlStart(cp);const tb=card.querySelector('table');
+ const box='<div class="unlbox" id="unl-box"><div class="unlhead"><span class="pill unlpill">'+ic('refresh',11)+' Unlimited</span><b>'+dstr(st)+' – '+dstr(cp.expiry)+'</b></div>'+
+  '<div class="unlstats"><div><small>Visits</small><b>'+(+S.used||0)+'</b></div><div><small>Last</small><b>'+(S.last?dshort(S.last):'—')+'</b></div><div><small>Days left</small><b>'+D.left+'</b></div><div><small>Each visit cost</small><b>'+(S.used?rm(cpPer(cp)):'—')+'</b></div></div>'+
+  '<div class="tiny muted">'+esc(unlRule(L))+'. '+(a.n>0?'<b style="color:var(--mint-d,#1d6b55)">Can come today.</b>':esc(a.why))+'</div>'+
+  (cp.balances||[]).map((b,i)=>'<div class="spread unlline"><span>'+esc(svc(b.serviceId).name||'')+'</span>'+(a.n>0?'<button class="btn sm" onclick="redeem(\''+id+'\','+i+')">Redeem</button>':'')+'</div>').join('')+
+  '<div id="unl-h" class="tiny muted" style="margin-top:8px">Loading the visits…</div>'+
+  (boss()&&!unlStop(cp)?'<button class="btn sm ghost" style="margin-top:10px" onclick="unlRenew(\''+id+'\')">'+ic('refresh',13)+'Renew at Checkout</button>':'')+'</div>';
+ if(tb)tb.outerHTML=box;else card.insertAdjacentHTML('beforeend',box);
+ [...card.querySelectorAll('button')].forEach(b=>{if(/Extend 30 days/.test(b.textContent))b.style.display='none';if(/^\s*Share\s*$/.test(b.textContent))b.style.display='none';});
+ unlHist(cp).then(H=>{const e=document.getElementById('unl-h');if(!e)return;const worth=H.reduce((t,r)=>t+(+svc(r.serviceId).price||0),0);
+  e.innerHTML=H.length?'<b>'+H.length+' visit'+(H.length>1?'s':'')+'</b>, worth '+rm(worth)+' at normal prices'+(+cp.price?' ('+Math.round(worth/cp.price*100)+'% of what was paid)':'')+'<br>'+H.slice(0,12).map(r=>dshort(r.date)+' · '+esc(r.serviceName||'')+(r.therapistName?' · '+esc(r.therapistName):'')).join('<br>'):'No visits yet.';});};}
+window.unlRenew=async id=>{const cp=HELD.find(x=>x.id===id);if(!cp)return;const pk=pkgOf(cp.packageId);if(!pk||!pk.id||pk.active===false){toast('That package is no longer on sale — choose another at Checkout.');return;}
+ window.closeModal();await window.checkoutFor(cp.customerId);window.pickAdd('package',pk.id);toast('Renewal added — it starts on '+dstr(unlAdd(cp.expiry,1)));};
+/* redeeming from the client's package screen */
+{const _r=window.redeem;window.redeem=async(id,i,sid)=>{const cp=HELD.find(x=>x.id===id),b=cp&&(cp.balances||[])[i];if(!cp||!cp.unlimited||!b)return _r(id,i,sid);
+ const a=unlAllow(cp);if(a.n<=0){toast(a.why);return;}
+ if(isMix(b.serviceId)&&!sid){const L=mixAllowed(b.serviceId);modal('Redeem · '+esc(cpName(cp)),'<div class="card"><p class="tiny muted" style="margin-top:0">'+esc(cp.customerName||'')+' · unlimited. Which treatment was done?</p>'+
+  L.map(s=>'<button type="button" class="pkrow" onclick="redeem(\''+id+'\','+i+',\''+s.id+'\')"><span class="pkico">'+ic('spark',18)+'</span><span class="cpmeta"><b>'+esc(s.name)+'</b><span>'+(s.dur||0)+' min</span></span><span class="pkprice">Redeem</span></button>').join('')+'</div>');return;}
+ const s=svc(sid||b.serviceId);if(sid&&!mixAllowed(b.serviceId).some(z=>z.id===sid)){toast('That treatment is not part of this package');return;}
+ let used=0;
+ try{await runTransaction(db,async tx=>{const ref=doc(db,'customerPackages',id),snap=await tx.get(ref);if(!snap.exists())throw new Error('Package not found.');const d=snap.data();used=unlTake(d,1,s.name);
+   tx.update(ref,{balances:d.balances,unlState:d.unlState,lastRedeemedAt:new Date().toISOString(),lastRedeemedBy:UID});cp.unlState=d.unlState;});
+  try{await addDoc(collection(db,'redemptions'),{customerId:cp.customerId,customerName:cp.customerName||'',customerPackageId:id,packageId:cp.packageId||'',serviceId:s.id||b.serviceId,serviceName:s.name||'',...(isMix(b.serviceId)?{mixFrom:b.serviceId}:{}),
+   remaining:null,unl:true,useNo:used,branchId:ME.branchId,staffId:UID,staffName:ME.name,at:new Date().toISOString(),date:today()});}catch(e){console.warn('redemption log',e);}
+  for(const u of (s.use||[])){const st=stockOf(u.sku);if(st){await updateDoc(doc(db,'stock',st.id),{qty:increment(-u.qty)});st.qty-=u.qty;}}
+  await audit('Package session redeemed',(cp.customerName||'')+' — '+(s.name||'')+' from '+cpName(cp)+' (unlimited, visit '+used+')');window.closeModal();render();toast('Redeemed '+(s.name||'')+' — visit '+used);}
+ catch(e){toast(friendly(e));}};}
+/* an unlimited package is for one person: not shared */
+{const _sh=window.pkzShare;if(_sh)window.pkzShare=id=>{const cp=HELD.find(x=>x.id===id);if(cp&&cp.unlimited&&!(cp.shareWith||[]).length){toast('An unlimited package is for one person, so it cannot be shared.');return;}return _sh(id);};}
+/* the expiry reminder turns into a renewal note */
+{const _rm=window.pkzRemind;if(_rm)window.pkzRemind=async id=>{await _rm(id);const p=HELD.find(x=>x.id===id),ta=document.getElementById('pv-m');if(!p||!p.unlimited||!ta)return;const d=daysBetween(today(),p.expiry),S=p.unlState||{};
+ ta.value='Hi '+String(p.customerName||'').split(' ')[0]+', peringatan mesra dari '+(bizC().name||'kami')+' 🌿\nPakej '+cpName(p)+' (tanpa had) anda akan tamat pada '+dstr(p.expiry)+' ('+d+' hari lagi)'+(S.used?' — setakat ini anda telah datang '+S.used+' kali':'')+'.\nNak sambung? Pembaharuan bermula sehari selepas pakej sekarang tamat, jadi tiada hari yang hilang.\n\nBaki penuh: '+(window.__pvLink||'');};}
+/* what the client sees: "Unlimited · used N×" */
+{const _pv=pvView;pvView=async function(cid){const v=await _pv.apply(this,arguments);try{const L=HELD.filter(p=>(p.customerId===cid)&&p.unlimited&&!pkgExpired(p)&&!unlStop(p));
+ (v.pk||[]).forEach(x=>{const p=L.find(q=>cpName(q)===x.n&&String(q.expiry).slice(0,10)===x.exp);if(p)x.l=x.l.map(z=>({...z,u:1,n:+((p.unlState||{}).used)||0}));});}catch(e){}return v;};}
+
+/* ---------- the books: earned evenly over the period ---------- */
+{const _fj=finJournalB;finJournalB=async function(m,add,br,tr){await _fj.apply(this,arguments);if(!pkgDefer())return;
+ br=br||ME.branchId;const from=m+'-01',to=mEnd(m),td=today(),upTo=to<td?to:td;if(upTo<from)return;const mine=x=>(x.branchId||br)===br;
+ const grab=async(q,l)=>{try{return (await getDocs(q)).docs.map(d=>({id:d.id,...d.data()}));}catch(e){console.warn(l,e);return [];}};
+ const [live,dels]=await Promise.all([grab(query(collection(db,'customerPackages'),where('unlimited','==',true)),'unl live'),grab(query(collection(db,'pkgDeleted'),where('deletedAt','>=',from)),'unl deleted')]);
+ const L=live.filter(mine).map(cp=>({cp,stop:unlStop(cp)})).concat(dels.filter(x=>x.snapshot&&x.snapshot.unlimited).map(x=>({cp:{...x.snapshot,price:x.price,soldAt:x.soldAt||x.snapshot.soldAt,branchId:x.branchId||x.snapshot.branchId},stop:String(x.deletedAt).slice(0,10)})).filter(o=>mine(o.cp)));
+ L.forEach(({cp,stop})=>{if(!cpBooked(cp))return;const s=unlStart(cp),e=String(cp.expiry||'').slice(0,10);if(!s||!e)return;const total=Math.max(1,unlAct(cp,s,e));
+  const cut=d=>{let x=d<e?d:e;if(stop&&stop<x)x=stop;return x;};
+  const cum=d=>{const x=cut(d);return x<s?0:r2((+cp.price||0)*unlAct(cp,s,x)/total);};
+  const v=r2(cum(upTo)-cum(unlAdd(from,-1)));
+  if(v>0)add(cut(upTo)<from?from:cut(upTo),cp.invoiceNo||cp.id,'unl:'+cp.id+':'+m,'Unlimited package earned · '+cpName(cp)+' · '+(cp.customerName||''),[['2100',v,0],['4020',0,v]]);});};}
+/* the voided-bill give-back and the deleted record use the period, not sessions */
+window.__unl={unlAllow,unlTake,unlDaysOf,unlWeek,cpVal,cpPer,unlCpX};
+
+function unlBalHTML(p){const S=p.unlState||{},a=unlAllow(p),st=unlStart(p);
+ return '<div class="unlbal"><div class="spread tiny"><span>'+esc((p.balances||[]).map(b=>svc(b.serviceId).name||'').join(' or '))+'</span><span><b>Unlimited</b> · used '+(+S.used||0)+'×</span></div>'+
+  '<div class="tiny muted">'+esc(unlRule(p.unl))+' · '+(st>today()?'starts '+dshort(st):a.n>0?'can come today':esc(a.why))+'</div></div>';}
 
 </script>
