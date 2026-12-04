@@ -4157,7 +4157,7 @@ html.alm [onclick*="go('kol')"]{--tc:#F9DCE7;--td:#D9577E}
 .pkdtype{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.pkdtype{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.pkdtype{grid-template-columns:1fr}}
 html.alm .unlstats div{background:#F5F1ED;border:1.5px solid #2F2E2C}html.alm .unlbox{border:1.5px solid #2F2E2C;box-shadow:3px 3px 0 #2F2E2C;background:var(--surface,#FCFAF7)}
 .unlbal{margin:7px 0;padding:7px 9px;border-radius:10px;background:#f1ecfb}html.alm .unlbal{background:#EFE9FA;border:1.5px dashed #2F2E2C}
-</style>
+.unlstartbar span{display:flex;flex-wrap:wrap;gap:6px;align-items:center}</style>
 <div id="splash" class="spl" role="status" aria-live="polite"><div class="spl-in">
  <div class="spl-mark"><span class="spl-ring"></span><span class="spl-ring"></span><img id="spl-logo" alt="" hidden><b id="spl-ini">S</b></div>
  <div class="spl-name" id="spl-name">Spatify</div><div class="spl-tag" id="spl-tag"></div>
@@ -4455,7 +4455,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-04a';
+const BUILD='2026-12-04b';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -38421,5 +38421,43 @@ window.__unl={unlAllow,unlTake,unlDaysOf,unlWeek,cpVal,cpPer,unlCpX};
 function unlBalHTML(p){const S=p.unlState||{},a=unlAllow(p),st=unlStart(p);
  return '<div class="unlbal"><div class="spread tiny"><span>'+esc((p.balances||[]).map(b=>svc(b.serviceId).name||'').join(' or '))+'</span><span><b>Unlimited</b> · used '+(+S.used||0)+'×</span></div>'+
   '<div class="tiny muted">'+esc(unlRule(p.unl))+' · '+(st>today()?'starts '+dshort(st):a.n>0?'can come today':esc(a.why))+'</div></div>';}
+
+
+/* ============ 31h · an unlimited package that starts later ============
+   The client pays today and the spa agrees the period starts later (say, next month). Two ways:
+     · at Checkout — each unlimited package on the bill has a "Starts" date (up to 6 months ahead)
+     · afterwards — the owner or a manager moves the start on the package card, as long as it has not been used
+   The end date moves with it. Until the start the package cannot be redeemed, and in the books the whole price
+   stays as Unredeemed packages; it is earned from the start date. */
+const unlMaxAhead=()=>ymd(addDays(new Date(),183));
+{const _cx=unlCpX;unlCpX=function(pk,i,cid){const x=_cx.apply(this,arguments);const src=(typeof cart!=='undefined'&&cart.items||[]).find(c=>c.kind==='package'&&c.id===(i&&i.id)&&c.unlStart);const want=(i&&i.unlStart)||(src&&src.unlStart);
+ if(want&&want>x.startDate&&want<=unlMaxAhead()){const days=+(i&&i.pkgDays)||+pk.days||180;x.startDate=want;x.expiry=unlAdd(want,days-1);x.startSet='sale';}
+ return x;};}
+{const _q=quoteBar;quoteBar=function(){const h=_q.apply(this,arguments);
+ const L=cart.items.map((i,k)=>({i,k})).filter(o=>o.i.kind==='package'&&isUnlP(pkgOf(o.i.id)));if(!L.length)return h;
+ return '<div class="membar unlstartbar">'+L.map(({i,k})=>{const pk=pkgOf(i.id),d=+(i.pkgDays)||+pk.days||180,st=i.unlStart||'';
+  return '<span>'+ic('calendar',13)+' <b>'+esc(pk.name)+'</b> starts <input type="date" class="f" min="'+today()+'" max="'+unlMaxAhead()+'" value="'+esc(st||today())+'" onchange="unlStartSet('+k+',this.value)">'+
+   '<small class="muted">ends '+dshort(unlAdd(st&&st>today()?st:today(),d-1))+(st&&st>today()?'':' · today, or the day after the client\'s current one ends')+'</small></span>';}).join('')+'</div>'+h;};}
+window.unlStartSet=(k,v)=>{const i=cart.items[k];if(!i)return;if(!v||v<=today()){delete i.unlStart;}else if(v>unlMaxAhead()){toast('At most 6 months ahead');}else i.unlStart=v;render();};
+/* moving the start afterwards */
+{const _d=window.pkgDetail;window.pkgDetail=id=>{_d(id);const cp=HELD.find(x=>x.id===id);if(!cp||!cp.unlimited||!boss()||unlStop(cp))return;const box=document.getElementById('unl-box');if(!box)return;
+ const used=+((cp.unlState||{}).used)||0;
+ box.insertAdjacentHTML('beforeend',used?'<p class="tiny muted" style="margin:8px 0 0">The start date can no longer be moved — the package has been used.</p>':
+  '<button class="btn sm ghost" style="margin:10px 0 0 6px" onclick="unlMove(\''+id+'\')">'+ic('calendar',13)+'Change start date</button>');};}
+window.unlMove=id=>{const cp=HELD.find(x=>x.id===id);if(!cp)return;const st=unlStart(cp),len=daysBetween(st,cp.expiry);
+ modal('Change start date','<div class="card"><p class="tiny muted" style="margin-top:0">'+esc(cpName(cp))+' · '+esc(cp.customerName||'')+'. Now '+dstr(st)+' – '+dstr(cp.expiry)+'. The end date moves by the same number of days.</p>'+
+  '<label>Starts</label><input class="f" type="date" id="um-d" min="'+String(cp.soldAt||today()).slice(0,10)+'" max="'+unlMaxAhead()+'" value="'+esc(st)+'" oninput="unlEndTxt(this.value,'+len+')">'+
+  '<p class="tiny" id="um-e">Ends '+dstr(cp.expiry)+'</p><label>Why <small class="muted">(kept in the history)</small></label><input class="f" id="um-n" placeholder="e.g. client starts after the school holidays — agreed by Aman">'+
+  '<div id="um-x" class="tiny" style="color:var(--rose);margin:6px 0"></div><button class="btn" style="width:100%;justify-content:center" onclick="unlMoveGo(\''+id+'\')">'+ic('check',15)+'Save</button></div>');};
+window.unlEndTxt=(v,n)=>{const e=document.getElementById('um-e');if(e)e.textContent=v?'Ends '+dstr(unlAdd(v,n)):'';};
+window.unlMoveGo=async id=>{const cp=HELD.find(x=>x.id===id),e=$('#um-x');const v=$('#um-d').value,note=$('#um-n').value.trim();
+ if(!v){e.textContent='Pick the date.';return;}if(v<String(cp.soldAt||'').slice(0,10)){e.textContent='It cannot start before it was sold.';return;}if(v>unlMaxAhead()){e.textContent='At most 6 months ahead.';return;}
+ if(+((cp.unlState||{}).used)>0){e.textContent='It has been used, so the start can no longer move.';return;}
+ if(note.length<3){e.textContent='Write a short reason.';return;}
+ const st=unlStart(cp),len=daysBetween(st,cp.expiry),exp=unlAdd(v,len);
+ const p={startDate:v,expiry:exp,startMoves:[...(cp.startMoves||[]),{from:st,to:v,note:note.slice(0,200),at:new Date().toISOString(),by:UID,byName:ME.name||''}]};
+ try{await updateDoc(doc(db,'customerPackages',id),p);Object.assign(cp,p);await audit('Package start moved',(cp.customerName||'')+' · '+cpName(cp)+' · '+dstr(st)+' → '+dstr(v)+' · '+note);
+  try{pvTouch(cp.customerId);}catch(x){}window.closeModal();window.pkgDetail(id);toast('Starts '+dstr(v)+' · ends '+dstr(exp));}catch(err){e.textContent=friendly(err);}};
+
 
 </script>
