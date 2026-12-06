@@ -4455,7 +4455,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-04b';
+const BUILD='2026-12-06a';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -4973,7 +4973,7 @@ function vHome(){
  const upcoming=onDay(today()).filter(a=>['booked','confirm','in'].includes(a.status)&&
   new Date(a.start)>=new Date()).slice(0,4);
  const last7=[...Array(7)].map((_,i)=>{const d=ymd(addDays(new Date(),-(6-i)));
-  return{d,v:dayFigures(d).revenue};});
+  return{d,v:collBasis()?dayFigures(d).collected:dayFigures(d).revenue};});
  const mx=Math.max(...last7.map(x=>x.v),1);
  const ptsToday=LOYLEDGER.filter(l=>l.date===today()&&l.points>0)
   .reduce((a,l)=>a+l.points,0);
@@ -5002,7 +5002,7 @@ function vHome(){
     '<span class="instRule" aria-hidden="true"></span>'+wxHTML()+'</div>'+
   '</div>'+
   '<div class="heroStats">'+
-   (can('pos')?'<div><b>'+rm(f.revenue).replace('RM','')+'</b><span>taken</span></div>':'')+
+   (can('pos')?'<div><b>'+rm(collBasis()?f.collected:f.revenue).replace('RM','')+'</b><span>'+(collBasis()?'collected':'taken')+'</span></div>':'')+
    '<div><b>'+f.showed+'</b><span>showed</span></div>'+
    '<div><b>'+f.noShow+'</b><span>no-show</span></div>'+
    (can('pos')?'<div><b>'+f.bills+'</b><span>bills</span></div>':
@@ -5058,7 +5058,7 @@ function vHome(){
    kpi('Cash in drawer',SHIFT?rm(expectedCash(f)):'—',SHIFT?'expected':'day not opened','wallet')+
    (loy().on?kpi('Points issued',ptsToday,'today','award'):
     kpi('Deposits held',rm(f.deposits),'on bookings','card'))+'</div>';
-  h+='<div class="card"><div class="sec-h"><h2>Takings, last 7 days</h2>'+
+  h+='<div class="card"><div class="sec-h"><h2>'+(collBasis()?'Money collected':'Takings')+', last 7 days</h2>'+
    '<span class="tiny muted">'+esc(branch().code)+'</span></div><div class="chart">'+
    last7.map(x=>'<div><div class="tiny muted">'+(x.v?Math.round(x.v/100)/10+'k':'')+'</div>'+
     '<div class="b" style="height:'+(x.v/mx*82)+'px"></div>'+
@@ -23274,7 +23274,7 @@ function vSales(){
  if(!SDX){const cur=sdAgg(R.from,R.to),prev=sdAgg(cf,ct),yoy=sdAgg(R.yFrom,R.yTo);
   SDX={R,cur,prev,yoy,cl:sdClients(R),fun:sdFunnel(R),staff:sdStaff(R,sdBr()),pkgIdle:sdPkgIdle()};SDX.alerts=sdAlerts(R,SDX);}
  const X=SDX,def=sdDef();
- const defLine='<p class="tiny muted sddef">'+ic('note',11)+' Sales '+(def.sst?'include':'exclude')+' SST · packages counted '+(def.pkg==='used'?'when sessions are used':'when sold')+' · compared with '+cl+' ('+dshort(cf)+' – '+dshort(ct)+')'+(SDF.staff?' · '+esc(stf(SDF.staff).name||''):'')+(SDF.cat?' · '+SDF.cat:'')+'</p>';
+ const defLine='<p class="tiny muted sddef">'+ic('note',11)+' '+(collBasis()?'Money collected in the period, by payment date · '+(def.sst?'incl.':'excl.')+' SST':'Sales '+(def.sst?'include':'exclude')+' SST · packages counted '+(def.pkg==='used'?'when sessions are used':'when sold'))+' · compared with '+cl+' ('+dshort(cf)+' – '+dshort(ct)+')'+(SDF.staff?' · '+esc(stf(SDF.staff).name||''):'')+(SDF.cat?' · '+SDF.cat:'')+'</p>';
  const tabs=[['sum','Summary'],['sales','Sales'],['cli','Clients'],['fun','Funnel'],['br','Branches'],['staff','Staff'],['mkt','Marketing'],['fc','Forecast']];
  if(SDF.view==='bod')return sdFilters()+defLine+sdSummary(X,cl,true)+sdTrend(12)+sdBranchCard(X,true)+sdForecastCard(X,true);
  return sdFilters()+'<div class="crmtop"><div class="crmseg">'+tabs.map(([k,t])=>'<button class="'+(SDF.tab===k?'on':'')+'" onclick="sdTab(\''+k+'\')">'+t+(k==='sum'&&X.alerts.length?'<i>'+X.alerts.length+'</i>':'')+'</button>').join('')+'</div></div>'+defLine+
@@ -23297,7 +23297,7 @@ function sdSummary(X,cl,bod){
  const nwp=X.cl.nw.length;why.push(nwp+' new client'+(nwp!==1?'s':'')+(X.cl.retention!=null?' · '+X.cl.retention+'% of last period\'s clients came back':'')+'.');
  if(c.g&&c.disc/c.g>0.1)why.push('Discounts took '+Math.round(c.disc/c.g*100)+'% off list prices ('+rm(c.disc)+').');
  return '<div class="sdgrid six">'+
-  k('Sales',rm(c.v),(t?'target '+rm(t)+' · '+ach+'%':'no target set')+' · '+sdChg(c.v,p.v),'chart',sdRag(pace,100,85))+
+  k(collBasis()?'Collected':'Sales',rm(c.v),(t?'target '+rm(t)+' · '+ach+'%':'no target set')+' · '+sdChg(c.v,p.v),'chart',sdRag(pace,100,85))+
   k('Run-rate',rm(run),R.days<R.total?'if this pace holds to '+dshort(R.end)+(t?' · '+Math.round(run/t*100)+'% of target':''):'period complete','target',t?sdRag(Math.round(run/t*100),100,90):'')+
   k('vs last year',y.v?sdChg(c.v,y.v):'—',y.v?rm(y.v)+' same period last year':'no data for last year','calendar')+
   k('Bills · ATV',c.bills+' · '+rm(c.atv),'bills '+sdChg(c.bills,p.bills)+' · ticket '+sdChg(c.atv,p.atv),'receipt')+
@@ -23396,7 +23396,7 @@ function sdBranchCard(X,bod){
   const rooms=D.rooms.filter(r=>r.branchId===b.id).length||1,hrs=Math.max(1,(D.meta.close||20)-(D.meta.open||9));
   const mins=SDL.appts.filter(a=>(a.branchId||ME.branchId)===b.id&&a.date>=R.from&&a.date<=R.to&&!['cancel','no'].includes(a.status)).reduce((s,a)=>s+(+a.duration||0),0);
   return {b,c,p,y,t,pct:t?Math.round(c.v/t*100):null,util:Math.round(mins/(rooms*hrs*60*R.days)*100),perRoom:r2(c.v/rooms),rooms};}).sort((a,b)=>b.c.v-a.c.v);
- const tbl='<div class="card"><h3 class="sdh">'+ic('grid',15)+' Branches</h3><div class="scroll"><table class="pltbl sdtbl"><tr><th>Branch</th><th class="num">Sales</th><th class="num">Target</th><th class="num">vs before</th>'+(bod?'':'<th class="num">Like-for-like YoY</th><th class="num">Bills · ATV</th><th class="num">Rooms used</th><th class="num">Per room</th>')+'</tr>'+
+ const tbl='<div class="card"><h3 class="sdh">'+ic('grid',15)+' Branches</h3><div class="scroll"><table class="pltbl sdtbl"><tr><th>Branch</th><th class="num">'+(collBasis()?'Collected':'Sales')+'</th><th class="num">Target</th><th class="num">vs before</th>'+(bod?'':'<th class="num">Like-for-like YoY</th><th class="num">Bills · ATV</th><th class="num">Rooms used</th><th class="num">Per room</th>')+'</tr>'+
   rows.map(r=>'<tr onclick="sdBranch(\''+r.b.id+'\')" style="cursor:pointer"><td><b>'+esc(r.b.name)+'</b></td><td class="num">'+rm(r.c.v)+'</td><td class="num"><span class="pill '+sdRag(r.pct,100,85)+'">'+(r.pct==null?'—':r.pct+'%')+'</span>'+(r.t?'<br><span class="tiny muted">of '+rm(r.t)+'</span>':'')+'</td><td class="num">'+sdChg(r.c.v,r.p.v)+'</td>'+
    (bod?'':'<td class="num">'+(r.y.v?sdChg(r.c.v,r.y.v):'<span class="muted">new</span>')+'</td><td class="num">'+r.c.bills+' · '+rm(r.c.atv)+'</td><td class="num"><span class="pill '+sdRag(r.util,60,40)+'">'+r.util+'%</span></td><td class="num">'+rm(r.perRoom)+'</td>')+'</tr>').join('')+'</table></div>'+
   (bod?'':'<p class="tiny muted">Rooms used = booked treatment hours ÷ room hours open. Like-for-like compares each branch only with its own sales a year ago. Tap a branch for its staff.</p>')+'</div>';
@@ -23421,7 +23421,7 @@ window.sdContrib=async m=>{toast('Reading the books…');const out=[];
 function sdStaffTab(X){
  const L=X.staff,c=(v,g,a,t)=>'<span class="pill '+sdRag(v,g,a)+'">'+(v==null?'—':v+(t||'%'))+'</span>';
  return '<div class="card"><div class="sec-h"><h3 class="sdh" style="margin:0">'+ic('users',15)+' Staff'+(sdBr()?' · '+esc((D.branches.find(b=>b.id===sdBr())||{}).name||''):'')+'</h3><button class="btn sm ghost" onclick="sdStaffCSV()">'+ic('download',13)+'CSV</button></div>'+
-  '<div class="scroll"><table class="pltbl sdtbl"><tr><th>Staff</th><th class="num">Sales</th><th class="num">Target</th><th class="num">ATV</th><th class="num">Consult → pkg</th><th class="num">Retail attach</th><th class="num">Rebooking</th><th class="num">Utilisation</th><th class="num">Requested by</th><th class="num">Rating</th><th class="num">Commission</th></tr>'+
+  '<div class="scroll"><table class="pltbl sdtbl"><tr><th>Staff</th><th class="num">'+(collBasis()?'Collected':'Sales')+'</th><th class="num">Target</th><th class="num">ATV</th><th class="num">Consult → pkg</th><th class="num">Retail attach</th><th class="num">Rebooking</th><th class="num">Utilisation</th><th class="num">Requested by</th><th class="num">Rating</th><th class="num">Commission</th></tr>'+
   L.map(s=>'<tr onclick="sdStaffBills(\''+s.p.id+'\')" style="cursor:pointer"><td><b>'+esc(s.p.name)+'</b><br><span class="tiny muted">'+esc(ROLE[s.p.role]||'')+'</span></td><td class="num">'+rm(s.v)+'</td><td class="num">'+(s.t?c(s.pct,100,80)+'<br><span class="tiny muted">'+rm(s.t)+'</span>':'—')+'</td><td class="num">'+rm(s.atv)+'</td>'+
    '<td class="num">'+(s.consults?c(Math.round(s.cPkg/s.consults*100),40,25)+'<br><span class="tiny muted">'+s.cPkg+'/'+s.consults+'</span>':'—')+'</td><td class="num">'+c(s.attach,30,15)+'</td><td class="num">'+c(s.rebook,50,30)+'</td><td class="num">'+c(s.util,70,50)+'</td>'+
    '<td class="num">'+s.req+'</td><td class="num">'+(s.rating?'<span class="pill '+(s.rating>=4.5?'g':s.rating>=4?'a':'r')+'">'+s.rating+'★</span><br><span class="tiny muted">'+s.reviews+(s.complaints?' · '+s.complaints+' low':'')+'</span>':'—')+'</td>'+
@@ -27645,7 +27645,7 @@ function kpiItems(A){
 /* ---------- 1 · the board ---------- */
 function kpiHeadline(X){
  const c=X.cur,p=X.prev,k=X.k,ach=k.t?Math.round(c.v/k.t*100):null,pace=k.tSoFar?Math.round(c.v/k.tSoFar*100):null,ch=sdPct(c.v,p.v);
- const L0=X.R.label,lab=SDF.per==='today'?'today':'in '+(/^(This|Year)/.test(L0)?L0.charAt(0).toLowerCase()+L0.slice(1):L0);let s='Sales '+rm(c.v)+' '+lab;
+ const L0=X.R.label,lab=SDF.per==='today'?'today':'in '+(/^(This|Year)/.test(L0)?L0.charAt(0).toLowerCase()+L0.slice(1):L0);let s=(collBasis()?'Collected ':'Sales ')+rm(c.v)+' '+lab;
  if(k.t)s+=' — '+ach+'% of the '+rm(k.t)+' target'+(X.R.days<X.R.total&&pace!=null?', '+(pace>=100?'ahead of':'behind')+' pace ('+pace+'%)':'');
  if(ch!=null)s+='; '+(ch>=0?'up ':'down ')+Math.abs(ch)+'% on '+sdCmp(X.R)[2]+'.';else s+='.';
  return s;
@@ -27777,7 +27777,7 @@ vSales=function(){
  if(!SDL){sdLoad();return sdFilters()+'<div class="card"><div class="center"><div class="spin"></div><p class="tiny muted">Reading bills, bookings, packages and leads…</p></div></div>';}
  if(SDBUSY)return sdFilters()+'<div class="card"><div class="center"><div class="spin"></div></div></div>';
  const X=kpiX(),[cf,ct,cl]=sdCmp(X.R),def=sdDef();
- const defLine='<p class="tiny muted sddef">'+ic('note',11)+' Sales '+(def.sst?'include':'exclude')+' SST · packages counted '+(def.pkg==='used'?'when sessions are used':'when sold')+' · compared with '+cl+' ('+dshort(cf)+' – '+dshort(ct)+')'+(SDF.staff?' · '+esc(stf(SDF.staff).name||''):'')+(SDF.cat?' · '+SDF.cat:'')+'</p>';
+ const defLine='<p class="tiny muted sddef">'+ic('note',11)+' '+(collBasis()?'Money collected in the period, by payment date · '+(def.sst?'incl.':'excl.')+' SST':'Sales '+(def.sst?'include':'exclude')+' SST · packages counted '+(def.pkg==='used'?'when sessions are used':'when sold'))+' · compared with '+cl+' ('+dshort(cf)+' – '+dshort(ct)+')'+(SDF.staff?' · '+esc(stf(SDF.staff).name||''):'')+(SDF.cat?' · '+SDF.cat:'')+'</p>';
  if(SDF.view==='bod')return sdFilters()+defLine+kpiBoard(X,true)+sdTrend(12)+sdBranchCard(X,true)+kpiLarisCard(X)+sdForecastCard(X,true);
  const tabs=[['kpi','KPI'],['sum','Summary'],['rev','Revenue'],['sales','Sales'],['cli','Clients'],['fun','Funnel'],['br','Branches'],['use','Utilisation'],['staff','Staff'],['mkt','Marketing'],['fc','Forecast']];
  const body={kpi:()=>kpiBoard(X,false)+kpiLarisCard(X),sum:()=>sdSummary(X,cl,false),rev:()=>kpiRevTab(X),sales:()=>kpiLarisCard(X,10)+sdSalesTab(X),cli:()=>sdCliTab(X),fun:()=>sdFunTab(X),br:()=>sdBranchCard(X,false),
@@ -38459,5 +38459,81 @@ window.unlMoveGo=async id=>{const cp=HELD.find(x=>x.id===id),e=$('#um-x');const 
  try{await updateDoc(doc(db,'customerPackages',id),p);Object.assign(cp,p);await audit('Package start moved',(cp.customerName||'')+' · '+cpName(cp)+' · '+dstr(st)+' → '+dstr(v)+' · '+note);
   try{pvTouch(cp.customerId);}catch(x){}window.closeModal();window.pkgDetail(id);toast('Starts '+dstr(v)+' · ends '+dstr(exp));}catch(err){e.textContent=friendly(err);}};
 
+
+
+/* ============ 31i · targets and KPIs on money actually collected ============
+   Luuna runs on collection: a target is met by money that came in during the period, not by bills raised.
+   A RM3,000 package paid RM1,000 this month adds RM1,000 to this month — and to the person who sold it;
+   the RM2,000 counts in the month it is paid, if it ever is. One switch (Sales → Definitions & targets),
+   on by default, sets the basis for every target and KPI:
+     · Sales dashboard — sales, run-rate, target, staff, branches, categories and forecast are worked out
+       from payments dated in the period, shared across the bill's lines, so each person is credited with
+       the part of their sale that has been paid
+     · HR → KPI — "Sales credited" and "Retail" become money collected for that person; the KPI bonus in payroll too
+     · Home — the headline and the 7-day chart show money collected
+   "Real money" is cash, card, QR, transfer and the like. Not counted again: a booking deposit taken off a bill
+   (counted the day it was paid), client credit and e-vouchers (counted the day they were bought). Refunds come
+   off in the period they are made. Bills and their totals are not changed. */
+const collBasis=()=>(((D.meta||{}).salesDef)||{}).basis!=='billed';
+const collNotNew=p=>/client credit|gift card|e-voucher/i.test(String((p&&p.method)||''));
+const collReal=p=>!!p&&!dxIsDep(p)&&!collNotNew(p);
+if(!SD_CATS.includes('Deposits'))SD_CATS.push('Deposits');
+/* deposits: who took them */
+{const _me=dxMEvents;dxMEvents=function(dep,ap){const E=_me.apply(this,arguments);const by={};dep.forEach(d=>{by['dx:'+d.id]=d.by||'';by['dxr:'+d.id]=d.closedBy||d.by||'';});
+ ap.forEach(a=>{by['ap:'+a.id]=a.createdBy||'';});E.forEach(e=>{e.by=by[e.id]||'';});return E;};}
+/* bill lines, as money collected between two dates: one line per bill line per payment date */
+function collLines(sales,from,to,o){o=o||{};const def=o.def||sdDef(),br=o.br||'',out=[];
+ sales.forEach(s=>{if(s.voided)return;if(br&&(s.branchId||ME.branchId)!==br)return;const tot=+s.total||0;if(!(tot>0))return;
+  const items=(s.items||[]).filter(i=>i.kind!=='redeem'),sum=items.reduce((t,i)=>t+lineAmt(i),0);if(!(sum>0))return;
+  const ex=def.sst?1:Math.max(0,tot-(+s.sst||0))/tot,byD={};
+  (s.payments||[]).forEach(p=>{if(!collReal(p))return;const d=String(p.date||s.date||'').slice(0,10);if(d<from||d>to)return;byD[d]=(byD[d]||0)+(+p.amount||0);});
+  (s.refundLog||[]).forEach(r=>{const d=String(r.date||'').slice(0,10);if(d<from||d>to)return;byD[d]=(byD[d]||0)-(r.lines||[]).reduce((x,l)=>x+(+l.amount||0),0);});
+  Object.entries(byD).forEach(([d,amt])=>{if(Math.abs(amt)<0.005)return;const f=amt/tot,sd={...s,date:d,_bill:s.date};
+   items.forEach(i=>{const share=lineAmt(i)/sum,c=SD_CAT[i.kind]||'Other',sid=i.staffId||s.createdBy||'';
+    out.push({s:sd,i,c,sid,v:r2(amt*share*ex),g:r2(lineGross(i)*f),disc:r2((+i.lineDisc||0)*f),cost:r2(sdCost(i)*f),comm:r2(sdComm(i,sid)*f),key:i.kind+':'+i.id,name:i.name||i.id,coll:true,payDate:d});});});});
+ dxEv(from,to,b=>!br||(b||ME.branchId)===br).forEach(e=>{const v=e.k==='in'?e.a:-e.a;
+  out.push({s:null,r:{branchId:e.br||ME.branchId,date:e.date},c:'Deposits',sid:e.by||'',v:r2(v),g:r2(v),disc:0,cost:0,comm:0,key:'deposit',name:e.k==='in'?'Booking deposits':'Booking deposits refunded',dep:e,payDate:e.date});});
+ return out;}
+/* ---------- the Sales dashboard ---------- */
+{const _sl=sdLines;sdLines=function(from,to,o){if(!collBasis())return _sl.apply(this,arguments);o=o||{};
+ const br=o.br!==undefined?o.br:sdBr(),st=o.staff!==undefined?o.staff:SDF.staff,cat=o.cat!==undefined?o.cat:SDF.cat;
+ return collLines(SDL.sales,from,to,{br}).filter(x=>(!st||x.sid===st||(x.i&&x.i.handsOnId===st))&&(!cat||x.c===cat));};}
+{const _sc=sdCash;sdCash=function(from,to){let c=_sc.apply(this,arguments);
+ SDL.sales.forEach(s=>{if(!sdBrOk(s.branchId))return;(s.payments||[]).forEach(p=>{if(!collNotNew(p))return;const d=p.date||s.date;if(d>=from&&d<=to)c-=+p.amount||0;});});return r2(c);};}
+{const _dd=window.sdDefs;window.sdDefs=function(){_dd.apply(this,arguments);const card=document.querySelector('#modal .card');if(!card)return;const cb=collBasis();
+ card.insertAdjacentHTML('afterbegin','<label>Targets and KPIs count</label><div class="seg"><button type="button" class="'+(cb?'on':'')+'" onclick="sdDefSet(\'basis\',\'collected\')">Money collected</button><button type="button" class="'+(cb?'':'on')+'" onclick="sdDefSet(\'basis\',\'billed\')">Bills raised</button></div>'+
+  '<p class="tiny muted" style="margin:4px 0 10px">'+(cb?'Money that came in during the period, by payment date. A package of RM3,000 paid RM1,000 counts RM1,000 now and the rest when it is paid — for the branch and for the person who sold it. Deposits count when paid; client credit and e-vouchers count when bought; refunds come off.':'The full value of every bill raised in the period, paid or not.')+'</p>');
+ if(cb){const labs=[...card.querySelectorAll('label')].filter(l=>/Packages count/.test(l.textContent));labs.forEach(l=>{const sg=l.nextElementSibling;l.style.display='none';if(sg)sg.style.display='none';});}};}
+{const _ds=window.sdDefSet;window.sdDefSet=async function(k,v){await _ds.apply(this,arguments);if(k==='basis'){kpiLabelSync();try{await audit('KPI basis',v==='billed'?'bills raised':'money collected');}catch(e){}}};}
+/* ---------- HR → KPI and the KPI bonus in payroll ---------- */
+const KPICOLL={};
+async function kpiCollLoad(m){if(KPICOLL[m])return KPICOLL[m];
+ const from=ymd(addDays(new Date(m+'-01T12:00:00'),-366));
+ try{const s=await getDocs(query(collection(db,'sales'),where('date','>=',from),where('date','<=',mEnd(m))));KPICOLL[m]=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x.voided&&(x.branchId||ME.branchId)===ME.branchId);}
+ catch(e){console.warn('kpi collected',e);KPICOLL[m]=[];}
+ if(!DXM)await dxMLoad();return KPICOLL[m];}
+function kpiLabelSync(){try{KPI_METRICS[0][1]=collBasis()?'Money collected':'Sales credited';KPI_METRICS[2][1]=collBasis()?'Retail collected':'Retail sales';}catch(e){}}
+{const _ka=kpiActual;kpiActual=function(sid,sales,from,to){const a=_ka.apply(this,arguments);kpiLabelSync();if(!collBasis())return a;
+ const m=String(from).slice(0,7),L=KPICOLL[m];if(!L){kpiCollLoad(m).then(()=>{if(['hr','me'].includes(TAB))render();});a.sales=0;a.retail=0;a.collPending=true;return a;}
+ const x=collLines(L,from,to,{br:ME.branchId}).filter(l=>l.sid===sid);a.billed=a.sales;a.sales=r2(x.reduce((t,l)=>t+l.v,0));a.retail=r2(x.filter(l=>l.c==='Retail').reduce((t,l)=>t+l.v,0));return a;};}
+{const _kl=kpiLoad;kpiLoad=async function(m){if(collBasis())await kpiCollLoad(m);return _kl.apply(this,arguments);};}
+{const _pa=payAuto;payAuto=async function(m,sales){if(collBasis())await kpiCollLoad(m);return _pa.apply(this,arguments);};}
+/* ---------- Reports and the Day: client credit and e-vouchers are not new money ---------- */
+{const _c=rpCalc;rpCalc=function(f,t){const X=_c(f,t);X.notNew=0;const z=v=>Math.abs(v)<0.005;
+ RPD.sales.forEach(s=>{if(s.voided||!rpBrOk(s.branchId))return;(s.payments||[]).forEach(p=>{if(!collNotNew(p))return;const a=+p.amount||0,d=String(p.date||s.date||'').slice(0,10);if(!a||d<f||d>t)return;const m=p.method||'Other';
+  X.coll-=a;X.collBy[m]=(X.collBy[m]||0)-a;if(z(X.collBy[m]))delete X.collBy[m];X.catAmt[rpCatOf(s)]-=a;const D0=X.daily[d];if(D0){D0.by[m]=(D0.by[m]||0)-a;if(z(D0.by[m]))delete D0.by[m];D0.tot-=a;}X.notNew+=a;});});
+ X.pays=X.pays.filter(p=>!collNotNew({method:p.m}));X.coll=r2(X.coll);X.notNew=r2(X.notNew);return X;};}
+{const _s=rpSeries;rpSeries=function(f,t,g,metric){const B=_s.apply(this,arguments);if(metric!=='coll')return B;
+ const idx=(d,at)=>{if(g==='h'){const h=at?new Date(at).getHours():12;return h;}if(g==='d')return rpDays(f,d)-1;if(g==='w')return Math.floor((rpDays(f,d)-1)/7);return B.findIndex(b=>b.m===d.slice(0,7));};
+ RPD.sales.forEach(s=>{if(s.voided||!rpBrOk(s.branchId))return;(s.payments||[]).forEach(p=>{if(!collNotNew(p))return;const d=String(p.date||s.date||'').slice(0,10);if(d<f||d>t)return;const i=idx(d,p.at||s.at);if(B[i])B[i].v=r2(B[i].v-(+p.amount||0));});});return B;};}
+{const _v=vRep;vRep=function(){let h=_v.apply(this,arguments);if(!RPD||typeof h!=='string')return h;const [f,t]=rpRange();const X=rpCalc(f,t);if(!X.notNew)return h;
+ const k=h.indexOf('<div class="card rpcard"><div class="spread rpch">');const note='<div class="card rpcard dxrpnote"><p class="tiny" style="margin:0">'+ic('wallet',13)+' Collection leaves out <b>'+rm(X.notNew)+'</b> paid with client credit or e-vouchers in this period — that money was counted on the day they were bought.</p></div>';
+ return k>0?h.slice(0,k)+note+h.slice(k):h;};}
+{const _df=dayFigures;dayFigures=function(d,src){const f=_df.apply(this,arguments);d=d||today();const SS=src?src.sales:SALES;let n=0;
+ SS.forEach(s=>{if(s.voided||s.branchId!==ME.branchId)return;(s.payments||[]).forEach(p=>{if(!collNotNew(p)||(p.date||s.date)!==d)return;const a=+p.amount||0;n+=a;f.byMethod[p.method]=r2((f.byMethod[p.method]||0)-a);if(Math.abs(f.byMethod[p.method])<0.005)delete f.byMethod[p.method];});});
+ f.notNew=r2(n);f.collected=r2(f.collected-n);return f;};}
+{const _r=dxDayRows;dxDayRows=function(f,cls){return _r.apply(this,arguments)+(f.notNew?'<tr><td class="muted">Paid with client credit / e-voucher <small>— counted when bought</small></td><td class="'+cls+' muted">'+rm(f.notNew)+'</td></tr>':'');};}
+{const _ss=shiftSummary;shiftSummary=function(f){let h=_ss.apply(this,arguments);if(f.notNew&&!f.depUsed&&!f.depOut&&h.indexOf('client credit / e-voucher')<0)h=h.replace('<tr><td><b>Collected today</b>',dxDayRows({notNew:f.notNew},'num')+'<tr><td><b>Collected today</b>');return h;};}
+setTimeout(kpiLabelSync,0);
 
 </script>
