@@ -4157,7 +4157,17 @@ html.alm [onclick*="go('kol')"]{--tc:#F9DCE7;--td:#D9577E}
 .pkdtype{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.pkdtype{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.pkdtype{grid-template-columns:1fr}}
 html.alm .unlstats div{background:#F5F1ED;border:1.5px solid #2F2E2C}html.alm .unlbox{border:1.5px solid #2F2E2C;box-shadow:3px 3px 0 #2F2E2C;background:var(--surface,#FCFAF7)}
 .unlbal{margin:7px 0;padding:7px 9px;border-radius:10px;background:#f1ecfb}html.alm .unlbal{background:#EFE9FA;border:1.5px dashed #2F2E2C}
-.unlstartbar span{display:flex;flex-wrap:wrap;gap:6px;align-items:center}</style>
+.unlstartbar span{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+/* 31j · free treatments and products in a package */
+.pkfree{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);cursor:pointer;white-space:nowrap;margin:0 4px}
+.pkfree input{margin:0}.pkfree.on{background:#d9f3ea;color:#1d6b55;border-color:#9fd8c4}
+.pkfreerow select{background-color:#f2fbf7}
+.pkgifts{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:6px 0 10px}.pkgifts>label{display:flex;gap:5px;align-items:center;margin-top:0}
+.pkfreesum{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px}
+.pkfreeline{color:#1d6b55;margin-top:3px}.pkfreetag{color:#1d6b55;font-weight:600}.pkgiftbar span{display:block}
+.pkgiftbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+html.alm .pkgifts{border:1.5px dashed #2F2E2C}html.alm .pkgiftbox{border:1.5px solid #2F2E2C;background:var(--surface,#FCFAF7)}
+</style>
 <div id="splash" class="spl" role="status" aria-live="polite"><div class="spl-in">
  <div class="spl-mark"><span class="spl-ring"></span><span class="spl-ring"></span><img id="spl-logo" alt="" hidden><b id="spl-ini">S</b></div>
  <div class="spl-name" id="spl-name">Spatify</div><div class="spl-tag" id="spl-tag"></div>
@@ -4455,7 +4465,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-06a';
+const BUILD='2026-12-06b';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -5775,7 +5785,7 @@ function custHistory(c){
     '<div class="tiny muted" style="margin:6px 0">Bought '+dstr(p.soldAt)+' for '+rm(p.price)+
     ' · value still owed '+rm(p.unlimited?cpVal(p):(tot?p.price*left/tot:0))+'</div>'+
     (p.unlimited?unlBalHTML(p):(p.balances||[]).map(b=>'<div style="margin:7px 0">'+
-     '<div class="spread tiny"><span>'+esc(svc(b.serviceId).name||b.serviceId)+'</span>'+
+     '<div class="spread tiny"><span>'+esc((svc(b.serviceId).name||b.serviceId)+(b.free?' (free)':''))+'</span>'+
      '<span><b>'+b.left+'</b> of '+b.total+' left</span></div>'+
      '<div class="bar"><i class="brass" style="width:'+(b.total?(b.total-b.left)/b.total*100:0)+
      '%"></i></div></div>').join(''))+
@@ -6070,7 +6080,7 @@ function vPkg(){
  h+='<div class="card"><h2 style="margin-bottom:10px">Catalogue</h2>'+D.packages.map(p=>{
   const val=(p.items||[]).reduce((a,i)=>a+svc(i.serviceId).price*i.n,0);
   return '<div class="item" style="cursor:default"><div class="spread"><b>'+esc(p.name)+'</b><span>'+rm(p.price)+'</span></div>'+
-   '<div class="tiny muted">'+(p.items||[]).map(i=>i.n+'× '+svc(i.serviceId).name).join(' + ')+' · worth '+rm(val)+
+   '<div class="tiny muted">'+(p.items||[]).map(i=>i.n+'× '+svc(i.serviceId).name+(i.free?' (free)':'')).join(' + ')+((p.gifts||[]).length?' + free '+p.gifts.map(g=>g.qty+'× '+giftName(g)).join(', '):'')+' · worth '+rm(val)+
    (val?' (saves '+Math.round((1-p.price/val)*100)+'%)':'')+' · valid '+p.days+' days</div></div>';}).join('')+'</div>';
  return h;}
 function pkgRow(cp,showCust){
@@ -6081,7 +6091,7 @@ function pkgRow(cp,showCust){
   '<span class="pill g">'+d+'d</span>');
  return '<div class="item" onclick="pkgDetail(\''+cp.id+'\')"><div class="spread"><b>'+
   (showCust?esc(cp.customerName||'')+' · ':'')+esc(p.name)+'</b>'+tag+'</div>'+
-  '<div class="tiny muted" style="margin:5px 0">'+cp.balances.map(b=>svc(b.serviceId).name+' '+b.left+'/'+b.total).join(' · ')+
+  '<div class="tiny muted" style="margin:5px 0">'+cp.balances.map(b=>svc(b.serviceId).name+(b.free?' (free)':'')+' '+b.left+'/'+b.total).join(' · ')+
   '</div><div class="bar"><i style="width:'+(tot?(tot-left)/tot*100:0)+'%"></i></div></div>';}
 window.pkgDetail=id=>{
  const cp=HELD.find(x=>x.id===id);if(!cp)return;
@@ -6089,7 +6099,7 @@ window.pkgDetail=id=>{
  modal('Package · '+(cp.customerName||''),'<div class="card"><h3>'+esc(p.name)+'</h3>'+
   '<div class="tiny muted" style="margin:5px 0 10px">Bought '+dstr(cp.soldAt)+' · '+rm(cp.price)+
   ' · expires '+dstr(cp.expiry)+'</div><table><tr><th>Treatment</th><th class="num">Remaining</th><th></th></tr>'+
-  cp.balances.map((b,i)=>'<tr><td>'+esc(svc(b.serviceId).name)+'</td><td class="num">'+b.left+' / '+b.total+'</td>'+
+  cp.balances.map((b,i)=>'<tr><td>'+esc(svc(b.serviceId).name)+(b.free?' <span class="pill g">free</span>':'')+'</td><td class="num">'+b.left+' / '+b.total+'</td>'+
    '<td class="num">'+(b.left>0?'<button class="btn sm" onclick="redeem(\''+id+'\','+i+')">Redeem</button>':'—')+
    '</td></tr>').join('')+'</table>'+
   (boss()?'<button class="btn sm ghost" style="margin-top:10px" onclick="extendPkg(\''+id+'\')">'+ic('clock',14)+
@@ -6193,7 +6203,7 @@ function vPosOld(){
   '<tr><td><div class="cartkind">'+({service:'Treatment',product:'Product',package:'Package',
    redeem:'Package session',set:'Product set'}[i.kind]||i.kind)+(i.apptId?' · from booking':'')+
   '</div>'+esc(i.name)+'<div class="tiny muted">'+esc(stf(i.staffId).name||ME.name)+
-  (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')).join(' + ')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
+  (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')+(z.free?' <b class="pkfreetag">free</b>':'')).join(' + ')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
   (i.kind==='redeem'?' · from '+esc(i.pkgName||'package')+' · no charge':'')+
   (i.kind==='set'?' · '+esc(setLabel(setOf(i.id))):'')+
   '</div>'+lineInfo(i)+laterToggle(i,x)+handsOnLine(i,x)+'<div>'+
@@ -6552,7 +6562,7 @@ function redeemLines(cid){
  HELD.filter(p=>p.customerId===cid).forEach(cp=>(cp.balances||[]).forEach((b,i)=>{
   if(!(b.left>0))return;
   out.push({key:cp.id+'|'+i,cpId:cp.id,line:i,serviceId:b.serviceId,
-   name:svc(b.serviceId).name||'Session',pkgName:cpName(cp),
+   name:(svc(b.serviceId).name||'Session')+(b.free?' (free)':''),pkgName:cpName(cp),
    left:b.left,total:b.total,expiry:cp.expiry,expired:pkgExpired(cp),saleId:cp.saleId||''});}));
  return out.sort((a,b)=>(a.expired?1:0)-(b.expired?1:0)||String(a.expiry).localeCompare(String(b.expiry)));
 }
@@ -6594,7 +6604,7 @@ function memberPkgCard(cid){
     (p.invoiceNo?' · '+esc(p.invoiceNo):'')+' · '+(p.unlimited?'unlimited · used '+(+((p.unlState||{}).used)||0)+'×':rem+' of '+tot+' sessions left')+'</div>'+
     (p.saleId&&!p.prepaid?pkgConfLine(p):'')+
     (p.unlimited?unlBalHTML(p):(p.balances||[]).map(b=>'<div style="margin:6px 0"><div class="spread tiny"><span>'+
-     esc(svc(b.serviceId).name||b.serviceId)+'</span><span><b>'+b.left+'</b> of '+b.total+
+     esc((svc(b.serviceId).name||b.serviceId)+(b.free?' (free)':''))+'</span><span><b>'+b.left+'</b> of '+b.total+
      '</span></div><div class="bar"><i class="brass" style="width:'+
      (b.total?(b.total-b.left)/b.total*100:0)+'%"></i></div></div>').join(''))+
     (bill?'<div class="tiny odue" style="margin-top:6px">'+ic('alert',11)+' Bill '+esc(bill.invoiceNo||'')+
@@ -7694,7 +7704,7 @@ function buildPriceListPDF(o,jsPDF){
  if(o.secs.includes('pkg')){
   const list=D.packages.filter(p=>p.active!==false);
   if(list.length){head('Packages');
-   list.forEach(p=>{const w=pkgWorth(p);row(p.name,(p.items||[]).map(i=>i.n+'x '+(svc(i.serviceId).name||'')).join(' + ')+
+   list.forEach(p=>{const w=pkgWorth(p);row(p.name,(p.items||[]).map(i=>i.n+'x '+(svc(i.serviceId).name||'')+(i.free?' (FREE)':'')).join(' + ')+((p.gifts||[]).length?' + FREE '+p.gifts.map(g=>g.qty+'x '+giftName(g)).join(', '):'')+
     ' · valid '+(p.days||0)+' days',pdfRM(p.price),w>p.price?'Worth '+pdfRM(w)+' - save '+Math.round((1-p.price/w)*100)+'%':'');});
    y+=4;}}
  const pages=doc.getNumberOfPages();
@@ -10427,7 +10437,7 @@ async function salePkgs(s){
  if(!cps.length)cps=(s.items||[]).filter(i=>i.kind==='package').flatMap(i=>{const pk=pkgOf(i.id);
   return [...Array(i.qty||1)].map(()=>({packageId:i.id,price:i.price,soldAt:s.at,
    expiry:ymd(addDays(new Date(s.at||Date.now()),i.pkgDays||pk.days||365)),
-   balances:pkgItemsOf(i).map(z=>({serviceId:z.serviceId,left:z.n,total:z.n}))}));});
+   balances:pkgItemsOf(i).map(z=>({serviceId:z.serviceId,left:z.n,total:z.n,...(z.free?{free:true}:{})}))}));});
  return cps;
 }
 const saleHasPkg=s=>!!s&&(s.items||[]).some(i=>i.kind==='package');
@@ -10477,15 +10487,16 @@ function drawPkgConf(P,c,s,cps){
   y+=13;
   doc.setFillColor(...SOFT);doc.rect(16,y-3.6,178,5.6,'F');
   font(7,'bold',MUTED);T('Rawatan / Treatment',18,y);T('Bil. sesi / Sessions',150,y);y+=5;
-  rows.forEach(b=>{font(8.8);T(svc(b.serviceId).name||'Treatment',18,y+0.6);T(String(b.total),150,y+0.6);
+  rows.forEach(b=>{font(8.8);T((svc(b.serviceId).name||'Treatment')+(b.free?'   (PERCUMA / FREE)':''),18,y+0.6);T(String(b.total),150,y+0.6);
    doc.setDrawColor(...LINE);doc.setLineWidth(0.2);doc.line(16,y+2.4,194,y+2.4);y+=6.2;});
-  font(7.6,'bold');T('Jumlah sesi / Total sessions: '+rows.reduce((a,b)=>a+(+b.total||0),0),150,y+1);y+=7;
+  font(7.6,'bold');T('Jumlah sesi / Total sessions: '+rows.reduce((a,b)=>a+(+b.total||0),0),150,y+1);if(rows.some(b=>b.free)){font(7.6,'bold',P.BRASS);T('Termasuk / Includes '+rows.filter(b=>b.free).reduce((a,b)=>a+(+b.total||0),0)+' sesi percuma / free sessions',18,y+1);}y+=7;
+  y=pkgConfExtra(P,cp,s,y,need);
  });
  y+=2;
  /* D. the policy */
  need(20);
  y=section('D. POLISI PEMBELIAN PAKEJ · PACKAGE POLICY',y);
- pkgPolicy().forEach((line,i)=>{
+ (cps.some(cp=>(cp.gifts||[]).length||(cp.balances||[]).some(b=>b.free)||(pkgOf(cp.packageId).gifts||[]).length)?[...pkgPolicy(),PKG_FREE_POLICY]:pkgPolicy()).forEach((line,i)=>{
   const lines=doc.splitTextToSize(pdfText(line),170);
   need(lines.length*3.6+2);
   font(7.8,'bold');T((i+1)+'.',16,y+0.5);font(7.8);doc.text(lines,24,y+0.5);y+=lines.length*3.6+2;
@@ -11103,7 +11114,7 @@ window.receiptPDF=async(id,how)=>{
 
 /* ============ checkout: item picker with treatments, products and packages ============ */
 const pkgOf=id=>D.packages.find(p=>p.id===id)||{};
-const pkgWorth=p=>(p.items||[]).reduce((a,i)=>a+(svc(i.serviceId).price||0)*i.n,0);
+const pkgWorth=p=>(p.items||[]).reduce((a,i)=>a+(svc(i.serviceId).price||0)*i.n,0)+pkgGiftWorth(p);
 /* the catalogue price of any cart line, always re-read from the catalogue */
 function itemSrc(kind,id){
  if(kind==='service')return svc(id);
@@ -11175,7 +11186,7 @@ function pickRows(q){
   else{
    const w=pkgWorth(x);
    icon=ic('package',18);
-   sub=(x.items||[]).map(i=>i.n+'× '+esc(svc(i.serviceId).name||'?')).join(' + ')+
+   sub=(x.items||[]).map(i=>i.n+'× '+esc(svc(i.serviceId).name||'?')+(i.free?' (free)':'')).join(' + ')+
     ' · '+(x.days||0)+' days'+(w>x.price?' · saves '+Math.round((1-x.price/w)*100)+'%':'');}
   return '<button type="button" class="pkrow" id="pk-'+esc(x.id)+'"'+(needClient?' disabled':'')+
    ' onclick="pickAdd(\''+PICKTAB+'\',\''+esc(x.id)+'\')"><span class="pkico">'+icon+'</span>'+
@@ -11317,7 +11328,7 @@ window.checkout=async()=>{
    if(!src||!src.name)throw new Error(i.name+' is no longer in the catalogue. Remove it and add it again.');
    const setBits=i.kind==='set'?{setItems:(src.items||[]).map(z=>({sku:z.sku,qty:+z.qty||1,name:prod(z.sku).name||z.sku}))}:{};
    return lineForSale(i,{kind:i.kind,id:i.id,name:src.name,price:src.price,qty:i.qty,staffId:i.staffId,...ho,...ap,...setBits,...pkgBitsForSale(i)});});
-  items.forEach((it,k)=>{const src=cart.items[k];if(src&&src.tip)it.tip=src.tip;});
+  items.forEach((it,k)=>{const src=cart.items[k];if(src&&src.tip)it.tip=src.tip;if(src&&src.gift){it.gift=true;it.giftOf=src.giftOf||'';}if(src&&src.giftsLater)it.giftsLater=true;});
   if(items.some(i=>i.kind==='package'||i.kind==='redeem')&&!cart.customerId)
    throw new Error('A package needs a client. Choose the client before taking payment.');
   const sub=r2(items.reduce((a,i)=>a+lineAmt(i),0));
@@ -11415,7 +11426,7 @@ window.checkout=async()=>{
      customerName:c?c.name:'',packageId:pk.id,price:paid,listPrice:pk.price,branchId:ME.branchId,
      soldAt:new Date().toISOString(),expiry:ymd(addDays(new Date(),i.pkgDays||pk.days||365)),soldBy:i.staffId||UID,
      saleId:ref.id,invoiceNo,...(i.pkgCustom?{custom:true}:{}),
-     balances:pkgItemsOf(i).map(z=>({serviceId:z.serviceId,left:z.n,total:z.n})),...(pk.type==='unl'?unlCpX(pk,i,cart.customerId):{})});
+     balances:pkgItemsOf(i).map(z=>({serviceId:z.serviceId,left:z.n,total:z.n,...(z.free?{free:true}:{})})),...pkgGiftX(pk,i),...(pk.type==='unl'?unlCpX(pk,i,cart.customerId):{})});
     newPkgs.push(pk.name+(i.pkgCustom?' (changed: '+pkgItemsOf(i).map(z=>z.n+'× '+(svc(z.serviceId).name||'')).join(' + ')+', '+(i.pkgDays||pk.days||365)+' days)':''));
    }
   }
@@ -14220,7 +14231,7 @@ function lineHTML(i,x){
   '<span class="lnico k-'+esc(i.kind)+'">'+ic(k[1],16)+'</span>'+
   '<div class="lnbody"><div class="cartkind">'+k[0]+(i.apptId?' · from booking':'')+'</div>'+
    '<b>'+esc(i.name)+'</b><div class="tiny muted">'+esc(stf(i.staffId).name||ME.name)+
-   (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')).join(' + ')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
+   (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')+(z.free?' <b class="pkfreetag">free</b>':'')).join(' + ')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
    (i.kind==='redeem'?' · from '+esc(i.pkgName||'package')+' · no charge':'')+
    (i.kind==='set'?' · '+esc(setLabel(setOf(i.id))):'')+'</div>'+
    lineInfo(i)+laterToggle(i,x)+handsOnLine(i,x)+'</div>'+
@@ -19959,13 +19970,13 @@ const pkgItemsOf=i=>(i&&i.pkgCustom&&Array.isArray(i.pkgItems)&&i.pkgItems.lengt
    hand. The client's balance is created from the changed sessions; the catalogue package
    is left as it is. Changing a package needs the same permission as changing a price. */
 let PLE=null;
-const pleSame=(a,b)=>JSON.stringify((a||[]).map(z=>[z.serviceId,+z.n]))===JSON.stringify((b||[]).map(z=>[z.serviceId,+z.n]));
+const pleSame=(a,b)=>JSON.stringify((a||[]).map(z=>[z.serviceId,+z.n,!!z.free]))===JSON.stringify((b||[]).map(z=>[z.serviceId,+z.n,!!z.free]));
 window.pkgLineEdit=x=>{
  const i=cart.items[x];if(!i||i.kind!=='package')return;
  const pk=pkgOf(i.id);if(!pk||!pk.id){toast('This package is no longer in the catalogue');return;}
  if(!canPrice()){toast('Only a manager can change what is in a package');return;}
  const worth=pkgWorth(pk);
- PLE={x,items:pkgItemsOf(i).map(z=>({serviceId:z.serviceId,n:Math.max(1,+z.n||1)})),days:+i.pkgDays||+pk.days||365,
+ PLE={x,items:pkgItemsOf(i).map(z=>({serviceId:z.serviceId,n:Math.max(1,+z.n||1),...(z.free?{free:true}:{})})),days:+i.pkgDays||+pk.days||365,
   mode:i.pkgPriceMode||'keep',price:r2(+i.price||+pk.price||0),note:i.discNote||'',
   ratio:worth>0?(+pk.price||0)/worth:1,pkPrice:+pk.price||0,pkDays:+pk.days||365,pkItems:(pk.items||[]).map(z=>({...z}))};
  plePaint();
@@ -20024,7 +20035,7 @@ window.pleSave=()=>{
  if(!(c.price>0)){e.textContent='The package needs a price.';return;}
  const priceChanged=Math.abs(c.price-P.pkPrice)>0.004;
  if(priceChanged&&coRules().needNote&&!String(P.note||'').trim()){e.textContent='Add a short reason for the price change.';return;}
- const items=c.items.map(z=>({serviceId:z.serviceId,n:z.n}));
+ const items=c.items.map(z=>({serviceId:z.serviceId,n:z.n,...(z.free?{free:true}:{})}));
  const custom=!pleSame(items,P.pkItems)||P.days!==P.pkDays||priceChanged;
  if(!custom){window.pleReset();return;}
  Object.assign(i,{pkgCustom:true,pkgItems:items,pkgDays:P.days,pkgPriceMode:P.mode,price:c.price,priceEdited:priceChanged});
@@ -20042,7 +20053,7 @@ window.pleReset=()=>{
 function pkgBitsForSale(i){
  if(i.kind!=='package'||!i.pkgCustom)return {};
  if(!canPrice())throw new Error('Only a manager can change what is in '+i.name+'.');
- const items=(i.pkgItems||[]).filter(z=>svc(z.serviceId).id&&+z.n>0).map(z=>({serviceId:z.serviceId,n:Math.min(99,Math.round(+z.n))}));
+ const items=(i.pkgItems||[]).filter(z=>svc(z.serviceId).id&&+z.n>0).map(z=>({serviceId:z.serviceId,n:Math.min(99,Math.round(+z.n)),...(z.free?{free:true}:{})}));
  if(!items.length)throw new Error(i.name+' has no sessions. Change it again or remove it.');
  return{pkgCustom:true,pkgItems:items,pkgDays:Math.max(1,Math.round(+i.pkgDays||+pkgOf(i.id).days||365))};
 }
@@ -26219,7 +26230,7 @@ async function pkzLoadShared(cid){
   h=h.replace('<b>'+esc(cpName(p)),'<b>'+esc(cpName(p))+'</b> '+note+'<b>');});
  const sh=HELD.filter(p=>pkShared(p,cid));
  if(sh.length)h+='<div class="card"><div class="sec-h"><h3>'+ic('users',15)+' Shared with this client</h3></div>'+sh.map(p=>'<div class="item" style="cursor:default"><div class="spread"><b>'+esc(cpName(p))+'</b><span class="tiny muted">from '+esc(p.customerName||'')+'</span></div>'+
-  '<div class="tiny muted">'+(p.balances||[]).map(b=>esc(svc(b.serviceId).name||'')+' '+b.left+'/'+b.total).join(' · ')+' · expires '+dstr(p.expiry)+(pkFrozenNow(p)?' · frozen':'')+'</div></div>').join('')+'</div>';
+  '<div class="tiny muted">'+(p.balances||[]).map(b=>esc((svc(b.serviceId).name||'')+(b.free?' (free)':''))+' '+b.left+'/'+b.total).join(' · ')+' · expires '+dstr(p.expiry)+(pkFrozenNow(p)?' · frozen':'')+'</div></div>').join('')+'</div>';
  return h;};}
 
 /* ---------- the package card: freeze, transfer, share, the client's page ---------- */
@@ -26490,7 +26501,7 @@ function pvTouch(cid){if(!cid)return;PVDIRTY.add(cid);clearTimeout(PVQ);PVQ=setT
 async function pvView(cid){
  const c=await custGet(cid)||{},w=pkR().walletOn?await walGet(cid,true):null;await memLoad();
  const pk=HELD.filter(p=>(p.customerId===cid||pkShared(p,cid))&&(p.balances||[]).some(b=>b.left>0)&&!pkgExpired(p)).map(p=>({n:cpName(p),
-  l:(p.balances||[]).map(b=>({s:svc(b.serviceId).name||'Sesi',l:+b.left,t:+b.total})),exp:String(p.expiry).slice(0,10),fz:pkFrozenNow(p)?p.frozen.until:'',from:pkShared(p,cid)?String(p.customerName||'').split(' ')[0]:'',m:!!p.member}));
+  l:(p.balances||[]).map(b=>({s:(svc(b.serviceId).name||'Sesi')+(b.free?' (percuma)':''),l:+b.left,t:+b.total})),exp:String(p.expiry).slice(0,10),fz:pkFrozenNow(p)?p.frozen.until:'',from:pkShared(p,cid)?String(p.customerName||'').split(' ')[0]:'',m:!!p.member}));
  const m=memOf(cid),P=m?memPlan(m.planId):null;
  return{first:String(c.name||'').split(' ')[0],biz:(bizC().name||''),wa:bizC().whatsapp||bizC().phone||'',pk,credit:w?r2(w.balance):null,
   mem:m?{n:m.planName,st:memState(m),renew:m.renewAt,auto:m.autoRenew!==false,perks:P&&P.id?memPerks(P):''}:null,updatedAt:pkzNow()};
@@ -38535,5 +38546,117 @@ function kpiLabelSync(){try{KPI_METRICS[0][1]=collBasis()?'Money collected':'Sal
 {const _r=dxDayRows;dxDayRows=function(f,cls){return _r.apply(this,arguments)+(f.notNew?'<tr><td class="muted">Paid with client credit / e-voucher <small>— counted when bought</small></td><td class="'+cls+' muted">'+rm(f.notNew)+'</td></tr>':'');};}
 {const _ss=shiftSummary;shiftSummary=function(f){let h=_ss.apply(this,arguments);if(f.notNew&&!f.depUsed&&!f.depOut&&h.indexOf('client credit / e-voucher')<0)h=h.replace('<tr><td><b>Collected today</b>',dxDayRows({notNew:f.notNew},'num')+'<tr><td><b>Collected today</b>');return h;};}
 setTimeout(kpiLabelSync,0);
+
+
+/* ============ 31j · free treatments and free products in a package ============
+   "Acne Peel ×2, with Cryo Glow ×1 and Signature ×1 free, plus a free product set — RM1,280."
+   In the package editor each treatment line can be marked Free, and free products or product sets can be
+   added. Everything sits under the one package price.
+     · Free treatment lines become their own balance on the client's package, marked "free", and are redeemed
+       like any other session.
+     · Free products go on the bill as their own lines at RM0 ("Free with <package>"), so stock comes off and
+       the receipt shows them. If the client collects them later, untick "Hand over now": the package then
+       shows them as still to collect, and they are handed over from the package card (stock comes off then).
+     · The package confirmation form lists paid and free sessions apart, the free products and whether they
+       were handed over, and the value of each part against the package price. */
+const giftOf=(kind,id)=>kind==='set'?setOf(id):prod(id);
+const giftPrice=g=>{const x=giftOf(g.kind,g.id);return +x.price||0;};
+const giftName=g=>giftOf(g.kind,g.id).name||g.name||'Product';
+function pkgGiftWorth(p){return r2((p&&p.gifts||[]).reduce((a,g)=>a+giftPrice(g)*(+g.qty||1),0));}
+const pkgFreeWorth=p=>r2((p&&p.items||[]).filter(i=>i.free).reduce((a,i)=>a+(svc(i.serviceId).price||0)*(+i.n||0),0));
+const pkgPaidWorth=p=>r2((p&&p.items||[]).filter(i=>!i.free).reduce((a,i)=>a+(svc(i.serviceId).price||0)*(+i.n||0),0));
+const pkgFreeText=(p,bm)=>[...(p.items||[]).filter(i=>i.free).map(i=>(+i.n||1)+'× '+(svc(i.serviceId).name||'?')),...(p.gifts||[]).map(g=>(+g.qty||1)+'× '+giftName(g))].join(', ');
+
+/* ---------- the editor ---------- */
+{const _ep=window.editPackage;window.editPackage=id=>{const p=id?(D.packages.find(x=>x.id===id)||{}):{};_ep(id);if(PKD){PKD.gifts=(p.gifts||[]).map(g=>({...g}));if(PKD.items)PKD.items.forEach((i,k)=>{const o=(p.items||[])[k];if(o&&o.free)i.free=true;});}paintPkgEd();};}
+{const _pe=paintPkgEd;paintPkgEd=function(){_pe.apply(this,arguments);const P=PKD;if(!P||P.type==='bxgy')return;P.gifts=P.gifts||[];
+ const box=document.getElementById('pk-items');
+ if(box&&P.type!=='unl')[...box.children].forEach((row,k)=>{const it=P.items[k];if(!it)return;row.classList.toggle('pkfreerow',!!it.free);
+  const t='<label class="pkfree'+(it.free?' on':'')+'" title="Given free with the package"><input type="checkbox"'+(it.free?' checked':'')+' onchange="pkdFree('+k+',this.checked)"> Free</label>';
+  const h=row.querySelector('.mixrow-h');if(h)h.insertAdjacentHTML('beforeend',t);else{const x=row.querySelector('.iconbtn');if(x)x.insertAdjacentHTML('beforebegin',t);else row.insertAdjacentHTML('beforeend',t);}});
+ const sum=document.getElementById('pk-sum');if(!sum)return;
+ const opts=(kind,sel)=>(kind==='set'?(D.bundles||[]):(D.products||[])).filter(x=>x.active!==false||x.id===sel).map(x=>'<option value="'+x.id+'"'+(x.id===sel?' selected':'')+'>'+esc(x.name)+' — '+rm(+x.price||0)+'</option>').join('');
+ sum.insertAdjacentHTML('beforebegin','<div class="pkgifts"><label>'+ic('gift',13)+' Free products <small class="muted">— handed over when the package is bought</small></label>'+
+  P.gifts.map((g,k)=>'<div class="row" style="margin-bottom:6px"><select class="f" style="margin:0;width:96px" onchange="pkdGift('+k+',\'kind\',this.value)"><option value="product"'+(g.kind!=='set'?' selected':'')+'>Product</option>'+((D.bundles||[]).length?'<option value="set"'+(g.kind==='set'?' selected':'')+'>Set</option>':'')+'</select>'+
+   '<select class="f" style="margin:0;flex:1" onchange="pkdGift('+k+',\'id\',this.value)">'+opts(g.kind,g.id)+'</select><input class="f" style="margin:0;width:64px" type="number" min="1" value="'+(+g.qty||1)+'" oninput="pkdGift('+k+',\'qty\',this.value,1)">'+
+   '<button type="button" class="iconbtn" onclick="pkdGiftDrop('+k+')" aria-label="Remove">'+ic('close',14)+'</button></div>').join('')+
+  ((D.products||[]).length||(D.bundles||[]).length?'<button type="button" class="btn ghost sm" onclick="pkdGiftAdd()">'+ic('plus',14)+'Free product'+((D.bundles||[]).length?' or set':'')+'</button>':'<p class="tiny muted">Add products in the catalogue first.</p>')+'</div>');
+ sum.innerHTML=(P.type==='unl'?unlSummary():pkdSummary());};}
+window.pkdFree=(k,on)=>{const i=PKD.items[k];if(!i)return;if(on)i.free=true;else delete i.free;if(on&&PKD.items.every(x=>x.free)){delete i.free;toast('At least one treatment must be paid for — the rest can be free.');}paintPkgEd();};
+window.pkdGiftAdd=()=>{const p=(D.products||[]).find(x=>x.active!==false),b=(D.bundles||[]).find(x=>x.active!==false);PKD.gifts=PKD.gifts||[];PKD.gifts.push(p?{kind:'product',id:p.id,qty:1}:{kind:'set',id:b.id,qty:1});paintPkgEd();};
+window.pkdGift=(k,f,v,quiet)=>{const g=PKD.gifts[k];if(!g)return;if(f==='qty')g.qty=Math.max(1,Math.round(+v||1));else if(f==='kind'){g.kind=v;const L=v==='set'?(D.bundles||[]):(D.products||[]);g.id=(L.find(x=>x.active!==false)||{}).id||'';}else g[f]=v;
+ if(quiet){const s=document.getElementById('pk-sum');if(s)s.innerHTML=PKD.type==='unl'?unlSummary():pkdSummary();}else paintPkgEd();};
+window.pkdGiftDrop=k=>{PKD.gifts.splice(k,1);paintPkgEd();};
+/* a discount package takes its % off the paid sessions only */
+{const _pc=pkdCalc;pkdCalc=function(){const c=_pc.apply(this,arguments);const P=PKD;if(!P||P.type!=='disc')return c;
+ const paid=r2(c.items.filter(i=>!i.free).reduce((a,i)=>a+(svc(i.serviceId).price||0)*i.n,0));let price=paid*(1-(+P.pct||0)/100);price=P.round?Math.round(price):r2(price);return {...c,price};};}
+{const _ps=pkdSummary;pkdSummary=function(){const h=_ps.apply(this,arguments);const P=PKD;if(!P||P.type==='bxgy'||P.type==='unl')return h;
+ const c=pkdCalc();if(!c.items.length)return h;const it={items:c.items,gifts:P.gifts||[]},fw=pkgFreeWorth(it),gw=pkgGiftWorth(it);if(!fw&&!gw)return h;
+ const pw=pkgPaidWorth(it),tot=r2(pw+fw+gw),save=r2(tot-c.price),pn=c.items.filter(i=>!i.free).reduce((a,i)=>a+i.n,0),fn=c.items.filter(i=>i.free).reduce((a,i)=>a+i.n,0);
+ return (P.type==='disc'?'Paid sessions '+rm(pw)+' less '+P.pct+'%'+(P.round?', rounded to the ringgit':'')+'.<br>':'')+
+  'Package price <b class="pkdprice">'+rm(c.price)+'</b> · '+pn+' paid'+(fn?' + <b>'+fn+' free</b>':'')+' session'+(pn+fn>1?'s':'')+(gw?' + <b>free products</b>':'')+
+  (save>0.004?' · client saves <b>'+rm(save)+'</b> ('+Math.round(save/tot*100)+'%)':'')+(pn?' · '+rm(c.price/pn)+' per paid session':'')+
+  '<div class="pkfreesum">'+ic('gift',13)+' Paid sessions '+rm(pw)+(fw?' · free sessions '+rm(fw):'')+(gw?' · free products '+rm(gw):'')+' · total value <b>'+rm(tot)+'</b></div>';};}
+{const _cs=catSave;catSave=function(col,id,data,label,action){if(col==='packages'&&PKD&&data&&typeof data==='object'){
+  const G=(PKD.gifts||[]).filter(g=>g.id&&giftOf(g.kind,g.id).name).map(g=>({kind:g.kind==='set'?'set':'product',id:g.id,qty:Math.max(1,+g.qty||1),name:giftName(g)}));
+  data.gifts=G;if(Array.isArray(data.items))data.items=data.items.map(i=>{const o={serviceId:i.serviceId,n:i.n};if(i.free&&data.type!=='unl'&&data.type!=='bxgy')o.free=true;return o;});
+  if((G.length||data.items.some(i=>i.free))&&action)action=action+' · free: '+pkgFreeText(data);}
+ return _cs.call(this,col,id,data,label,action);};}
+{const _pd=pkgDeal;pkgDeal=function(p){const d=_pd.apply(this,arguments);if(!p||isUnlP(p))return d;const f=pkgFreeText(p);return f?(d?d+' · ':'')+'+ free':d;};}
+{const _cp=catPackages;catPackages=function(){let h=_cp.apply(this,arguments);
+ (D.packages||[]).forEach(p=>{const f=pkgFreeText(p);if(!f)return;const k=h.indexOf('data-id="'+esc(p.id)+'"');if(k<0)return;const j=h.indexOf('</div></div>',k);if(j<0)return;
+  h=h.slice(0,j)+'<div class="tiny pkfreeline">'+ic('gift',11)+' Free: '+esc(f)+'</div>'+h.slice(j);});return h;};}
+{const _pc=pk2Card;pk2Card=function(kind,x){let h=_pc.apply(this,arguments);if(kind==='package'&&x&&!isUnlP(x)){const f=pkgFreeText(x);if(f)h=h.replace(/<\/small>/,' · <b>free: '+esc(f)+'</b></small>');}return h;};}
+
+/* ---------- checkout: the free products ride on the bill ---------- */
+{const _rc=recalcLine;recalcLine=function(i){if(i&&i.dType==='gift'){i.lineDisc=r2(lineGross(i));return i;}return _rc.apply(this,arguments);};}
+function giftSync(){if(!cart||!cart.items)return false;let ch=false;const pls=cart.items.filter(i=>i.kind==='package');
+ pls.forEach(pl=>{const pk=pkgOf(pl.id),G=pk?(pk.gifts||[]):[];if(!G.length)return;if(!pl.gid){pl.gid='g'+Math.random().toString(36).slice(2,9);ch=true;}
+  G.forEach((g,k)=>{const want=pl.giftsLater?0:(+g.qty||1)*(+pl.qty||1);let line=cart.items.find(i=>i.gift&&i.gid===pl.gid&&i.gk===k);
+   if(!want){if(line){cart.items.splice(cart.items.indexOf(line),1);ch=true;}return;}
+   const src=giftOf(g.kind,g.id);if(!src||!src.name)return;
+   if(!line){line={kind:g.kind==='set'?'set':'product',id:g.id,name:src.name,price:+src.price||0,qty:want,staffId:pl.staffId||UID,gift:true,gid:pl.gid,gk:k,giftOf:pk.name,dType:'gift',discNote:'Free with '+pk.name};
+    recalcLine(line);cart.items.splice(cart.items.indexOf(pl)+1+k,0,line);ch=true;}
+   else if(line.qty!==want){line.qty=want;recalcLine(line);ch=true;}});});
+ const live=new Set(pls.map(p=>p.gid).filter(Boolean));for(let x=cart.items.length-1;x>=0;x--){const i=cart.items[x];if(i.gift&&!live.has(i.gid)){cart.items.splice(x,1);ch=true;}}
+ return ch;}
+{const _pa=window.pickAdd;window.pickAdd=function(kind,id){const r=_pa.apply(this,arguments);if(kind==='package'){giftSync();render();}return r;};}
+{const _q=quoteBar;quoteBar=function(){if(giftSync())setTimeout(()=>render(),0);const h=_q.apply(this,arguments);
+ const pls=cart.items.map((i,k)=>({i,k})).filter(o=>o.i.kind==='package'&&(pkgOf(o.i.id).gifts||[]).length);if(!pls.length)return h;
+ return '<div class="membar pkgiftbar">'+pls.map(({i,k})=>{const pk=pkgOf(i.id);return '<span>'+ic('gift',13)+' Free with <b>'+esc(pk.name)+'</b>: '+esc((pk.gifts||[]).map(g=>(+g.qty||1)*(+i.qty||1)+'× '+giftName(g)).join(', '))+
+  ' <label class="row" style="gap:5px;display:inline-flex;margin-left:6px"><input type="checkbox"'+(i.giftsLater?'':' checked')+' onchange="pkgGiftNow('+k+',this.checked)"> hand over now</label>'+(i.giftsLater?' <small class="muted">— kept on the package to collect later</small>':'')+'</span>';}).join('')+'</div>'+h;};}
+window.pkgGiftNow=(k,on)=>{const i=cart.items[k];if(!i)return;if(on)delete i.giftsLater;else i.giftsLater=true;giftSync();render();};
+/* a free product line cannot be changed on its own: it follows the package */
+{const _ed=window.editLine;if(typeof _ed==='function')window.editLine=function(x){const i=cart.items[x];if(i&&i.gift){toast('This comes free with '+(i.giftOf||'the package')+' — change the package line instead.');return;}return _ed.apply(this,arguments);};}
+/* the client's package keeps the free products and whether they were handed over */
+function pkgGiftX(pk,i){const G=(pk&&pk.gifts)||[];if(!G.length)return {};const now=!(i&&i.giftsLater),at=new Date().toISOString();
+ return {gifts:G.map(g=>({kind:g.kind,id:g.id,name:giftName(g),qty:+g.qty||1,value:r2(giftPrice(g)*(+g.qty||1)),given:now,...(now?{givenAt:at,givenBy:UID}:{})}))};}
+{const _d=window.pkgDetail;window.pkgDetail=id=>{_d(id);const cp=HELD.find(x=>x.id===id);if(!cp||!(cp.gifts||[]).length)return;const card=document.querySelector('#modal .card');if(!card)return;
+ const box='<div class="pkgiftbox"><b>'+ic('gift',13)+' Free products</b>'+cp.gifts.map((g,k)=>'<div class="spread tiny" style="margin-top:6px"><span>'+(+g.qty||1)+'× '+esc(g.name)+' <span class="muted">('+rm(g.value||0)+')</span></span>'+
+  (g.given?'<span class="pill g">handed over '+(g.givenAt?dshort(g.givenAt):'')+'</span>':'<button class="btn sm" onclick="pkgGiftGive(\''+id+'\','+k+')">Hand over now</button>')+'</div>').join('')+'</div>';
+ const tb=card.querySelector('table')||card.querySelector('#unl-box');if(tb)tb.insertAdjacentHTML('afterend',box);else card.insertAdjacentHTML('beforeend',box);};}
+window.pkgGiftGive=async(id,k)=>{const cp=HELD.find(x=>x.id===id);const g=cp&&(cp.gifts||[])[k];if(!g||g.given)return;
+ try{const G=cp.gifts.map((x,j)=>j===k?{...x,given:true,givenAt:new Date().toISOString(),givenBy:UID}:x);
+  await updateDoc(doc(db,'customerPackages',id),{gifts:G});cp.gifts=G;
+  const take=async(sku,n)=>{const st=stockOf(sku);if(st){await updateDoc(doc(db,'stock',st.id),{qty:increment(-n)});st.qty-=n;}};
+  if(g.kind==='set'){for(const z of (setOf(g.id).items||[]))await take(z.sku,(+z.qty||1)*(+g.qty||1));}else await take(g.id,+g.qty||1);
+  await audit('Package gift handed over',(cp.customerName||'')+' · '+cpName(cp)+' · '+g.qty+'× '+g.name);window.closeModal();window.pkgDetail(id);toast(g.name+' handed over');}
+ catch(e){toast(friendly(e));}};
+
+/* ---------- the confirmation form: paid and free, the products, the value ---------- */
+function pkgConfExtra(P,cp,s,y,need){const {doc,T,font,MUTED,LINE,BRASS}=P;const pk=pkgOf(cp.packageId)||{};
+ const G=(cp.gifts&&cp.gifts.length?cp.gifts:(pk.gifts||[]).map(g=>({...g,name:giftName(g),value:r2(giftPrice(g)*(+g.qty||1)),given:!(s.items||[]).some(i=>i.kind==='package'&&i.id===cp.packageId&&i.giftsLater)})));
+ const B=cp.balances||[],unit=sid=>+svc(sid).price||0;
+ const fw=r2(B.filter(b=>b.free).reduce((a,b)=>a+unit(b.serviceId)*(+b.total||0),0)),pw=r2(B.filter(b=>!b.free&&!b.unl).reduce((a,b)=>a+unit(b.serviceId)*(+b.total||0),0)),gw=r2(G.reduce((a,g)=>a+(+g.value||0),0));
+ if(!G.length&&!fw)return y;
+ if(G.length){need(8+G.length*5.6);font(7.6,'bold');T('Produk percuma / Free products',18,y+1);font(7,'normal',MUTED);T('Nilai / Value',120,y+1);T('Status',150,y+1);y+=5;
+  G.forEach(g=>{font(8.6);T((+g.qty||1)+'× '+(g.name||'Produk'),18,y+0.6);font(7.6,'normal',MUTED);T(pdfRM(g.value||0),120,y+0.6);T(g.given?'Diserahkan / Handed over':'Belum diambil / To collect',150,y+0.6);
+   doc.setDrawColor(...LINE);doc.setLineWidth(0.2);doc.line(16,y+2.4,194,y+2.4);y+=5.6;});y+=2;}
+ need(12);const tot=r2(pw+fw+gw),save=r2(tot-(+cp.price||0));
+ font(7.6,'bold',BRASS);T('Nilai pakej / Package value',18,y+1);y+=4.4;font(7.6,'normal',MUTED);
+ const parts=[pw?'Rawatan berbayar / Paid sessions '+pdfRM(pw):'',fw?'Rawatan percuma / Free sessions '+pdfRM(fw):'',gw?'Produk percuma / Free products '+pdfRM(gw):''].filter(Boolean).join('   ·   ');
+ T(parts,18,y+1);y+=4.4;font(7.8,'bold');T('Jumlah nilai / Total value '+pdfRM(tot)+'   ·   Harga pakej / Package price '+pdfRM(cp.price)+(save>0.004?'   ·   Anda jimat / You save '+pdfRM(save):''),18,y+1);y+=7;
+ return y;}
+const PKG_FREE_POLICY='Rawatan dan produk percuma: Rawatan percuma dalam pakej ini tertakluk kepada tempoh sah yang sama dan tidak boleh ditukar kepada wang tunai. Produk percuma diserahkan semasa pembelian atau mesti diambil dalam tempoh sah pakej. Sekiranya pakej dibatalkan atau dipulangkan atas apa-apa sebab yang dibenarkan, nilai rawatan dan produk percuma yang telah digunakan atau diterima akan ditolak daripada sebarang pelarasan.';
 
 </script>
