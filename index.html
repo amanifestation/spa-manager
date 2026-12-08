@@ -4233,6 +4233,21 @@ html.wbemb .fbhead img{max-height:48px}
 html.wbemb .fbbiz{font-size:20px}
 html.wbemb .fbbox{box-shadow:none;border:0;padding:6px 4px 10px!important;max-width:none}
 html.wbemb .wbfoot{font-size:11px}
+/* 31l · inside the website pop-up: the website's own look (Luuna brand: jet, porcelain, champagne, brushed gold; Montserrat + Cormorant) */
+html.wbemb{--ink:#0D0D0D;--ink-2:#4E4944;--ink-3:#7D756D;--cream:#FAF9F6;--surface:#FFFFFF;--surface-2:#F5F2ED;--line:#E6DFD4;--brass:#836E4A;--rose:#9B4A4A;
+ --serif:'Cormorant Garamond',Georgia,serif;--mono:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+html.wbemb body,html.wbemb .wb2,html.wbemb .wb2 input,html.wbemb .wb2 select,html.wbemb .wb2 textarea,html.wbemb .wb2 button,html.wbemb .wb2 label,html.wbemb .wb2 small,html.wbemb .wb2 p{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+html.wbemb .wb2 .fbbiz,html.wbemb .wb2 .wbcalh b,html.wbemb .wb2 .wbmode b,html.wbemb .wb2 .wbchip b,html.wbemb .wb2 .wbdayh,html.wbemb .wb2 h2{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
+html.wbemb .wb2 .wbmode b{font-size:18px;font-weight:600}html.wbemb .wb2 .wbchip b{font-size:18px}html.wbemb .wb2 .wbcalh b{font-size:19px}html.wbemb .wb2 .wbdayh{font-size:18px}
+html.wbemb .wb2 .btn{border-radius:99px;box-shadow:none;border:0}
+html.wbemb .wb2 .btn.wbnext{background:#0D0D0D;color:#D7C5AA}
+html.wbemb .wb2 .btn.ghost{background:transparent;border:1.5px solid #0D0D0D;color:#0D0D0D}
+html.wbemb .wbtag{background:#B2996E}
+html.wbemb .wz.done i{background:#B2996E;border-color:#B2996E}
+html.wbemb .wbt.on{background:#0D0D0D;border-color:#0D0D0D;color:#D7C5AA}
+html.wbemb .wblink,html.wbemb .wbmore summary,html.wbemb .wbpol summary{color:#836E4A}
+html.wbemb .wb2 .f{border-radius:13px;background:#F5F2ED;border:1px solid #E6DFD4;box-shadow:none}
+html.wbemb .wbmode.on{border-color:#0D0D0D;box-shadow:0 0 0 1px #0D0D0D}
 </style>
 <div id="splash" class="spl" role="status" aria-live="polite"><div class="spl-in">
  <div class="spl-mark"><span class="spl-ring"></span><span class="spl-ring"></span><img id="spl-logo" alt="" hidden><b id="spl-ini">S</b></div>
@@ -4531,7 +4546,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-08a';
+const BUILD='2026-12-09a';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -23930,7 +23945,7 @@ function lpBuild(img){
  const L=lpSet(),b=D.meta.biz||{},W=typeof wbSet==='function'?wbSet():{on:false},td=today();
  const bookable=new Set(typeof wbSvcs==='function'?wbSvcs().map(s=>s.id):[]);
  const cats=typeof catList==='function'?catList('service'):[];D.services.forEach(s=>{const c=catOf(s);if(c&&!cats.includes(c))cats.push(c);});
- const S=D.services.filter(s=>s.active!==false&&s.id&&(!L.svcs||L.svcs.includes(s.id)))
+ const S=D.services.filter(s=>s.active!==false&&s.id&&s.id!=='free-consult'&&(!L.svcs||L.svcs.includes(s.id)))
   .sort((a,b)=>((cats.indexOf(catOf(a))+1||99)-(cats.indexOf(catOf(b))+1||99))||String(a.name).localeCompare(b.name));
  const main=(D.branches[0]||{}).id,full=[b.address,[b.postcode,b.city].filter(Boolean).join(' '),b.state].filter(Boolean).join(', ');
  const FB=(FEEDBACK||[]).filter(f=>!f.hidden&&star(f.overall)),dist=[5,4,3,2,1].map(k=>FB.filter(f=>star(f.overall)===k).length);
@@ -38742,7 +38757,7 @@ const WBC_ID='free-consult';
 const wbEmb=()=>{try{return new URLSearchParams(location.search).get('embed')==='1';}catch(e){return false;}};
 const wbPost=m=>{try{if(window.parent&&window.parent!==window)window.parent.postMessage({luuna:1,...m},'*');}catch(e){}};
 window.wbPost2=t=>wbPost({type:t});
-try{const q=new URLSearchParams(location.search);if(q.has('book')&&q.get('embed')==='1')document.documentElement.classList.add('wbemb');}catch(e){}
+try{const q=new URLSearchParams(location.search);if(q.has('book')&&q.get('embed')==='1'){document.documentElement.classList.add('wbemb');try{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap';document.head.appendChild(l);}catch(e){}document.addEventListener('keydown',e=>{if(e.key==='Escape')wbPost({type:'close'});});}}catch(e){}
 
 /* ---------- settings ---------- */
 async function wbcEnsure(){

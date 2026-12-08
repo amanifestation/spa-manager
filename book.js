@@ -1,6 +1,7 @@
 /* LUUNA booking pop-up — paste once on the website:
    <script src="https://app.luuna.my/book.js" data-branch="BRANCH_ID" defer></script>
    Then any link to the booking page, or any element with data-luuna-book, opens the booking form
+   (a page with its own buttons can call LuunaBook.open({url:'https://app.luuna.my/?book=…'}) too)
    in a pop-up on the same page. Optional on a button: data-consult (straight to the free
    consultation), data-service="ID" (straight to one treatment). Optional on the script tag:
    data-float="Tempah Sekarang" (a floating button), data-color="#14120F".
@@ -30,7 +31,7 @@
  function pass(){var q,o=[];try{q=new URLSearchParams(location.search);}catch(e){return '';}
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid','ref'].forEach(function(k){var v=q.get(k);if(v)o.push(k+'='+encodeURIComponent(v));});
   return o.length?'&'+o.join('&'):'';}
- function url(o){var u=base+'?book='+encodeURIComponent(o.branch||BR)+'&embed=1';if(o.consult)u+='&c=1';if(o.service)u+='&svc='+encodeURIComponent(o.service);return u+pass();}
+ function url(o){if(o.url){var x=String(o.url);if(!/[?&]embed=1/.test(x))x+=(x.indexOf('?')<0?'?':'&')+'embed=1';return x;}var u=base+'?book='+encodeURIComponent(o.branch||BR)+'&embed=1';if(o.consult)u+='&c=1';if(o.service)u+='&svc='+encodeURIComponent(o.service);return u+pass();}
  function build(){
   if(ov)return;css();
   ov=document.createElement('div');ov.className='lnb-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Tempahan');ov.style.display='none';
