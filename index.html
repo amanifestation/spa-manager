@@ -2,6 +2,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Luuna Skin Spa</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LUUNA Skin Spa">
+<meta property="og:title" content="LUUNA Skin Spa">
+<meta property="og:description" content="Rawatan kulit & wajah di Kulai, Johor.">
+<meta property="og:image" content="https://app.luuna.my/og-luuna.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Bookings, checkout, clients, stock and reports.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png">
@@ -4546,7 +4554,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-09a';
+const BUILD='2026-12-10a';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -38904,5 +38912,36 @@ function wbNotify(a){
 }
 window.wbNotify=wbNotify;
 {const _o=window.openAlert;window.openAlert=id=>{const e=EVENTS.find(x=>x.id===id);if(e&&/^wb/.test(e.id)&&e.refId&&wbFind(e.refId)){window.closeModal();return window.openAppt(e.refId);}return _o(id);};}
+
+/* ============ 31m · link previews with a picture ============
+   WhatsApp (and Facebook, Telegram) build a link's preview from tags in the page the link points to; they do
+   not run the app. Every client link used to point at the app itself, so every preview was the same logo.
+   Next to index.html now sit small preview pages — temujanji.html, tempah.html, akaun.html … — each with its
+   own picture and words, which send a person straight on to the app with the same details.
+   This module turns app links into those preview links wherever a link leaves the app: WhatsApp and SMS/e-mail
+   buttons, "Copy link", and the phone's share sheet. Older links keep working as before. */
+const OGP={appt:'temujanji',fb:'maklumbalas',akaun:'akaun',skin:'kulit',kol:'kol',pk:'pakej',play:'hadiah',job:'kerjaya',jobs:'kerjaya',offer:'tawaran',lead:'konsultasi'};
+const ogLive=()=>{try{return window.__ogForce||(location.protocol==='https:'&&!/^(localhost|127\.)/.test(location.hostname));}catch(e){return false;}};
+function ogUrl(u){
+ if(!ogLive())return u;
+ try{const x=new URL(u),me=new URL(location.href),dir=me.pathname.replace(/[^/]*$/,'');
+  const own=x.origin===me.origin||x.host==='app.luuna.my';if(!own)return u;
+  const d=x.host==='app.luuna.my'&&x.origin!==me.origin?'/':dir;
+  if(x.pathname!==d&&x.pathname!==d+'index.html')return u;
+  let pg=null;for(const k of x.searchParams.keys()){if(k==='book'){pg=x.searchParams.has('m')?'tempahan':'tempah';break;}if(OGP[k]){pg=OGP[k];break;}}
+  if(!pg||x.searchParams.get('embed')==='1')return u;
+  x.pathname=d+pg+'.html';return x.toString();}catch(e){return u;}}
+const ogText=t=>typeof t!=='string'?t:t.replace(/https?:\/\/[^\s<>"'`)\]]+/g,m=>{const tail=(m.match(/[.,!?;:]+$/)||[''])[0];const core=tail?m.slice(0,-tail.length):m;return ogUrl(core)+tail;});
+function ogHref(h){
+ if(!h||typeof h!=='string'||!/^(https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\/|whatsapp:|mailto:|sms:)/i.test(h))return h;
+ return h.replace(/([?&](?:text|body)=)([^&#]*)/i,(all,k,v)=>{let s;try{s=decodeURIComponent(v.replace(/\+/g,'%20'));}catch(e){return all;}const n=ogText(s);return n===s?all:k+encodeURIComponent(n);});}
+window.ogUrl=ogUrl;window.ogText=ogText;window.ogHref=ogHref;
+{const fix=e=>{const a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;const h=a.getAttribute('href'),n=ogHref(h);if(n!==h)a.setAttribute('href',n);};
+ document.addEventListener('click',fix,true);document.addEventListener('click',fix,false);
+ document.addEventListener('auxclick',fix,true);document.addEventListener('contextmenu',fix,true);}
+{const _o=window.open;window.open=function(u){if(typeof u==='string'){const n=ogHref(u);if(n!==u)arguments[0]=n;}return _o.apply(window,arguments);};}
+try{if(navigator.clipboard&&navigator.clipboard.writeText){const _w=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=t=>_w(ogText(t));}}catch(e){}
+try{if(navigator.share){const _s=navigator.share.bind(navigator);navigator.share=d=>{if(d&&typeof d==='object'){d={...d};if(d.url)d.url=ogUrl(d.url);if(d.text)d.text=ogText(d.text);}return _s(d);};}}catch(e){}
+{const _x=document.execCommand.bind(document);document.execCommand=function(c){if(String(c).toLowerCase()==='copy'){const el=document.activeElement;if(el&&(el.tagName==='TEXTAREA'||el.tagName==='INPUT')&&el.value){const n=ogText(el.value);if(n!==el.value){const ss=el.selectionStart,se=el.selectionEnd,all=ss===0&&se===el.value.length;el.value=n;if(all)el.select();}}}return _x.apply(document,arguments);};}
 
 </script>
