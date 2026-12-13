@@ -4256,6 +4256,25 @@ html.wbemb .wbt.on{background:#0D0D0D;border-color:#0D0D0D;color:#D7C5AA}
 html.wbemb .wblink,html.wbemb .wbmore summary,html.wbemb .wbpol summary{color:#836E4A}
 html.wbemb .wb2 .f{border-radius:13px;background:#F5F2ED;border:1px solid #E6DFD4;box-shadow:none}
 html.wbemb .wbmode.on{border-color:#0D0D0D;box-shadow:0 0 0 1px #0D0D0D}
+/* 31n · payment queue */
+.pqstrip{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px;background:var(--surface)}
+.pqh{display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+.pqcount{min-width:22px;height:22px;border-radius:11px;background:var(--brass);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.pqrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.pqchip{flex:0 0 auto;display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 11px;cursor:pointer;font:inherit;color:var(--ink);text-align:left;min-width:180px}
+.pqchip:hover{border-color:var(--ink)}
+.pqchip.on{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass);background:rgba(178,153,110,.08)}
+.pqchip.old{border-color:var(--rose);background:rgba(155,74,74,.06)}.pqchip.old .pqno{background:var(--rose)}
+.pqno{background:var(--ink);color:var(--cream);font-weight:700;font-size:12px;border-radius:8px;padding:5px 7px}
+.pqm{display:grid;min-width:0}.pqm b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}.pqm small{font-size:11px;color:var(--ink-3)}
+.pqamt{font-weight:700;font-size:13px;margin-left:auto;white-space:nowrap}
+.pqbanner{display:flex;align-items:center;gap:8px;background:rgba(178,153,110,.12);border:1px solid rgba(178,153,110,.45);border-radius:10px;padding:8px 10px;font-size:12.5px;margin:6px 0 8px}
+.pqbtn{width:100%;justify-content:center;margin:10px 0 8px;border-style:dashed}
+.pqbtns{gap:8px;margin:10px 0 8px}.pqbtns .btn{flex:1;justify-content:center}
+.pqmgr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 4px;background:var(--surface-2,#f4f1ec)}.pqmgr b{display:flex;gap:6px;align-items:center}
+.pqwarn{display:flex;gap:8px;align-items:center;background:rgba(155,74,74,.08);border:1px solid rgba(155,74,74,.35);border-radius:10px;padding:9px 11px;font-size:12.5px;margin-bottom:10px}
+.pqdel{font-size:12px;color:var(--ink-2);background:var(--surface-2,#f4f1ec);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+html.alm .pqstrip{border:1.5px solid #2F2E2C}html.alm .pqchip{border-width:1.5px}
 </style>
 <div id="splash" class="spl" role="status" aria-live="polite"><div class="spl-in">
  <div class="spl-mark"><span class="spl-ring"></span><span class="spl-ring"></span><img id="spl-logo" alt="" hidden><b id="spl-ini">S</b></div>
@@ -4554,7 +4573,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-10a';
+const BUILD='2026-12-13a';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -7392,7 +7411,7 @@ function salesRate(i,u){
  return u.commProd??0;
 }
 const retailKind=k=>k==='product'||k==='set';
-const CO_DEFAULT={staffPrice:false,staffDiscMax:10,staffComm:false,needNote:true};
+const CO_DEFAULT={staffPrice:false,staffDiscMax:10,staffComm:false,needNote:true,pqMgr:true};
 const coRules=()=>({...CO_DEFAULT,...(((D.meta||{}).checkoutRules)||{})});
 const canPrice=()=>boss()||!!coRules().staffPrice;
 const canComm=()=>boss()||!!coRules().staffComm;
@@ -7612,6 +7631,7 @@ function coPanel(){
    '> Staff may change sales commission</label>'+
   '<label class="row" style="gap:9px;margin-bottom:10px"><input type="checkbox" id="co-nn"'+(R.needNote?' checked':'')+
    '> A note is required for every price change or manual discount</label>'+
+  '<label class="row" style="gap:9px;margin-bottom:10px"><input type="checkbox" id="co-pq"'+(R.pqMgr!==false?' checked':'')+'> Deleting an unpaid bill from the payment queue needs a manager\'s code</label>'+
   '<div id="co-e" class="tiny" style="color:var(--rose);margin-bottom:6px"></div>'+
   '<button class="btn" style="width:100%;justify-content:center" onclick="coSave()">'+ic('check',16)+
   'Save checkout permissions</button></div>';
@@ -7619,7 +7639,7 @@ function coPanel(){
 window.coSave=async()=>{
  const g=id=>document.getElementById(id)||{};
  const R={staffPrice:!!g('co-sp').checked,staffDiscMax:Math.min(100,Math.max(0,+g('co-dm').value||0)),
-  staffComm:!!g('co-sc').checked,needNote:!!g('co-nn').checked};
+  staffComm:!!g('co-sc').checked,needNote:!!g('co-nn').checked,pqMgr:!!g('co-pq').checked};
  try{await setDoc(doc(db,'meta','settings'),{checkoutRules:R},{merge:true});D.meta.checkoutRules=R;
   await audit('Checkout permissions',(R.staffPrice?'staff may change price':'price: managers only')+
    ' · staff discount up to '+R.staffDiscMax+'%'+(R.staffComm?' · staff may change commission':''));
@@ -38943,5 +38963,212 @@ window.ogUrl=ogUrl;window.ogText=ogText;window.ogHref=ogHref;
 try{if(navigator.clipboard&&navigator.clipboard.writeText){const _w=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=t=>_w(ogText(t));}}catch(e){}
 try{if(navigator.share){const _s=navigator.share.bind(navigator);navigator.share=d=>{if(d&&typeof d==='object'){d={...d};if(d.url)d.url=ogUrl(d.url);if(d.text)d.text=ogText(d.text);}return _s(d);};}}catch(e){}
 {const _x=document.execCommand.bind(document);document.execCommand=function(c){if(String(c).toLowerCase()==='copy'){const el=document.activeElement;if(el&&(el.tagName==='TEXTAREA'||el.tagName==='INPUT')&&el.value){const n=ogText(el.value);if(n!==el.value){const ss=el.selectionStart,se=el.selectionEnd,all=ss===0&&se===el.value.length;el.value=n;if(all)el.select();}}}return _x.apply(document,arguments);};}
+
+/* ============ 31n · the payment queue ============
+   The counter can line bills up before the client pays. "Queue bill" saves the whole bill — client, lines,
+   hands-on staff, discounts, packages — and clears the screen for the next person. When the client comes
+   to pay, a tap on their bill in the queue brings it back; it is completed the normal way, and only then
+   does it become a sale. Several bills can wait at once, on any device of the branch.
+     · A queued bill must be paid on the day it was queued. From the next day it can no longer be paid,
+       only deleted; it shows in red until then.
+     · Deleting a queued bill needs a reason. If the checkout setting says so, a manager confirms it with
+       their personal code (owners and managers delete without asking). Nothing is erased: deleted bills
+       stay on the list with who, why and who approved.
+     · Cash up warns about bills still waiting and shows what was deleted today.
+   Collection payQueue: {no, date, branchId, status open|paid|deleted, customerId, customerName, walkin,
+   total, sub, items, summary, appts[], cartJson, createdAt/By/ByName, updatedAt/ByName,
+   paid: saleId, invoiceNo, paidAt, paidByName · deleted: deletedAt/By/ByName, deleteReason, approvedById/Name} */
+let PQ=null,PQUNSUB=null,PQSNAP='';
+const pqSnap=()=>{const c={...cart,payments:[]};delete c.payQ;return JSON.stringify(c);};
+const pqFirst=n=>String(n||'').split(' ')[0];
+function pqWatch(){
+ if(PQUNSUB||!ME||!(can('pos')||boss()))return;
+ try{PQUNSUB=onSnapshot(query(collection(db,'payQueue'),where('branchId','==',ME.branchId),where('status','==','open')),s=>{
+   PQ=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));
+   const el=document.getElementById('pqstrip');if(el)el.outerHTML=pqStrip();
+   if(cart.payQ&&!PQ.some(q=>q.id===cart.payQ)&&!cart.__pqPaying){/* paid or deleted on another device */
+    const was=cart.payQ;delete cart.payQ;toast('That queued bill was closed on another device');if(TAB==='pos')render();}
+  },()=>{PQ=PQ||[];});}catch(e){PQ=[];}
+}
+function pqStrip(){
+ if(PQ===null){pqWatch();return '<div id="pqstrip"></div>';}
+ const L=PQ||[],td=today(),now=L.filter(q=>q.date===td);
+ if(!L.length)return '<div id="pqstrip"></div>';
+ return '<div id="pqstrip" class="pqstrip"><div class="pqh">'+ic('clock',14)+'<b>Payment queue</b>'+(now.length?'<span class="pqcount">'+now.length+'</span><span class="tiny muted">waiting · '+rm(r2(now.reduce((a,q)=>a+(+q.total||0),0)))+'</span>':'')+
+  (L.length>now.length?'<span class="tiny odue">'+(L.length-now.length)+' unpaid from earlier — delete</span>':'')+
+  '<button class="btn sm ghost" style="margin-left:auto" onclick="pqList()">'+ic('list',13)+'Today\'s queue</button></div>'+
+  '<div class="pqrow">'+L.map(q=>{const old=q.date<td,on=cart.payQ===q.id;
+   return '<button class="pqchip'+(on?' on':'')+(old?' old':'')+'" onclick="pqOpen(\''+q.id+'\')"><span class="pqno">'+esc(q.no)+'</span>'+
+    '<span class="pqm"><b>'+esc(q.customerName||'Walk-in')+'</b><small>'+(old?'Unpaid · '+dshort(q.date):tstr(q.createdAt)+' · '+esc(pqFirst(q.createdByName)))+'</small></span>'+
+    '<span class="pqamt">'+rm(q.total)+'</span></button>';}).join('')+'</div></div>';
+}
+async function pqNextNo(){
+ try{const s=await getDocs(query(collection(db,'payQueue'),where('branchId','==',ME.branchId),where('date','==',today())));
+  const used=s.docs.map(d=>+(String(d.data().no||'').replace(/\D/g,''))||0);return 'Q'+(Math.max(0,...used)+1);}
+ catch(e){return 'Q'+String(Date.now()).slice(-4);}
+}
+/* put the bill on screen into the queue (or save changes to the queued bill it came from) */
+window.pqAdd=async quiet=>{
+ const t=cartTotals(),c=cust(cart.customerId);
+ if(!cart.items.length){toast('Add items first');return false;}
+ if(!cart.customerId&&!cart.walkin){toast('Choose the client first');return false;}
+ if(cart.payments.length&&!confirm('A queued bill is unpaid, so the payment'+(cart.payments.length>1?'s':'')+' entered here will be removed. Queue it?'))return false;
+ let name=c?c.name:(cart.pqName||'');
+ if(!c&&!name){name=prompt('Name to show in the queue','Walk-in');if(name===null)return false;name=String(name).trim()||'Walk-in';}
+ cart.pqName=c?undefined:name;
+ const now=new Date().toISOString(),snap=pqSnap(),lines=cart.items.filter(i=>i.kind!=='addon');
+ const data={customerId:cart.customerId&&cart.customerId!=='__walkin'?cart.customerId:'',customerName:String(name).slice(0,80),walkin:!c,
+  total:r2(t.total),sub:r2(t.sub),items:lines.reduce((a,i)=>a+(+i.qty||1),0),
+  summary:lines.map(i=>(i.qty>1?i.qty+'× ':'')+(i.name||'')).join(', ').slice(0,160),
+  appts:[...new Set(cart.items.map(i=>i.apptId).filter(Boolean))],cartJson:snap,updatedAt:now,updatedBy:UID,updatedByName:actorName()};
+ const btns=[...document.querySelectorAll('.pqbtn,.pqbtns button')];btns.forEach(b=>b.disabled=true);
+ try{
+  let no,id=cart.payQ;
+  if(id){const cur=await getDoc(doc(db,'payQueue',id));const d=cur.exists()?cur.data():null;
+   if(!d||d.status!=='open'){toast(d&&d.status==='paid'?'This bill was already paid ('+(d.invoiceNo||'')+')':'This queued bill was deleted');delete cart.payQ;btns.forEach(b=>b.disabled=false);render();return false;}
+   no=d.no;await updateDoc(doc(db,'payQueue',id),data);
+   const q=(PQ||[]).find(x=>x.id===id);if(q)Object.assign(q,data);}
+  else{no=await pqNextNo();const full={...data,no,date:today(),branchId:ME.branchId,status:'open',createdAt:now,createdBy:UID,createdByName:actorName()};
+   const r=await addDoc(collection(db,'payQueue'),full);id=r.id;if(PQ&&!PQ.some(x=>x.id===id))PQ.push({id,...full});}
+  await audit(cart.payQ?'Queued bill updated':'Bill queued',no+' · '+name+' · '+rm(data.total));
+  cart={customerId:'',items:[],discount:0,voucher:null,payments:[],points:0,walkin:false,instal:false,dueDate:''};PQSNAP='';
+  if(!quiet){render();toast(no+' queued · '+pqFirst(name)+' pays later');}
+  return true;
+ }catch(e){btns.forEach(b=>b.disabled=false);toast(friendly(e));return false;}
+};
+/* before the screen changes to another bill: keep what is there */
+async function pqLeave(next){
+ if(cart.payQ){if(pqSnap()!==PQSNAP)return await window.pqAdd(true);
+  cart={customerId:'',items:[],discount:0,voucher:null,payments:[],points:0,walkin:false,instal:false,dueDate:''};return true;}
+ if(!cart.items.length)return true;
+ if(confirm('Put the bill on screen into the payment queue first'+(next?' and then open '+next:'')+'?'))return await window.pqAdd(true);
+ return confirm('Discard the bill on screen'+(next?' and open '+next:'')+'?');
+}
+window.pqOpen=async id=>{
+ const q=(PQ||[]).find(x=>x.id===id);if(!q)return;
+ if(q.date<today())return window.pqShow(id);
+ if(cart.payQ===id){if(TAB!=='pos')window.go('pos');return;}
+ if(!(await pqLeave(q.no)))return;
+ let c;try{c=JSON.parse(q.cartJson||'{}');}catch(e){toast('This queued bill cannot be read — delete it and ring it up again');return;}
+ if(c.customerId&&c.customerId!=='__walkin'&&!cust(c.customerId))await custGet(c.customerId);
+ c.items=(c.items||[]);c.payments=[];c.payQ=q.id;c.pqName=q.walkin?q.customerName:undefined;
+ cart=c;cart.items.forEach(uidOf);PQSNAP=pqSnap();
+ window.closeModal&&window.closeModal();
+ if(TAB!=='pos')window.go('pos');else render();
+ toast(q.no+' · '+pqFirst(q.customerName)+' — ready to take payment');
+};
+window.pqShow=id=>{
+ const q=(PQ||[]).find(x=>x.id===id)||(window.PQDAY||[]).find(x=>x.id===id);if(!q)return;
+ let c={};try{c=JSON.parse(q.cartJson||'{}');}catch(e){}
+ const old=q.date<today(),st=q.status==='paid'?['g','Paid · '+esc(q.invoiceNo||'')]:q.status==='deleted'?['r','Deleted']:old?['r','Unpaid since '+dstr(q.date)]:['a','Waiting for payment'];
+ modal('Queued bill '+q.no,'<div class="card"><div class="spread"><b>'+esc(q.customerName||'Walk-in')+'</b><span class="pill '+st[0]+'">'+st[1]+'</span></div>'+
+  '<div class="tiny muted">Queued '+dstr(q.date)+' '+tstr(q.createdAt)+' by '+esc(q.createdByName||'')+(q.updatedByName&&q.updatedAt!==q.createdAt?' · last changed '+tstr(q.updatedAt)+' by '+esc(q.updatedByName):'')+'</div>'+
+  '<table style="margin-top:8px">'+(c.items||[]).filter(i=>i.kind!=='addon').map(i=>'<tr><td>'+(i.qty>1?i.qty+' × ':'')+esc(i.name||'')+'</td><td class="num">'+rm(r2(lineAmt(i)))+'</td></tr>').join('')+
+  '<tr class="paytot"><td>Total</td><td class="num">'+rm(q.total)+'</td></tr></table>'+
+  (q.status==='deleted'?'<p class="tiny" style="margin-top:8px">Deleted '+tstr(q.deletedAt)+' by '+esc(q.deletedByName||'')+(q.approvedByName?', approved by '+esc(q.approvedByName):'')+' — '+esc(q.deleteReason||'')+'</p>':'')+
+  (old&&q.status==='open'?'<p class="tiny odue" style="margin-top:8px">'+ic('alert',12)+' Queued bills must be paid on the day they were queued. This one can only be deleted now. If the client pays today, ring up a new bill.</p>':'')+
+  (q.status==='open'?'<div class="row" style="gap:8px;margin-top:10px">'+(old?'':'<button class="btn" onclick="pqOpen(\''+q.id+'\')">'+ic('card',15)+'Take payment</button>')+
+   '<button class="btn ghost" onclick="pqDel(\''+q.id+'\')">'+ic('trash',14)+'Delete</button></div>':'')+'</div>');
+};
+/* deleting: a reason, and a manager's code when the setting asks for one */
+const pqMgrNow=()=>isBranch()?(cashierValid()&&['owner','manager'].includes(stf(CASHIER.id).role)):boss();
+const pqNeedMgr=()=>coRules().pqMgr!==false&&!pqMgrNow();
+const pqMgrs=()=>D.staff.filter(s=>s.active!==false&&s.attCode&&(s.role==='owner'||(s.role==='manager'&&(!s.branchId||s.branchId===ME.branchId))));
+const PQWHY=['Client cancelled the purchase','Client left without paying','Duplicate bill','Wrong items — will ring up again','Other'];
+window.pqDel=id=>{
+ const q=(PQ||[]).find(x=>x.id===id);if(!q)return;const need=pqNeedMgr(),M=pqMgrs();
+ modal('Delete '+q.no+' · '+(q.customerName||'Walk-in'),'<div class="card">'+
+  '<p class="tiny muted" style="margin:0 0 8px">'+rm(q.total)+' · '+esc(q.summary||'')+'. The bill stays on the deleted list with your reason.</p>'+
+  '<label>Reason</label><select class="f" id="pqd-r">'+PQWHY.map(r=>'<option>'+esc(r)+'</option>').join('')+'</select>'+
+  '<input class="f" id="pqd-x" placeholder="More detail (needed for Other)" maxlength="160">'+
+  (need?(M.length?'<div class="pqmgr"><b>'+ic('lock',13)+' A manager confirms</b><label>Manager</label><select class="f" id="pqd-m">'+M.map(s=>'<option value="'+s.id+'">'+esc(s.name)+' · '+esc(ROLE[s.role]||s.role)+'</option>').join('')+'</select>'+
+   '<label>Manager\'s personal code</label><input class="f" id="pqd-c" type="password" inputmode="numeric" autocomplete="off" style="letter-spacing:.3em;text-align:center"></div>'
+   :'<p class="tiny odue">'+ic('alert',12)+' Deleting needs a manager, but no manager has a personal code yet. The owner sets codes under Team.</p>'):'')+
+  '<div id="pqd-e" class="tiny" style="color:var(--rose);margin:6px 0"></div>'+
+  '<button class="btn danger" id="pqd-go" style="width:100%;justify-content:center"'+(need&&!M.length?' disabled':'')+' onclick="pqDelGo(\''+id+'\')">'+ic('trash',15)+'Delete queued bill</button></div>');
+};
+window.pqDelGo=async id=>{
+ const q=(PQ||[]).find(x=>x.id===id);if(!q)return;const g=k=>document.getElementById(k),e=g('pqd-e');
+ const r=g('pqd-r').value,x=String(g('pqd-x').value||'').trim();
+ if(r==='Other'&&x.length<3){e.textContent='Say why it is being deleted.';return;}
+ let ap=null;
+ if(pqNeedMgr()){const s=stf(g('pqd-m')&&g('pqd-m').value),code=String((g('pqd-c')||{}).value||'').trim();
+  if(!s||!s.id){e.textContent='Choose the manager.';return;}if(!code){e.textContent='The manager enters their code.';return;}
+  g('pqd-go').disabled=true;const h=await hashCode(code,s.attSalt||'');
+  if(h!==s.attCode){e.textContent='That code does not match.';g('pqd-c').value='';g('pqd-go').disabled=false;return;}ap=s;}
+ else if(pqMgrNow())ap={id:actorId()||UID,name:actorName()};
+ g('pqd-go').disabled=true;
+ try{const now=new Date().toISOString(),why=r+(x?' — '+x:'');
+  await updateDoc(doc(db,'payQueue',id),{status:'deleted',deletedAt:now,deletedBy:UID,deletedByName:actorName(),deleteReason:why.slice(0,200),approvedById:ap?ap.id:'',approvedByName:ap?ap.name:''});
+  await audit('Queued bill deleted',q.no+' · '+(q.customerName||'')+' · '+rm(q.total)+' · '+why+(ap?' · approved by '+ap.name:''));
+  PQ=(PQ||[]).filter(z=>z.id!==id);
+  if(cart.payQ===id){cart={customerId:'',items:[],discount:0,voucher:null,payments:[],points:0,walkin:false,instal:false,dueDate:''};PQSNAP='';}
+  window.closeModal();render();toast(q.no+' deleted');}
+ catch(err){e.textContent=friendly(err);g('pqd-go').disabled=false;}
+};
+/* today's list: waiting, paid, deleted */
+window.pqList=async()=>{
+ let L=[];try{const s=await getDocs(query(collection(db,'payQueue'),where('branchId','==',ME.branchId),where('date','==',today())));L=s.docs.map(d=>({id:d.id,...d.data()}));}catch(e){}
+ const old=(PQ||[]).filter(q=>q.date<today());L=[...old,...L].sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));window.PQDAY=L;
+ const grp=(t,arr,cls)=>arr.length?'<div class="pk2sec">'+t+' · '+arr.length+' · '+rm(r2(arr.reduce((a,q)=>a+(+q.total||0),0)))+'</div>'+arr.map(q=>'<button class="pkrow" onclick="pqShow(\''+q.id+'\')"><span class="cpmeta"><b>'+esc(q.no)+' · '+esc(q.customerName||'Walk-in')+'</b>'+
+  '<span>'+(q.date<today()?dshort(q.date)+' · ':'')+tstr(q.createdAt)+' by '+esc(pqFirst(q.createdByName))+(q.status==='paid'?' · paid '+tstr(q.paidAt)+' · '+esc(q.invoiceNo||''):q.status==='deleted'?' · '+esc(q.deleteReason||'')+(q.approvedByName?' · ok '+esc(pqFirst(q.approvedByName)):''):'')+'</span></span>'+
+  '<span class="pkprice">'+rm(q.total)+'</span><span class="pill '+cls+'">'+(q.status==='paid'?'Paid':q.status==='deleted'?'Deleted':q.date<today()?'Overdue':'Waiting')+'</span></button>').join(''):'';
+ modal('Payment queue · '+dstr(today()),'<div class="card">'+
+  (L.length?grp('Waiting',L.filter(q=>q.status==='open'&&q.date===today()),'a')+grp('Unpaid from earlier days',L.filter(q=>q.status==='open'&&q.date<today()),'r')+grp('Paid',L.filter(q=>q.status==='paid'),'g')+grp('Deleted',L.filter(q=>q.status==='deleted'),'r')
+   :'<div class="empty">'+ic('clock',22)+'<div>Nothing queued today. On a bill, tap "Queue bill" to let the client pay later.</div></div>')+'</div>');
+};
+
+/* ---------- in the checkout ---------- */
+{const _v=vPos;vPos=function(){return pqStrip()+_v.apply(this,arguments);};}
+{const _c=posCartCard;posCartCard=function(t){let h=_c.apply(this,arguments);if(!cart.items.length)return h;
+ const q=cart.payQ&&(PQ||[]).find(x=>x.id===cart.payQ);
+ if(cart.payQ)h=h.replace('<div class="lnlist">','<div class="pqbanner">'+ic('clock',14)+'<span><b>'+esc(q?q.no:'Queued bill')+'</b> from the payment queue'+(q?' · queued '+tstr(q.createdAt)+' by '+esc(pqFirst(q.createdByName)):'')+'</span></div><div class="lnlist">');
+ const b=cart.payQ?'<div class="row pqbtns"><button class="btn ghost" onclick="pqAdd()">'+ic('clock',15)+'Back to queue</button><button class="btn ghost" onclick="pqDel(\''+cart.payQ+'\')">'+ic('trash',14)+'Delete</button></div>'
+  :((cart.customerId||cart.walkin)&&!cart.instal?'<button class="btn ghost pqbtn" onclick="pqAdd()">'+ic('clock',15)+'Queue bill · client pays later</button>':'');
+ return h.replace('<button class="btn copay"',b+'<button class="btn copay"');};}
+{const _pc=window.posClear;window.posClear=()=>{if(cart.payQ){const q=(PQ||[]).find(x=>x.id===cart.payQ);
+  if(!confirm('Close '+(q?q.no:'this bill')+' here? It stays in the payment queue'+(pqSnap()!==PQSNAP?' — your changes are not saved':'')+'.'))return;
+  cart={customerId:'',items:[],discount:0,voucher:null,payments:[],points:0,walkin:false,instal:false,dueDate:''};PQSNAP='';render();return;}
+ return _pc();};}
+/* completing the payment closes the queued bill; a bill already paid elsewhere is not charged twice */
+{const _co=window.checkout;window.checkout=async function(){
+ const pq=cart.payQ;
+ if(pq){try{const d=await getDoc(doc(db,'payQueue',pq));const x=d.exists()?d.data():null;
+   if(!x||x.status!=='open'){toast(x&&x.status==='paid'?'Already paid on another device ('+(x.invoiceNo||'')+') — not charged again':'This queued bill was deleted');
+    cart={customerId:'',items:[],discount:0,voucher:null,payments:[],points:0,walkin:false,instal:false,dueDate:''};render();return;}
+   if(x.date<today()){toast('Queued '+dstr(x.date)+' — queued bills must be paid on the same day. Ring up a new bill.');return;}}catch(e){}}
+ const before=cart.items.length,had=new Set((SALES||[]).map(s=>s.id));
+ if(pq)cart.__pqPaying=1;
+ const r=await _co.apply(this,arguments);
+ if(pq&&before&&!cart.items.length){
+  const s=(SALES||[]).find(x=>!had.has(x.id))||[...(SALES||[])].sort((a,b)=>String(b.at||b.createdAt).localeCompare(String(a.at||a.createdAt)))[0];
+  try{await updateDoc(doc(db,'payQueue',pq),{status:'paid',saleId:s?s.id:'',invoiceNo:s?(s.invoiceNo||''):'',paidAt:new Date().toISOString(),paidByName:actorName()});}catch(e){console.warn('pq paid',e);}
+  PQ=(PQ||[]).filter(z=>z.id!==pq);PQSNAP='';const el=document.getElementById('pqstrip');if(el)el.outerHTML=pqStrip();}
+ else if(pq)delete cart.__pqPaying;
+ return r;};}
+/* from a booking: its bill may already be in the queue; another client's bill is queued, not lost */
+{const _c=window.checkoutFromAppt;window.checkoutFromAppt=async id=>{
+ const q=(PQ||[]).find(x=>x.date===today()&&(x.appts||[]).includes(id));
+ if(q){window.closeModal&&window.closeModal();return window.pqOpen(q.id);}
+ const a=APPTS.find(x=>x.id===id);
+ if(a&&cart.items.length&&(cart.payQ||(cart.customerId&&cart.customerId!==a.customerId))){if(!(await pqLeave()))return;}
+ return _c(id);};}
+{const _oa=window.openAppt;window.openAppt=id=>{const r=_oa(id);const q=(PQ||[]).find(x=>x.status==='open'&&(x.appts||[]).includes(id));
+ if(q){const c=document.querySelector('#modal .card');if(c)c.insertAdjacentHTML('afterbegin','<div class="pqbanner" style="margin-bottom:10px">'+ic('clock',14)+'<span>Bill <b>'+esc(q.no)+'</b> is in the payment queue · '+rm(q.total)+'</span><button class="btn sm" style="margin-left:auto" onclick="pqOpen(\''+q.id+'\')">Take payment</button></div>');}
+ return r;};}
+/* home: bills waiting, and any left unpaid from earlier days */
+{const _ha=hrAlerts;hrAlerts=al=>{_ha(al);if(!(can('pos')||boss()))return;if(PQ===null){pqWatch();return;}
+ const td=today(),now=(PQ||[]).filter(q=>q.date===td),old=(PQ||[]).filter(q=>q.date<td);
+ if(old.length)al.push({i:'alert',t:old.length+' queued bill'+(old.length>1?'s':'')+' from earlier days — never paid',d:'Queued bills must be paid the same day. Delete '+(old.length>1?'them':'it')+': '+old.slice(0,3).map(q=>q.no+' '+pqFirst(q.customerName)+' '+dshort(q.date)).join(', '),go:"go('pos')"});
+ if(now.length)al.push({i:'clock',t:now.length+' bill'+(now.length>1?'s':'')+' waiting for payment',d:now.slice(0,4).map(q=>q.no+' '+pqFirst(q.customerName)+' '+rm(q.total)).join(', '),go:"go('pos')"});};}
+/* cash up: settle or delete first; and what was deleted today */
+{const _cu=window.cashUp;window.cashUp=function(){const r=_cu.apply(this,arguments);
+ (async()=>{let L=[];try{const s=await getDocs(query(collection(db,'payQueue'),where('branchId','==',ME.branchId),where('date','==',today())));L=s.docs.map(d=>({id:d.id,...d.data()}));}catch(e){}
+  const open=[...L.filter(q=>q.status==='open'),...(PQ||[]).filter(q=>q.date<today())],del=L.filter(q=>q.status==='deleted');if(!open.length&&!del.length)return;
+  const c=document.querySelector('#modal .card');if(!c)return;
+  c.insertAdjacentHTML('afterbegin',(open.length?'<div class="pqwarn">'+ic('alert',14)+'<span><b>'+open.length+' bill'+(open.length>1?'s':'')+' still in the payment queue</b> ('+rm(r2(open.reduce((a,q)=>a+(+q.total||0),0)))+'). Take payment or delete '+(open.length>1?'them':'it')+' before closing the day — '+esc(open.map(q=>q.no+' '+pqFirst(q.customerName)).join(', '))+'.</span><button class="btn sm" onclick="pqList()">Open queue</button></div>':'')+
+   (del.length?'<div class="pqdel">'+ic('trash',13)+' Deleted from the queue today: <b>'+del.length+'</b> · '+rm(r2(del.reduce((a,q)=>a+(+q.total||0),0)))+' — '+esc(del.map(q=>q.no+' '+pqFirst(q.customerName)+' ('+String(q.deleteReason||'').split(' — ')[0]+(q.approvedByName?', ok '+pqFirst(q.approvedByName):'')+')').join('; '))+'</div>':''));})();
+ return r;};}
+window.pqDbg={PQ:()=>PQ,snap:pqSnap,needMgr:pqNeedMgr};
 
 </script>
