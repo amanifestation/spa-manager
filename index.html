@@ -4275,6 +4275,17 @@ html.wbemb .wbmode.on{border-color:#0D0D0D;box-shadow:0 0 0 1px #0D0D0D}
 .pqwarn{display:flex;gap:8px;align-items:center;background:rgba(155,74,74,.08);border:1px solid rgba(155,74,74,.35);border-radius:10px;padding:9px 11px;font-size:12.5px;margin-bottom:10px}
 .pqdel{font-size:12px;color:var(--ink-2);background:var(--surface-2,#f4f1ec);border-radius:10px;padding:8px 10px;margin-bottom:10px}
 html.alm .pqstrip{border:1.5px solid #2F2E2C}html.alm .pqchip{border-width:1.5px}
+/* 31o · quotation */
+.qtcard .qttab td{vertical-align:top}
+.qtsub{display:flex;flex-direction:column;gap:3px;margin-top:4px;font-size:12px}
+.qtcs{display:flex;flex-wrap:wrap;gap:0}
+.qtc{display:inline-block;font-size:11.5px;background:var(--surface-2,#f4f1ec);border-radius:7px;padding:2px 7px;margin:0 4px 3px 0}
+.qtc.f{background:rgba(29,107,85,.1);color:#1d6b55}.qtc.f b{font-size:9.5px;letter-spacing:.04em}
+.qtsv{color:var(--brass);font-weight:600}
+.qtfree{color:#1d6b55;font-size:12px}
+.qtsave{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(178,153,110,.12);font-size:13px}
+.qtacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qtcs>.qtc{display:inline-block!important;width:auto!important;flex:0 0 auto!important;max-width:100%}
 </style>
 <div id="splash" class="spl" role="status" aria-live="polite"><div class="spl-in">
  <div class="spl-mark"><span class="spl-ring"></span><span class="spl-ring"></span><img id="spl-logo" alt="" hidden><b id="spl-ini">S</b></div>
@@ -4573,7 +4584,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-13a';
+const BUILD='2026-12-15a';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -21121,7 +21132,7 @@ window.quoteSave=async()=>{
  const items=cart.items.filter(i=>i.kind!=='redeem').map(i=>{const o={};QKEEP.forEach(k=>{if(i[k]!==undefined&&i[k]!==null)o[k]=i[k];});return o;});
  const q={no:'QT-'+Date.now().toString().slice(-8),customerId:c?c.id:'',customerName:name.slice(0,80),phone:phone.slice(0,20),items,
   sub:r2(t.sub),discount:r2(+cart.discount||0),sst:r2(t.sst),total:r2(t.total),validUntil:($('#qt-v')||{}).value||ymd(addDays(new Date(),30)),
-  note:String(($('#qt-x')||{}).value||'').trim().slice(0,400),status:'open',branchId:ME.branchId,date:today(),createdAt:new Date().toISOString(),createdBy:UID,createdByName:actorName()};
+  note:String(($('#qt-x')||{}).value||'').trim().slice(0,400),status:'open',branchId:ME.branchId,date:today(),createdAt:new Date().toISOString(),createdBy:UID,createdByName:actorName(),...(QT_PENDING_VIEW?{view:QT_PENDING_VIEW}:{})};
  try{const r=await addDoc(collection(db,'quotes'),q);(QUOTES=QUOTES||[]).unshift({id:r.id,...q});
   await audit('Quotation saved',q.no+' · '+name+' · '+rm(q.total));window.quoteShow(r.id);toast('Quotation '+q.no+' saved');}
  catch(err){e.textContent=friendly(err);}
@@ -39170,5 +39181,242 @@ window.pqList=async()=>{
    (del.length?'<div class="pqdel">'+ic('trash',13)+' Deleted from the queue today: <b>'+del.length+'</b> · '+rm(r2(del.reduce((a,q)=>a+(+q.total||0),0)))+' — '+esc(del.map(q=>q.no+' '+pqFirst(q.customerName)+' ('+String(q.deleteReason||'').split(' — ')[0]+(q.approvedByName?', ok '+pqFirst(q.approvedByName):'')+')').join('; '))+'</div>':''));})();
  return r;};}
 window.pqDbg={PQ:()=>PQ,snap:pqSnap,needMgr:pqNeedMgr};
+
+/* ============ 31o · the quotation a client can decide on ============
+   "Print" used to print the app's own screen, which the print sheet hides, so the PDF came out blank.
+   A quotation now keeps a full picture of the offer when it is saved ("view"): every line with its unit
+   price and original price, the discount and why, what each package holds (paid sessions, free sessions,
+   free products, how long it is valid, the limits of an unlimited package), what a product set holds,
+   the bill discount and voucher, SST, the total, what it is all worth and what the client saves.
+   From it come: a proper A4 PDF (download, or share straight into WhatsApp on a phone), and a WhatsApp
+   message laid out to read on a phone. Older quotations are rebuilt from their lines.
+   Free products that ride with a package are no longer saved as paid lines (they come back on their own
+   when the quotation is loaded into the checkout). */
+const QT_BM={service:'Rawatan',product:'Produk',package:'Pakej',set:'Set produk',addon:'Tambahan',voucher:'Baucar',membership:'Keahlian',giftcard:'Kad hadiah'};
+function qtLines(items){
+ return items.filter(i=>i.kind!=='redeem'&&!i.gift).map(i=>{
+  const src=itemSrc(i.kind,i.id)||{},q=+i.qty||1,u=r2(+i.price||0),g=r2(lineGross(i)),d=r2(+i.lineDisc||0),t=r2(lineAmt(i));
+  const list=r2(+(i.listPrice||src.price||0));
+  const o={k:i.kind,n:i.name||src.name||'',q,u,g,d,t};
+  if(i.priceEdited&&list>u+0.004)o.l=list;
+  if(d>0)o.dl=i.dType==='pct'?'Diskaun '+(+i.dVal)+'%':i.dType==='code'?'Kod '+(i.discCode||''):i.dType==='promo'?'Promosi'+(i.promoName?' '+i.promoName:''):'Potongan harga';
+  if(i.discNote&&!i.promoNote&&!/^Promo:/.test(i.discNote))o.dn=String(i.discNote).slice(0,120);
+  if(i.lineNote)o.note=String(i.lineNote).slice(0,160);
+  if(i.later)o.later=1;
+  if(i.kind==='package'){const pk=pkgOf(i.id)||{},its=pkgItemsOf(i)||[],unl=pk.type==='unl';
+   o.days=+(i.pkgDays||pk.days)||0;
+   o.c=its.map(z=>({n:svc(z.serviceId).name||'Rawatan',q:unl?0:(+z.n||1),f:z.free?1:0,v:unl?0:r2((+svc(z.serviceId).price||0)*(+z.n||1))}));
+   if(unl){o.unl={...UNL_DEF,...(pk.unl||{})};if(i.unlStart)o.start=i.unlStart;}
+   o.gifts=(pk.gifts||[]).map(gg=>({n:giftName(gg),q:(+gg.qty||1)*q,v:r2(giftPrice(gg)*(+gg.qty||1)*q)}));
+   if(i.giftsLater)o.gl=1;
+   if(!unl){const w=r2(o.c.reduce((a,z)=>a+z.v,0)*q+o.gifts.reduce((a,z)=>a+z.v,0));if(w>t+0.004)o.w=w;}
+   else{const w=r2(o.gifts.reduce((a,z)=>a+z.v,0));if(w)o.w=r2(Math.max(g,list*q)+w);}}
+  if(i.kind==='set'){const st=setOf(i.id)||{};o.c=(st.items||[]).map(z=>({n:prod(z.sku).name||'Produk',q:(+z.qty||1)*q}));}
+  return o;});
+}
+function qtViewNow(){
+ const t=cartTotals(),L=qtLines(cart.items),gross=r2(L.reduce((a,o)=>a+o.g,0)),ld=r2(L.reduce((a,o)=>a+o.d,0));
+ const value=r2(L.reduce((a,o)=>a+(o.w||(o.l?o.l*o.q:o.g)),0));
+ return {L,gross,ld,bd:r2(+cart.discount||0),vc:cart.voucher?String(cart.voucher.code||'Baucar'):'',v:r2(t.v||0),sst:r2(t.sst||0),total:r2(t.total),value:value>t.total+0.004?value:0,v2:1};
+}
+function qtViewOf(q){
+ if(q.view&&q.view.L)return q.view;
+ const items=(q.items||[]).map(x=>{const i={...x};recalcLine(i);return i;}),L=qtLines(items);
+ const gross=r2(L.reduce((a,o)=>a+o.g,0)),ld=r2(L.reduce((a,o)=>a+o.d,0)),value=r2(L.reduce((a,o)=>a+(o.w||(o.l?o.l*o.q:o.g)),0));
+ return {L,gross,ld,bd:r2(+q.discount||0),vc:'',v:0,sst:r2(+q.sst||0),total:r2(+q.total||0),value:value>(+q.total||0)+0.004?value:0};
+}
+const qtSave=v=>r2(Math.max(0,(v.value||0)-v.total));
+const qtHasFree=v=>v.L.some(o=>(o.c||[]).some(z=>z.f)||(o.gifts||[]).length);
+const qtHasPkg=v=>v.L.some(o=>o.k==='package');
+function qtTerms(q,v){
+ const b=bizC(),T=['Harga dalam sebut harga ini sah sehingga '+dstr(q.validUntil)+'. Selepas tarikh ini, harga dan tawaran tertakluk kepada perubahan.',
+  'Sebut harga ini bukan invois atau resit. Pembelian hanya sah selepas bayaran dibuat dan resit dikeluarkan.',
+  v.sst?'Harga termasuk SST seperti yang dinyatakan.':'Semua harga dalam Ringgit Malaysia (RM).'];
+ if(qtHasPkg(v))T.push('Pakej tertakluk kepada terma pakej '+(coBrand()||'spa')+', termasuk: '+pkgPolicy().slice(0,3).map(x=>String(x).split(':')[0].toLowerCase()).join(', ')+'. Terma penuh dinyatakan dalam borang pengesahan pakej semasa pembelian.');
+ if(qtHasFree(v))T.push('Rawatan dan produk percuma diberikan bersama pakej, tertakluk kepada tempoh sah pakej yang sama, dan tidak boleh ditukar kepada wang tunai.');
+ return T;
+}
+/* ---------- WhatsApp text ---------- */
+function qtWaText(q){
+ const v=qtViewOf(q),b=bizC(),out=[];
+ out.push('*SEBUT HARGA '+q.no+'*');out.push((coBrand()||'')+(branch().name&&branch().name!==coBrand()?' · '+branch().name:''));
+ out.push('Untuk: *'+q.customerName+'*');out.push('Tarikh: '+dstr(q.date)+' · Sah hingga *'+dstr(q.validUntil)+'*');out.push('');
+ v.L.forEach((o,k)=>{
+  out.push('*'+(k+1)+'. '+o.n+'*'+(o.q>1?' ×'+o.q:'')+' — '+(o.t>0?rm(o.t):'PERCUMA'));
+  if(o.l)out.push('   Harga asal ~'+rm(o.l*o.q)+'~');
+  if(o.d>0)out.push('   '+o.dl+' (−'+rm(o.d)+')'+(o.dn?' · '+o.dn:''));
+  if(o.k==='package'){
+   if(o.unl){out.push('   Sesi *tanpa had*: '+o.c.map(z=>z.n).join(', '));out.push('   Had: '+unlRuleBM(o.unl));}
+   else o.c.forEach(z=>out.push('   • '+z.q+'× '+z.n+(z.f?' _(PERCUMA)_':'')));
+   (o.gifts||[]).forEach(z=>out.push('   • 🎁 '+z.q+'× '+z.n+' _(PERCUMA)_'));
+   if(o.days)out.push('   Sah '+o.days+' hari'+(o.start?' bermula '+dstr(o.start):' dari tarikh pembelian'));
+   if(o.w)out.push('   Nilai sebenar ~'+rm(o.w)+'~');}
+  if(o.k==='set'&&o.c&&o.c.length)out.push('   Kandungan: '+o.c.map(z=>z.q+'× '+z.n).join(', '));
+  if(o.later)out.push('   _Boleh diambil kemudian_');
+  if(o.note)out.push('   _'+o.note+'_');
+ });
+ out.push('');
+ if(v.ld>0||v.bd>0||v.v>0||v.sst)out.push('Jumlah kasar: '+rm(v.gross));
+ if(v.ld>0)out.push('Diskaun item: −'+rm(v.ld));
+ if(v.bd>0)out.push('Diskaun bil: −'+rm(v.bd));
+ if(v.v>0)out.push('Baucar '+(v.vc||'')+': −'+rm(v.v));
+ if(v.sst)out.push('SST: '+rm(v.sst));
+ out.push('*JUMLAH: '+rm(v.total)+'*');
+ const sv=qtSave(v);if(sv>=1)out.push('✨ Nilai keseluruhan '+rm(v.value)+' — *anda jimat '+rm(sv)+'*');
+ if(q.note){out.push('');out.push(q.note);}
+ out.push('');out.push('_Harga sah sehingga '+dstr(q.validUntil)+'. Ini sebut harga, bukan bil._');
+ out.push('Balas *SETUJU* untuk sahkan, atau tanya kami apa-apa soalan 😊');
+ if(q.createdByName)out.push('— '+q.createdByName.split(' ')[0]+', '+(coBrand()||''));
+ return out.join('\n');
+}
+/* ---------- PDF ---------- */
+function drawQuote(P,q){
+ const {doc,T,font,head,foot,field,section,MUTED,LINE,SOFT,BRASS,INK}=P;const v=qtViewOf(q),b=bizC();
+ let y,page=1;
+ const box=()=>{doc.setDrawColor(...INK);doc.setLineWidth(0.5);doc.roundedRect(138,9,56,30,2,2);doc.setFillColor(...BRASS);doc.rect(138,9.3,1.6,29.4,'F');
+  font(6.8,'bold',BRASS);T('NO. SEBUT HARGA / QUOTATION',141,13.6);font(13.5,'bold');T(q.no,141,20.5);
+  font(7.4,'normal',MUTED);T('Tarikh / Date: '+dstr(q.date),141,26.3);font(7.6,'bold',INK);T('Sah hingga / Valid until: '+dstr(q.validUntil),141,31.6);
+  font(6.6,'italic',MUTED);T('Bukan invois / Not an invoice',141,36.2);};
+ const newPage=()=>{foot(q.no,String(page));doc.addPage();page++;head('SEBUT HARGA','Quotation · sambungan / continued');box();y=46;};
+ const need=h=>{if(y+h>278)newPage();};
+ head('SEBUT HARGA','Quotation');box();y=46;
+ /* A · who it is for */
+ const c=cust(q.customerId)||{};
+ y=section('A. UNTUK · PREPARED FOR',y);
+ field('Nama / Name',q.customerName,16,y+2,104);field('Telefon / Phone',q.phone||c.phone||'',126,y+2,68);y+=11;
+ field('No. member / klien · Member / client no.',c.memberNo||c.clientNo||'',16,y+2,60);
+ field('Disediakan oleh / Prepared by',q.createdByName||'',82,y+2,56);
+ field('Hubungi / Contact',b.whatsapp||b.phone||'',144,y+2,50);y+=14;
+ /* B · the lines */
+ y=section('B. BUTIRAN TAWARAN · WHAT IS OFFERED',y);
+ const th=()=>{font(6.8,'bold',MUTED);T('#',17,y+1);T('PERKARA / ITEM',23,y+1);T('KTT / QTY',126,y+1,{align:'center'});T('HARGA / PRICE',160,y+1,{align:'right'});T('JUMLAH / AMOUNT',194,y+1,{align:'right'});
+  doc.setDrawColor(...INK);doc.setLineWidth(0.35);doc.line(16,y+2.6,194,y+2.6);y+=7;};
+ th();
+ v.L.forEach((o,k)=>{
+  const sub=[];/* [text, style] */
+  if(o.k==='package'){
+   if(o.unl){sub.push(['Sesi tanpa had / Unlimited sessions: '+o.c.map(z=>z.n).join(', '),'b']);sub.push(['Had / Limits: '+unlRuleBM(o.unl),'m']);}
+   else o.c.forEach(z=>sub.push(['•  '+z.q+'× '+z.n,z.f?'f':'m']));
+   (o.gifts||[]).forEach(z=>sub.push(['•  Hadiah / Gift: '+z.q+'× '+z.n+(o.gl?' (diambil kemudian / collect later)':''),'f']));
+   if(o.days)sub.push(['Sah / Valid '+o.days+' hari / days'+(o.start?' bermula / from '+dstr(o.start):' dari tarikh pembelian / from purchase'),'m']);
+   if(o.w)sub.push(['Nilai sebenar / Worth '+pdfRM(o.w)+'  —  anda jimat / you save '+pdfRM(r2(o.w-o.t)),'s']);}
+  if(o.k==='set'&&o.c&&o.c.length)sub.push(['Kandungan / Contains: '+o.c.map(z=>z.q+'× '+z.n).join(', '),'m']);
+  if(o.d>0)sub.push([o.dl+'  -'+pdfRM(o.d)+(o.dn?'  ·  '+o.dn:''),'s']);
+  if(o.later)sub.push(['Boleh diambil kemudian / Can be taken later','m']);
+  if(o.note)sub.push(['"'+o.note+'"','i']);
+  const nameL=doc.splitTextToSize(pdfText(o.n),92);
+  const subL=[];font(7.6);sub.forEach(([t,s])=>doc.splitTextToSize(pdfText(t),s==='f'?72:96).forEach((x,j)=>subL.push([x,s,j])));
+  const h=nameL.length*4.3+subL.length*3.7+(o.l?0:0)+4;
+  need(h+2);if(y===46){th();}
+  font(8.6,'bold',MUTED);T(String(k+1),17,y+0.6);
+  font(9.4,'bold');nameL.forEach((x,j)=>doc.text(x,23,y+0.6+j*4.3));
+  font(7,'normal',MUTED);T(QT_BM[o.k]||'',23,y+0.6+nameL.length*4.3-0.2+0.01);
+  let yy=y+nameL.length*4.3+3.2;
+  subL.forEach(([x,s,j])=>{
+   if(s==='f'){font(7.6,'normal',INK);doc.text(x,25,yy);if(j===0){font(6.6,'bold',BRASS);T('PERCUMA / FREE',100,yy);}}
+   else if(s==='s'){font(7.6,'bold',BRASS);doc.text(x,25,yy);}
+   else if(s==='b'){font(7.8,'bold',INK);doc.text(x,25,yy);}
+   else if(s==='i'){font(7.6,'italic',MUTED);doc.text(x,25,yy);}
+   else{font(7.6,'normal',MUTED);doc.text(x,25,yy);}
+   yy+=3.7;});
+  font(9,'normal');T(String(o.q),126,y+0.6,{align:'center'});
+  T(pdfRM(o.u),160,y+0.6,{align:'right'});
+  if(o.l){font(7.2,'normal',MUTED);const s=pdfRM(o.l),w=doc.getTextWidth(s);T(s,160,y+4.6,{align:'right'});doc.setDrawColor(...MUTED);doc.setLineWidth(0.25);doc.line(160-w,y+3.6,160,y+3.6);}
+  if(o.t>0){font(9.6,'bold');T(pdfRM(o.t),194,y+0.6,{align:'right'});}else{font(9,'bold',BRASS);T('PERCUMA',194,y+0.6,{align:'right'});}
+  if(o.d>0){font(7.2,'normal',MUTED);const s=pdfRM(o.g),w=doc.getTextWidth(s);T(s,194,y+4.6,{align:'right'});doc.setDrawColor(...MUTED);doc.setLineWidth(0.25);doc.line(194-w,y+3.6,194,y+3.6);}
+  y=Math.max(yy,y+(o.d>0||o.l?6:4.4))+1.2;
+  doc.setDrawColor(...LINE);doc.setLineWidth(0.2);doc.line(16,y-1.6,194,y-1.6);y+=2.6;
+ });
+ /* the sums, and what it is worth */
+ const rows=[];
+ if(v.ld>0||v.bd>0||v.v>0||v.sst)rows.push(['Jumlah kasar / Subtotal',pdfRM(v.gross)]);
+ if(v.ld>0)rows.push(['Diskaun item / Item discounts','-'+pdfRM(v.ld)]);
+ if(v.bd>0)rows.push(['Diskaun bil / Bill discount','-'+pdfRM(v.bd)]);
+ if(v.v>0)rows.push(['Baucar / Voucher '+(v.vc||''),'-'+pdfRM(v.v)]);
+ if(v.sst)rows.push(['SST',pdfRM(v.sst)]);
+ const sv=qtSave(v);need(rows.length*5.6+16);
+ const top=y;let ry=y+2;
+ rows.forEach(([a,c])=>{font(8.4,'normal',MUTED);T(a,118,ry);font(8.6,'normal',INK);T(c,194,ry,{align:'right'});ry+=5.6;});
+ doc.setDrawColor(...INK);doc.setLineWidth(0.5);doc.line(116,ry-2.6,194,ry-2.6);
+ font(10.5,'bold');T('JUMLAH / TOTAL',118,ry+3.2);font(13,'bold');T(pdfRM(v.total),194,ry+3.6,{align:'right'});
+ if(sv>=1){doc.setFillColor(...SOFT);doc.roundedRect(16,top,94,ry+6-top,2,2,'F');doc.setFillColor(...BRASS);doc.rect(16,top,1.4,ry+6-top,'F');
+  font(7.4,'normal',MUTED);T('Nilai keseluruhan / Total value',21,top+6);font(10,'bold',MUTED);const s=pdfRM(v.value),w=doc.getTextWidth(pdfText(s));T(s,21,top+11.5);
+  doc.setDrawColor(...MUTED);doc.setLineWidth(0.3);doc.line(21,top+10.3,21+w,top+10.3);
+  font(7.4,'normal',MUTED);T('Anda jimat / You save',62,top+6);font(14,'bold',BRASS);T(pdfRM(sv),62,top+12.2);}
+ y=ry+9;
+ /* C · note */
+ if(q.note){const L=doc.splitTextToSize(pdfText(q.note),174);need(L.length*4+12);y=section('C. NOTA · NOTE',y);font(8.6);L.forEach(x=>{doc.text(x,18,y+1);y+=4.1;});y+=3;}
+ /* D · terms */
+ const TT=qtTerms(q,v);font(7.4);const TL=TT.map(x=>doc.splitTextToSize(pdfText(x),170));
+ need(12+TL.reduce((a,x)=>a+x.length*3.4+1,0));y=section((q.note?'D':'C')+'. TERMA · TERMS',y);
+ TL.forEach((L,k)=>{font(7.4,'bold',MUTED);T((k+1)+'.',18,y+1);font(7.4,'normal',MUTED);L.forEach(x=>{doc.text(x,23,y+1);y+=3.4;});y+=0.8;});y+=2;
+ /* acceptance + scan to confirm */
+ need(25);
+ y=section('PERSETUJUAN · ACCEPTANCE',y);
+ font(7.6,'normal',MUTED);doc.text(doc.splitTextToSize(pdfText('Saya bersetuju dengan tawaran dalam sebut harga ini. / I accept the offer in this quotation.'),110),18,y+2);
+ doc.setDrawColor(...LINE);doc.setLineWidth(0.3);doc.line(18,y+15,78,y+15);doc.line(86,y+15,126,y+15);
+ font(6.8,'normal',MUTED);T('Tandatangan klien / Client signature',18,y+18.5);T('Tarikh / Date',86,y+18.5);
+ const wa=waNum(b.whatsapp||b.phone||'');
+ if(wa&&window.qrcode){pdfQR(doc,'https://wa.me/'+wa+'?text='+encodeURIComponent('Saya ingin sahkan sebut harga '+q.no),170,y-2,22);
+  font(6.6,'bold',INK);T('Imbas untuk sahkan',166,y+5,{align:'right'});T('melalui WhatsApp',166,y+8.2,{align:'right'});font(6.4,'normal',MUTED);T('Scan to confirm',166,y+12,{align:'right'});T('on WhatsApp',166,y+15,{align:'right'});}
+ y+=22;
+ foot(q.no,String(page));
+}
+window.quotePDF=async(id,how)=>{
+ const q=(QUOTES||[]).find(x=>x.id===id);if(!q)return;
+ toast('Menyediakan PDF…');
+ try{const [jsPDF]=await Promise.all([loadJsPDF(),loadQR().catch(()=>null)]);
+  const P=paperDoc(jsPDF);drawQuote(P,q);
+  const name='Sebut-Harga-'+q.no+'-'+String(q.customerName||'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').slice(0,30)+'.pdf';
+  window.__lastPDF={kind:'quote',name,doc:P.doc};
+  if(how==='share'&&navigator.canShare){const file=new File([P.doc.output('blob')],name,{type:'application/pdf'});
+   if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Sebut harga '+q.no,text:'Sebut harga '+q.no+' · '+coBrand()});return;}}
+  P.doc.save(name);await audit('Printed','Quotation '+q.no+' · '+q.customerName);
+ }catch(e){if(e&&e.name==='AbortError')return;console.error(e);toast(friendly(e));}
+};
+window.quoteCopy=id=>{const q=(QUOTES||[]).find(x=>x.id===id);if(!q)return;const t=qtWaText(q);
+ try{navigator.clipboard.writeText(t).then(()=>toast('Teks disalin — tampal dalam WhatsApp'),()=>{prompt('Salin teks ini',t);});}catch(e){prompt('Salin teks ini',t);}};
+/* the saved quotation keeps the full picture; gift lines are not saved as paid lines */
+{const _qs=window.quoteSave;window.quoteSave=async()=>{
+ const keep=cart.items,view=qtViewNow();
+ cart.items=keep.filter(i=>!i.gift);
+ let r;
+ try{QT_PENDING_VIEW=view;r=await _qs();}finally{cart.items=keep;QT_PENDING_VIEW=null;}
+ return r;};}
+let QT_PENDING_VIEW=null;
+{const KEEP=['lineDisc','promoDisc','promoName','promoId','promoNote','giftsLater','unlStart','pkgItems'];KEEP.forEach(k=>{if(!QKEEP.includes(k))QKEEP.push(k);});}
+/* the on-screen quotation */
+window.quoteShow=id=>{
+ const q=(QUOTES||[]).find(x=>x.id===id);if(!q)return;const st=qState(q),b=bizC(),ph=waNum(q.phone),v=qtViewOf(q),sv=qtSave(v);
+ const sub=o=>{const s=[];
+  if(o.k==='package'){if(o.unl)s.push('<span><b>Sesi tanpa had:</b> '+esc(o.c.map(z=>z.n).join(', '))+'</span><span class="muted">Had: '+esc(unlRuleBM(o.unl))+'</span>');
+   const ch=(o.unl?[]:o.c.map(z=>'<span class="qtc'+(z.f?' f':'')+'">'+z.q+'× '+esc(z.n)+(z.f?' <b>PERCUMA</b>':'')+'</span>')).concat((o.gifts||[]).map(z=>'<span class="qtc f">🎁 '+z.q+'× '+esc(z.n)+' <b>PERCUMA</b></span>'));
+   if(ch.length)s.push('<span class="qtcs">'+ch.join('')+'</span>');
+   if(o.days)s.push('<span class="muted">Sah '+o.days+' hari'+(o.start?' bermula '+dstr(o.start):' dari tarikh pembelian')+'</span>');
+   if(o.w)s.push('<span class="qtsv">Nilai '+rm(o.w)+' · jimat '+rm(r2(o.w-o.t))+'</span>');}
+  if(o.k==='set'&&o.c&&o.c.length)s.push('<span class="muted">'+esc(o.c.map(z=>z.q+'× '+z.n).join(', '))+'</span>');
+  if(o.d>0)s.push('<span class="qtsv">'+esc(o.dl)+' −'+rm(o.d)+(o.dn?' · '+esc(o.dn):'')+'</span>');
+  if(o.later)s.push('<span class="muted">Boleh diambil kemudian</span>');if(o.note)s.push('<i class="muted">“'+esc(o.note)+'”</i>');
+  return s.length?'<div class="qtsub">'+s.join('')+'</div>':'';};
+ modal('Quotation '+q.no,'<div class="card rcpt qtcard"><div class="spread"><b>'+esc(coBrand())+'</b><span class="pill '+st[0]+'">'+st[1]+'</span></div>'+
+  '<div class="tiny muted">'+esc(coSame()?'':coName()+' · ')+esc(b.address||'')+(b.ssm?' · SSM '+esc(b.ssm):'')+'</div>'+
+  '<h3 style="margin:10px 0 4px">Sebut harga '+esc(q.no)+'</h3><div class="tiny">Untuk <b>'+esc(q.customerName)+'</b>'+(q.phone?' · '+esc(q.phone):'')+' · '+dstr(q.date)+' · sah hingga <b>'+dstr(q.validUntil)+'</b></div>'+
+  '<table class="qttab" style="margin-top:8px">'+v.L.map(o=>'<tr><td><b>'+(o.q>1?o.q+' × ':'')+esc(o.n)+'</b>'+sub(o)+'</td><td class="num">'+(o.t>0?rm(o.t):'<b class="qtfree">PERCUMA</b>')+
+    (o.d>0||o.l?'<div class="tiny muted"><s>'+rm(o.l?o.l*o.q:o.g)+'</s></div>':'')+'</td></tr>').join('')+
+   (v.ld>0||v.bd>0||v.v>0||v.sst?'<tr><td>Jumlah kasar</td><td class="num">'+rm(v.gross)+'</td></tr>':'')+
+   (v.ld>0?'<tr><td>Diskaun item</td><td class="num">−'+rm(v.ld)+'</td></tr>':'')+(v.bd>0?'<tr><td>Diskaun bil</td><td class="num">−'+rm(v.bd)+'</td></tr>':'')+
+   (v.v>0?'<tr><td>Baucar '+esc(v.vc)+'</td><td class="num">−'+rm(v.v)+'</td></tr>':'')+(v.sst?'<tr><td>SST</td><td class="num">'+rm(v.sst)+'</td></tr>':'')+
+   '<tr class="paytot"><td>Jumlah</td><td class="num">'+rm(v.total)+'</td></tr></table>'+
+  (sv>=1?'<div class="qtsave">Nilai keseluruhan <s>'+rm(v.value)+'</s> — klien jimat <b>'+rm(sv)+'</b></div>':'')+
+  (q.note?'<p class="tiny" style="margin-top:8px">'+esc(q.note)+'</p>':'')+
+  '<p class="tiny muted">Harga sah sehingga '+dstr(q.validUntil)+'. Ini sebut harga, bukan bil.</p></div>'+
+  '<div class="qtacts noprint">'+
+   '<button class="btn sm" onclick="quotePDF(\''+q.id+'\')">'+ic('download',14)+'PDF</button>'+
+   (navigator.canShare?'<button class="btn sm ghost" onclick="quotePDF(\''+q.id+'\',\'share\')">'+ic('share',14)+'Kongsi PDF</button>':'')+
+   (ph?'<a class="btn sm ghost" style="text-decoration:none" target="_blank" href="https://wa.me/'+ph+'?text='+encodeURIComponent(qtWaText(q))+'">'+ic('msg',14)+'WhatsApp</a>':'')+
+   '<button class="btn sm ghost" onclick="quoteCopy(\''+q.id+'\')">'+ic('note',14)+'Salin teks</button>'+
+   (q.status==='open'?'<button class="btn sm ghost" onclick="quoteLoad(\''+q.id+'\')">'+ic('check',14)+'Load into checkout</button><button class="btn sm ghost" onclick="quoteDecline(\''+q.id+'\')">Declined</button>':'')+'</div>');
+};
+window.qtDbg={view:qtViewNow,text:qtWaText,viewOf:qtViewOf};
 
 </script>
