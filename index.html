@@ -4177,13 +4177,13 @@ html.alm .unlstats div{background:#F5F1ED;border:1.5px solid #2F2E2C}html.alm .u
 html.alm .pkgifts{border:1.5px dashed #2F2E2C}html.alm .pkgiftbox{border:1.5px solid #2F2E2C;background:var(--surface,#FCFAF7)}
 /* 31k · booking flow */
 .wb2 .fbbox.wbbox{padding:16px 18px 18px}
-.wzbar{display:flex;align-items:center;gap:6px;margin:2px 0 16px}
-.wzbar b{flex:1;height:1px;background:var(--line)}
-.wz{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3);white-space:nowrap}
-.wz i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:11px;font-weight:700}
-.wz.on{color:var(--ink);font-weight:600}.wz.on i{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.wz.done i{background:var(--brass);border-color:var(--brass);color:#fff}
-@media (max-width:420px){.wz:not(.on) em{display:none}}
+.wbzbar{display:flex;align-items:center;gap:6px;margin:2px 0 16px}
+.wbzbar b{flex:1;height:1px;background:var(--line)}
+.wbz{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3);white-space:nowrap}
+.wbz i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:11px;font-weight:700}
+.wbz.on{color:var(--ink);font-weight:600}.wbz.on i{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.wbz.done i{background:var(--brass);border-color:var(--brass);color:#fff}
+@media (max-width:420px){.wbz:not(.on) em{display:none}}
 .wbintro{font-size:13.5px;color:var(--ink-2);margin:0 0 12px;text-align:center}
 .wbmodes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
 .wbmode{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 12px 12px;cursor:pointer;font:inherit;color:var(--ink);display:grid;gap:3px;transition:border-color .15s,box-shadow .15s}
@@ -4205,7 +4205,7 @@ html.alm .pkgifts{border:1.5px dashed #2F2E2C}html.alm .pkgiftbox{border:1.5px s
 .wbnav{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:18px;line-height:1;cursor:pointer;color:var(--ink)}
 .wbnav[disabled]{opacity:.3;cursor:default}
 .wbgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.wbdow{font-size:10.5px;text-align:center;color:var(--ink-3);padding:2px 0 4px}
+.wbcdow{font-size:10.5px;text-align:center;color:var(--ink-3);padding:2px 0 4px}
 .wbd{aspect-ratio:1/1.05;border:1px solid transparent;border-radius:10px;background:none;font:inherit;color:var(--ink);cursor:pointer;display:grid;place-content:center;justify-items:center;gap:1px;padding:0;min-width:0}
 .wbd b{font-size:14px;font-weight:600}
 .wbd i{font-style:normal;font-size:7.5px;font-weight:700;letter-spacing:.03em}
@@ -4226,8 +4226,8 @@ html.alm .pkgifts{border:1.5px dashed #2F2E2C}html.alm .pkgiftbox{border:1.5px s
 .wbwhen{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:600;margin:-4px 0 6px}
 .wbwhen .wblink{margin-left:auto}
 .wb2 input.f,.wb2 textarea.f{font-size:15px}
-.wbmore{margin-top:10px}.wbmore summary,.wbpol summary{font-size:12.5px;color:var(--brass);cursor:pointer;font-weight:600}
-.wbpol{margin-top:8px}.wbpol p{font-size:12px;color:var(--ink-2)}
+.wbmore{margin-top:10px}.wbmore summary,.wb2 .wbpol summary{font-size:12.5px;color:var(--brass);cursor:pointer;font-weight:600}
+.wb2 .wbpol{margin-top:8px}.wb2 .wbpol p{font-size:12px;color:var(--ink-2)}
 .wbagree{gap:9px;align-items:flex-start;margin-top:12px;font-size:12px;color:var(--ink-2)}.wbagree input{margin-top:2px}
 .wberr{font-size:12.5px;color:var(--rose);min-height:4px;margin:6px 0 0}
 .wbnote{font-size:12px;color:var(--ink-3);text-align:center;margin:8px 0 0}
@@ -4251,9 +4251,9 @@ html.wbemb .wb2 .btn{border-radius:99px;box-shadow:none;border:0}
 html.wbemb .wb2 .btn.wbnext{background:#0D0D0D;color:#D7C5AA}
 html.wbemb .wb2 .btn.ghost{background:transparent;border:1.5px solid #0D0D0D;color:#0D0D0D}
 html.wbemb .wbtag{background:#B2996E}
-html.wbemb .wz.done i{background:#B2996E;border-color:#B2996E}
+html.wbemb .wbz.done i{background:#B2996E;border-color:#B2996E}
 html.wbemb .wbt.on{background:#0D0D0D;border-color:#0D0D0D;color:#D7C5AA}
-html.wbemb .wblink,html.wbemb .wbmore summary,html.wbemb .wbpol summary{color:#836E4A}
+html.wbemb .wblink,html.wbemb .wbmore summary,html.wbemb .wb2 .wbpol summary{color:#836E4A}
 html.wbemb .wb2 .f{border-radius:13px;background:#F5F2ED;border:1px solid #E6DFD4;box-shadow:none}
 html.wbemb .wbmode.on{border-color:#0D0D0D;box-shadow:0 0 0 1px #0D0D0D}
 /* 31n · payment queue */
@@ -4286,6 +4286,13 @@ html.alm .pqstrip{border:1.5px solid #2F2E2C}html.alm .pqchip{border-width:1.5px
 .qtsave{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(178,153,110,.12);font-size:13px}
 .qtacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .qtcs>.qtc{display:inline-block!important;width:auto!important;flex:0 0 auto!important;max-width:100%}
+/* 31p · New booking: steps stay on top and Back/Next stay at the bottom while the list scrolls */
+.wzsheet .wzbar{position:sticky;top:-1px;z-index:3;background:var(--cream);padding:6px 0 8px;margin:-6px 0 8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.25)}
+.wzsheet .wzfoot{position:sticky;bottom:-1px;z-index:3;background:var(--cream);margin-bottom:-4px;padding-bottom:10px;box-shadow:0 30px 0 0 var(--cream),0 -6px 8px -8px rgba(0,0,0,.25)}
+.wzsheet .wzund label{flex-wrap:wrap;white-space:normal;line-height:1.35}
+.wzsheet .wzbody{overflow-x:hidden}
+.wzsheet .wzgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+@media (max-width:560px){.wzsheet .wzst span{display:none}.wzsheet .wzst.on span{display:inline}.wzsheet .wzgrid{grid-template-columns:1fr 1fr}}
 </style>
 <div id="splash" class="spl" role="status" aria-live="polite"><div class="spl-in">
  <div class="spl-mark"><span class="spl-ring"></span><span class="spl-ring"></span><img id="spl-logo" alt="" hidden><b id="spl-ini">S</b></div>
@@ -4584,7 +4591,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-15a';
+const BUILD='2026-12-20a';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -38850,7 +38857,7 @@ function wbPaint2(){
  const svs=c.services||[],con=svs.find(s=>s.k);
  if(!WB.step)WB.step=1;if(WB.step>1&&!WB.svc)WB.step=1;if(WB.step>2&&!WB.slot)WB.step=2;
  if(!WB.mode)WB.mode=WB.svc?(WB.svc.k?'c':'t'):(con?'':'t');
- const bar='<div class="wzbar">'+['Rawatan','Tarikh & masa','Maklumat'].map((t,i)=>'<span class="wz'+(WB.step===i+1?' on':WB.step>i+1?' done':'')+'"><i>'+(WB.step>i+1?'✓':i+1)+'</i><em>'+t+'</em></span>').join('<b></b>')+'</div>';
+ const bar='<div class="wbzbar">'+['Rawatan','Tarikh & masa','Maklumat'].map((t,i)=>'<span class="wbz'+(WB.step===i+1?' on':WB.step>i+1?' done':'')+'"><i>'+(WB.step>i+1?'✓':i+1)+'</i><em>'+t+'</em></span>').join('<b></b>')+'</div>';
  const body=WB.step===1?wbS1():WB.step===2?wbS2():wbS3();
  root.innerHTML='<div class="fbpage wbpage wb2">'+wbHead()+'<div class="fbbox wbbox">'+bar+body+'</div>'+wbFoot()+'</div>';
  if(WB.step===2)wbNeedMonth();
@@ -38887,7 +38894,7 @@ function wbS2(){
  const canPrev=WB.mon>td.slice(0,7),canNext=WB.mon<last.slice(0,7);
  let h=wbChip()+'<div class="wbcal"><div class="wbcalh"><button class="wbnav"'+(canPrev?' onclick="wbMon(-1)"':' disabled')+' aria-label="Bulan sebelum">‹</button><b>'+WBMON[M-1]+' '+Y+'</b>'+
   '<button class="wbnav"'+(canNext?' onclick="wbMon(1)"':' disabled')+' aria-label="Bulan seterusnya">›</button></div>'+
-  '<div class="wbgrid">'+['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'].map(x=>'<span class="wbdow">'+x+'</span>').join('')+'<span></span>'.repeat(lead)+
+  '<div class="wbgrid">'+['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'].map(x=>'<span class="wbcdow">'+x+'</span>').join('')+'<span></span>'.repeat(lead)+
   days.map(x=>{const on=WB.day===x.d,click=x.st==='ok'||x.st==='full'||x.st==='load';
    return '<button class="wbd '+x.st+(on?' on':'')+'"'+(click?' onclick="wbDay(\''+x.d+'\')"':' disabled')+'><b>'+x.i+'</b>'+(x.st==='full'?'<i>BOOKED</i>':x.st==='shut'?'<i>Tutup</i>':'')+'</button>';}).join('')+'</div></div>';
  if(WB.day){const sl=wbSlots(WB.day),dt=new Date(WB.day+'T12:00:00Z');
