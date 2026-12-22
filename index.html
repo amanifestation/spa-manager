@@ -4591,7 +4591,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-20a';
+const BUILD='2026-12-23a';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -6329,7 +6329,7 @@ function vPosOld(){
   '<tr><td><div class="cartkind">'+({service:'Treatment',product:'Product',package:'Package',
    redeem:'Package session',set:'Product set'}[i.kind]||i.kind)+(i.apptId?' · from booking':'')+
   '</div>'+esc(i.name)+'<div class="tiny muted">'+esc(stf(i.staffId).name||ME.name)+
-  (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')+(z.free?' <b class="pkfreetag">free</b>':'')).join(' + ')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
+  (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')+(z.free?' <b class="pkfreetag">free</b>':'')).join(' + ')+(i.pkgSnap&&!i.pkgCustom?' <span class="pill">as quoted</span>':'')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
   (i.kind==='redeem'?' · from '+esc(i.pkgName||'package')+' · no charge':'')+
   (i.kind==='set'?' · '+esc(setLabel(setOf(i.id))):'')+
   '</div>'+lineInfo(i)+laterToggle(i,x)+handsOnLine(i,x)+'<div>'+
@@ -11451,11 +11451,11 @@ window.checkout=async()=>{
      out.commAmt=r2(+i.commAmt||0);out.commManual=true;}
     else out.commAmt=addonComm(a,out);
     return out;}
-   const src=itemSrc(i.kind,i.id);
+   const src=i.kind==='package'&&i.pkgSnap?{...(itemSrc(i.kind,i.id)||{}),id:i.id,name:i.pkgSnap.name||i.name,price:i.pkgSnap.qp!=null?i.pkgSnap.qp:i.pkgSnap.price}:itemSrc(i.kind,i.id);
    if(!src||!src.name)throw new Error(i.name+' is no longer in the catalogue. Remove it and add it again.');
    const setBits=i.kind==='set'?{setItems:(src.items||[]).map(z=>({sku:z.sku,qty:+z.qty||1,name:prod(z.sku).name||z.sku}))}:{};
    return lineForSale(i,{kind:i.kind,id:i.id,name:src.name,price:src.price,qty:i.qty,staffId:i.staffId,...ho,...ap,...setBits,...pkgBitsForSale(i)});});
-  items.forEach((it,k)=>{const src=cart.items[k];if(src&&src.tip)it.tip=src.tip;if(src&&src.gift){it.gift=true;it.giftOf=src.giftOf||'';}if(src&&src.giftsLater)it.giftsLater=true;});
+  items.forEach((it,k)=>{const src=cart.items[k];if(src&&src.tip)it.tip=src.tip;if(src&&src.gift){it.gift=true;it.giftOf=src.giftOf||'';}if(src&&src.giftsLater)it.giftsLater=true;if(src&&src.pkgSnap)it.pkgSnap=src.pkgSnap;});
   if(items.some(i=>i.kind==='package'||i.kind==='redeem')&&!cart.customerId)
    throw new Error('A package needs a client. Choose the client before taking payment.');
   const sub=r2(items.reduce((a,i)=>a+lineAmt(i),0));
@@ -11546,7 +11546,7 @@ window.checkout=async()=>{
   const share=sub>0?net/sub:1;
   const newPkgs=[];
   for(const i of items.filter(x=>x.kind==='package')){
-   const pk=pkgOf(i.id);
+   const pk=i.pkgSnap?{...pkgOf(i.id),...i.pkgSnap,id:i.id}:pkgOf(i.id);
    for(let k=0;k<i.qty;k++){
     const paid=Math.round(lineAmt(i)/(i.qty||1)*share*100)/100;
     const r=await addDoc(collection(db,'customerPackages'),{customerId:cart.customerId,
@@ -14358,7 +14358,7 @@ function lineHTML(i,x){
   '<span class="lnico k-'+esc(i.kind)+'">'+ic(k[1],16)+'</span>'+
   '<div class="lnbody"><div class="cartkind">'+k[0]+(i.apptId?' · from booking':'')+'</div>'+
    '<b>'+esc(i.name)+'</b><div class="tiny muted">'+esc(stf(i.staffId).name||ME.name)+
-   (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')+(z.free?' <b class="pkfreetag">free</b>':'')).join(' + ')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
+   (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')+(z.free?' <b class="pkfreetag">free</b>':'')).join(' + ')+(i.pkgSnap&&!i.pkgCustom?' <span class="pill">as quoted</span>':'')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
    (i.kind==='redeem'?' · from '+esc(i.pkgName||'package')+' · no charge':'')+
    (i.kind==='set'?' · '+esc(setLabel(setOf(i.id))):'')+'</div>'+
    lineInfo(i)+laterToggle(i,x)+handsOnLine(i,x)+'</div>'+
@@ -20090,7 +20090,7 @@ async function refAttached(inv,cid){
 }
 
 
-const pkgItemsOf=i=>(i&&i.pkgCustom&&Array.isArray(i.pkgItems)&&i.pkgItems.length?i.pkgItems:(pkgOf(i&&i.id).items||[]));
+const pkgItemsOf=i=>(i&&i.pkgCustom&&Array.isArray(i.pkgItems)&&i.pkgItems.length?i.pkgItems:(i&&i.pkgSnap&&Array.isArray(i.pkgSnap.items)&&i.pkgSnap.items.length?i.pkgSnap.items:(pkgOf(i&&i.id).items||[])));
 /* ============ a package changed for one client, at checkout ============ */
 /* The counter can change what is inside a package for this sale only — swap a treatment,
    add or remove sessions, change how long it is valid — without making a new package in
@@ -20173,7 +20173,7 @@ window.pleSave=()=>{
 };
 window.pleReset=()=>{
  const i=cart.items[PLE.x];if(!i)return;
- ['pkgCustom','pkgItems','pkgDays','pkgPriceMode','priceEdited'].forEach(k=>delete i[k]);
+ ['pkgCustom','pkgItems','pkgDays','pkgPriceMode','priceEdited','pkgSnap'].forEach(k=>delete i[k]);
  i.price=PLE.pkPrice;recalcLine(i);applyHandsOn(i);
  window.closeModal();render();toast(i.name+' back to the catalogue package');
 };
@@ -21111,7 +21111,7 @@ window.expVoidList=m=>{
 /* ---------- quotations ---------- */
 let QUOTES=null;
 async function quotesLoad(){try{const s=await getDocs(query(collection(db,'quotes'),where('branchId','==',ME.branchId)));
- QUOTES=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));}catch(e){QUOTES=[];}}
+ QUOTES=s.docs.map(d=>({id:d.id,...d.data()})).filter(q=>q.status!=='deleted').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));}catch(e){QUOTES=[];}}
 const qOpen=q=>q.status==='open'&&String(q.validUntil||'')>=today();
 const qState=q=>q.status==='converted'?['g','Became a bill']:q.status==='declined'?['','Declined']:String(q.validUntil||'')<today()?['r','Expired']:['a','Open'];
 function quoteBar(){
@@ -38739,7 +38739,7 @@ window.pkdGiftDrop=k=>{PKD.gifts.splice(k,1);paintPkgEd();};
 /* ---------- checkout: the free products ride on the bill ---------- */
 {const _rc=recalcLine;recalcLine=function(i){if(i&&i.dType==='gift'){i.lineDisc=r2(lineGross(i));return i;}return _rc.apply(this,arguments);};}
 function giftSync(){if(!cart||!cart.items)return false;let ch=false;const pls=cart.items.filter(i=>i.kind==='package');
- pls.forEach(pl=>{const pk=pkgOf(pl.id),G=pk?(pk.gifts||[]):[];if(!G.length)return;if(!pl.gid){pl.gid='g'+Math.random().toString(36).slice(2,9);ch=true;}
+ pls.forEach(pl=>{const pk=pl.pkgSnap?{...pkgOf(pl.id),...pl.pkgSnap}:pkgOf(pl.id),G=pk?(pk.gifts||[]):[];if(!G.length)return;if(!pl.gid){pl.gid='g'+Math.random().toString(36).slice(2,9);ch=true;}
   G.forEach((g,k)=>{const want=pl.giftsLater?0:(+g.qty||1)*(+pl.qty||1);let line=cart.items.find(i=>i.gift&&i.gid===pl.gid&&i.gk===k);
    if(!want){if(line){cart.items.splice(cart.items.indexOf(line),1);ch=true;}return;}
    const src=giftOf(g.kind,g.id);if(!src||!src.name)return;
@@ -38750,8 +38750,8 @@ function giftSync(){if(!cart||!cart.items)return false;let ch=false;const pls=ca
  return ch;}
 {const _pa=window.pickAdd;window.pickAdd=function(kind,id){const r=_pa.apply(this,arguments);if(kind==='package'){giftSync();render();}return r;};}
 {const _q=quoteBar;quoteBar=function(){if(giftSync())setTimeout(()=>render(),0);const h=_q.apply(this,arguments);
- const pls=cart.items.map((i,k)=>({i,k})).filter(o=>o.i.kind==='package'&&(pkgOf(o.i.id).gifts||[]).length);if(!pls.length)return h;
- return '<div class="membar pkgiftbar">'+pls.map(({i,k})=>{const pk=pkgOf(i.id);return '<span>'+ic('gift',13)+' Free with <b>'+esc(pk.name)+'</b>: '+esc((pk.gifts||[]).map(g=>(+g.qty||1)*(+i.qty||1)+'× '+giftName(g)).join(', '))+
+ const pls=cart.items.map((i,k)=>({i,k})).filter(o=>o.i.kind==='package'&&((o.i.pkgSnap||pkgOf(o.i.id)).gifts||[]).length);if(!pls.length)return h;
+ return '<div class="membar pkgiftbar">'+pls.map(({i,k})=>{const pk=i.pkgSnap?{...pkgOf(i.id),...i.pkgSnap}:pkgOf(i.id);return '<span>'+ic('gift',13)+' Free with <b>'+esc(pk.name)+'</b>: '+esc((pk.gifts||[]).map(g=>(+g.qty||1)*(+i.qty||1)+'× '+giftName(g)).join(', '))+
   ' <label class="row" style="gap:5px;display:inline-flex;margin-left:6px"><input type="checkbox"'+(i.giftsLater?'':' checked')+' onchange="pkgGiftNow('+k+',this.checked)"> hand over now</label>'+(i.giftsLater?' <small class="muted">— kept on the package to collect later</small>':'')+'</span>';}).join('')+'</div>'+h;};}
 window.pkgGiftNow=(k,on)=>{const i=cart.items[k];if(!i)return;if(on)delete i.giftsLater;else i.giftsLater=true;giftSync();render();};
 /* a free product line cannot be changed on its own: it follows the package */
@@ -39202,7 +39202,7 @@ window.pqDbg={PQ:()=>PQ,snap:pqSnap,needMgr:pqNeedMgr};
 const QT_BM={service:'Rawatan',product:'Produk',package:'Pakej',set:'Set produk',addon:'Tambahan',voucher:'Baucar',membership:'Keahlian',giftcard:'Kad hadiah'};
 function qtLines(items){
  return items.filter(i=>i.kind!=='redeem'&&!i.gift).map(i=>{
-  const src=itemSrc(i.kind,i.id)||{},q=+i.qty||1,u=r2(+i.price||0),g=r2(lineGross(i)),d=r2(+i.lineDisc||0),t=r2(lineAmt(i));
+  const src=(i.kind==='package'&&i.pkgSnap?{...(itemSrc(i.kind,i.id)||{}),name:i.pkgSnap.name,price:i.pkgSnap.price}:itemSrc(i.kind,i.id))||{},q=+i.qty||1,u=r2(+i.price||0),g=r2(lineGross(i)),d=r2(+i.lineDisc||0),t=r2(lineAmt(i));
   const list=r2(+(i.listPrice||src.price||0));
   const o={k:i.kind,n:i.name||src.name||'',q,u,g,d,t};
   if(i.priceEdited&&list>u+0.004)o.l=list;
@@ -39210,7 +39210,7 @@ function qtLines(items){
   if(i.discNote&&!i.promoNote&&!/^Promo:/.test(i.discNote))o.dn=String(i.discNote).slice(0,120);
   if(i.lineNote)o.note=String(i.lineNote).slice(0,160);
   if(i.later)o.later=1;
-  if(i.kind==='package'){const pk=pkgOf(i.id)||{},its=pkgItemsOf(i)||[],unl=pk.type==='unl';
+  if(i.kind==='package'){const pk=i.pkgSnap?{...(pkgOf(i.id)||{}),...i.pkgSnap}:(pkgOf(i.id)||{}),its=pkgItemsOf(i)||[],unl=pk.type==='unl';
    o.days=+(i.pkgDays||pk.days)||0;
    o.c=its.map(z=>({n:svc(z.serviceId).name||'Rawatan',q:unl?0:(+z.n||1),f:z.free?1:0,v:unl?0:r2((+svc(z.serviceId).price||0)*(+z.n||1))}));
    if(unl){o.unl={...UNL_DEF,...(pk.unl||{})};if(i.unlStart)o.start=i.unlStart;}
@@ -39422,8 +39422,74 @@ window.quoteShow=id=>{
    (navigator.canShare?'<button class="btn sm ghost" onclick="quotePDF(\''+q.id+'\',\'share\')">'+ic('share',14)+'Kongsi PDF</button>':'')+
    (ph?'<a class="btn sm ghost" style="text-decoration:none" target="_blank" href="https://wa.me/'+ph+'?text='+encodeURIComponent(qtWaText(q))+'">'+ic('msg',14)+'WhatsApp</a>':'')+
    '<button class="btn sm ghost" onclick="quoteCopy(\''+q.id+'\')">'+ic('note',14)+'Salin teks</button>'+
-   (q.status==='open'?'<button class="btn sm ghost" onclick="quoteLoad(\''+q.id+'\')">'+ic('check',14)+'Load into checkout</button><button class="btn sm ghost" onclick="quoteDecline(\''+q.id+'\')">Declined</button>':'')+'</div>');
+   (q.status==='open'?'<button class="btn sm ghost" onclick="quoteLoad(\''+q.id+'\')">'+ic('check',14)+'Load into checkout</button><button class="btn sm ghost" onclick="quoteDecline(\''+q.id+'\')">Declined</button>':'')+'<button class="btn sm ghost qtdel" onclick="quoteDel(\''+q.id+'\')">'+ic('trash',14)+'Delete</button></div>');
 };
 window.qtDbg={view:qtViewNow,text:qtWaText,viewOf:qtViewOf};
+
+/* ============ 31q · quotations: delete, and packages exactly as quoted ============
+   · A quotation can be deleted from its screen. It leaves the list for good; the record is kept (status
+     "deleted", who and when) so the audit trail stays whole.
+   · When a quotation is saved, each package on it keeps a copy of itself as it was then ("pkgSnap"):
+     name, price quoted, sessions (paid and free), free products, validity, unlimited limits.
+     Loading the quotation into the checkout uses that copy, so later changes to the package in the
+     Catalogue (or the package being retired) do not change what the client was offered. The client's
+     package is created from the same copy when the bill is paid.
+     Quotations saved before this build: the price quoted is kept, and the sessions, free items and
+     validity are taken from the quotation's own breakdown (build 31o) where it has one. */
+function qtSnap(i){
+ const pk=pkgOf(i.id)||{},b=i.pkgSnap?{...i.pkgSnap}:{name:i.name||pk.name||'',type:pk.type||'custom',price:+(pk.price!=null?pk.price:i.price)||0,days:+pk.days||365,
+  gifts:(pk.gifts||[]).map(g=>({kind:g.kind==='set'?'set':'product',id:g.id,qty:+g.qty||1,name:giftName(g)})),...(pk.type==='unl'?{unl:{...UNL_DEF,...(pk.unl||{})}}:{})};
+ b.items=(pkgItemsOf(i)||[]).map(z=>({serviceId:z.serviceId,n:+z.n||1,...(z.free?{free:true}:{})}));
+ b.qp=r2(+i.price||0);b.days=+(i.pkgDays||b.days)||365;b.at=b.at||new Date().toISOString();
+ return b;
+}
+function qtSnapOld(q,idx,i){
+ const pk=pkgOf(i.id)||{},o=((q.view&&q.view.L)||[]).filter(x=>x.k==='package')[idx];
+ let items=null,gifts=null,days=+(i.pkgDays||pk.days)||365,unl=pk.type==='unl'?{...UNL_DEF,...(pk.unl||{})}:null;
+ if(o){if(o.c&&!o.unl){const m=o.c.map(z=>{const s=D.services.find(x=>x.name===z.n);return s?{serviceId:s.id,n:+z.q||1,...(z.f?{free:true}:{})}:null;});if(m.length&&m.every(Boolean))items=m;}
+  if(o.days)days=o.days;if(o.unl)unl={...UNL_DEF,...o.unl};
+  const per=Math.max(1,+o.q||1);gifts=(o.gifts||[]).map(z=>{const p=(D.products||[]).find(x=>x.name===z.n),s=(D.bundles||[]).find(x=>x.name===z.n);
+   return p?{kind:'product',id:p.id,qty:Math.max(1,Math.round((+z.q||1)/per)),name:z.n}:s?{kind:'set',id:s.id,qty:Math.max(1,Math.round((+z.q||1)/per)),name:z.n}:null;}).filter(Boolean);}
+ if(!items&&i.pkgCustom&&Array.isArray(i.pkgItems)&&i.pkgItems.length)items=i.pkgItems.map(z=>({serviceId:z.serviceId,n:+z.n||1,...(z.free?{free:true}:{})}));
+ if(!items)items=(pk.items||[]).map(z=>({serviceId:z.serviceId,n:+z.n||1,...(z.free?{free:true}:{})}));
+ if(!gifts)gifts=(pk.gifts||[]).map(g=>({kind:g.kind==='set'?'set':'product',id:g.id,qty:+g.qty||1,name:giftName(g)}));
+ return {name:i.name||pk.name||'Package',type:unl?'unl':(pk.type||'custom'),price:+(pk.price!=null?pk.price:i.price)||0,qp:r2(+i.price||0),days,items,gifts,...(unl?{unl}:{}),old:1,at:q.createdAt||''};
+}
+/* saving: every package line carries its copy */
+{const KS=['pkgSnap'];KS.forEach(k=>{if(!QKEEP.includes(k))QKEEP.push(k);});}
+{const _qs=window.quoteSave;window.quoteSave=async()=>{
+ const keep=cart.items;cart.items=keep.map(i=>i.kind==='package'&&!i.gift?{...i,pkgSnap:qtSnap(i)}:i);
+ try{return await _qs();}finally{cart.items=keep;}};}
+/* loading: packages as quoted; other lines as before (catalogue price unless the quotation changed it) */
+window.quoteLoad=async id=>{
+ const q=(QUOTES||[]).find(x=>x.id===id);if(!q)return;
+ if(q.validUntil<today()&&!confirm('This quotation expired on '+dstr(q.validUntil)+'. Use it anyway?'))return;
+ if(cart.items.length&&!confirm('Replace what is on the bill now?'))return;
+ if(q.customerId&&!cust(q.customerId))await custGet(q.customerId);
+ let reset=0,gone=0,pi=0,frozen=0;
+ const items=(q.items||[]).map(x=>{const i={...x,staffId:x.staffId||actorId()||UID};
+  if(i.kind==='package'){const snap=i.pkgSnap||qtSnapOld(q,pi,i);pi++;
+   i.pkgSnap=snap;['pkgCustom','pkgItems','pkgDays','pkgPriceMode'].forEach(k=>delete i[k]);
+   i.name=snap.name||i.name;i.price=r2(+snap.qp||0);
+   if(i.priceEdited&&!(+i.listPrice>0))delete i.priceEdited;
+   frozen++;uidOf(i);recalcLine(i);applyHandsOn(i);return i;}
+  const src=itemSrc(i.kind,i.id);if(!src||!src.name){gone++;return null;}
+  if(i.priceEdited&&!canPrice()){i.price=+src.price||0;delete i.priceEdited;delete i.listPrice;reset++;}
+  if(!i.priceEdited)i.price=+src.price||0;
+  uidOf(i);recalcLine(i);applyHandsOn(i);return i;}).filter(Boolean);
+ cart={customerId:q.customerId||'',items,discount:+q.discount||0,voucher:null,payments:[],points:0,walkin:!q.customerId,instal:false,dueDate:'',quoteId:q.id};
+ window.closeModal();window.go('pos');
+ toast('Quotation '+q.no+' loaded'+(frozen?' · package'+(frozen>1?'s':'')+' as quoted':'')+(reset?' · '+reset+' price(s) back to the catalogue':'')+(gone?' · '+gone+' item(s) no longer sold':''));
+};
+/* deleting */
+window.quoteDel=async id=>{
+ const q=(QUOTES||[]).find(x=>x.id===id);if(!q)return;
+ if(!confirm('Delete quotation '+q.no+' for '+(q.customerName||'this client')+'?'+(q.status==='converted'?' It has already been turned into a sale; the sale stays.':'')+' It will no longer appear in the list.'))return;
+ try{await updateDoc(doc(db,'quotes',id),{status:'deleted',prevStatus:q.status||'open',deletedAt:new Date().toISOString(),deletedBy:UID,deletedByName:actorName()});
+  await audit('Quotation deleted',q.no+' · '+(q.customerName||'')+' · '+rm(q.total||0));
+  QUOTES=(QUOTES||[]).filter(x=>x.id!==id);if(cart.quoteId===id)delete cart.quoteId;
+  window.closeModal();render();toast('Quotation '+q.no+' deleted');}
+ catch(e){toast(friendly(e));}
+};
 
 </script>
