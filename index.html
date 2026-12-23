@@ -4591,7 +4591,7 @@ window.closeModal=()=>{$('#modal').innerHTML='';};
 /* This project's Firebase config is built in, so nobody has to paste anything.
    A Firebase web config is public by design — it identifies the project, it does not
    grant access. What actually protects the data is the security rules. */
-const BUILD='2026-12-23a';
+const BUILD='2026-12-23b';
 const BUILTIN_CFG={
   apiKey: "AIzaSyCtmaHs65dfTmxyl0qD4a0LWcWZOZDAvoM",
   authDomain: "spa-manager-c586b.firebaseapp.com",
@@ -6329,7 +6329,7 @@ function vPosOld(){
   '<tr><td><div class="cartkind">'+({service:'Treatment',product:'Product',package:'Package',
    redeem:'Package session',set:'Product set'}[i.kind]||i.kind)+(i.apptId?' · from booking':'')+
   '</div>'+esc(i.name)+'<div class="tiny muted">'+esc(stf(i.staffId).name||ME.name)+
-  (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')+(z.free?' <b class="pkfreetag">free</b>':'')).join(' + ')+(i.pkgSnap&&!i.pkgCustom?' <span class="pill">as quoted</span>':'')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
+  (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')+(z.free?' <b class="pkfreetag">free</b>':'')).join(' + ')+(i.pkgSnap&&!i.pkgCustom?' <span class="pill">'+(i.pkgSnap.via==='queue'?'as queued':'as quoted')+'</span>':'')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
   (i.kind==='redeem'?' · from '+esc(i.pkgName||'package')+' · no charge':'')+
   (i.kind==='set'?' · '+esc(setLabel(setOf(i.id))):'')+
   '</div>'+lineInfo(i)+laterToggle(i,x)+handsOnLine(i,x)+'<div>'+
@@ -11443,7 +11443,7 @@ window.checkout=async()=>{
    if(i.kind==='redeem'){const sv=svc(i.id);
     return lineForSale(i,{kind:'redeem',id:i.id,name:sv.name||i.name,price:0,qty:i.qty,staffId:i.staffId,
      cpId:i.cpId,line:i.line,pkgName:i.pkgName||'',...ho,...ap});}
-   if(i.kind==='addon'){const a=addonOf(i.id);
+   if(i.kind==='addon'){const a=i.lockSnap?{...(addonOf(i.id)||{}),id:i.id,name:i.lockSnap.name||i.name,price:+i.lockSnap.price||0}:addonOf(i.id);
     if(!a)throw new Error(i.name+' is no longer an add-on in the catalogue. Remove it and add it again.');
     const out=lineForSale({...i,commAmt:undefined},{kind:'addon',id:i.id,name:a.name,price:+a.price||0,qty:i.qty,staffId:i.staffId,
      parentName:i.parentName||''});
@@ -11451,7 +11451,7 @@ window.checkout=async()=>{
      out.commAmt=r2(+i.commAmt||0);out.commManual=true;}
     else out.commAmt=addonComm(a,out);
     return out;}
-   const src=i.kind==='package'&&i.pkgSnap?{...(itemSrc(i.kind,i.id)||{}),id:i.id,name:i.pkgSnap.name||i.name,price:i.pkgSnap.qp!=null?i.pkgSnap.qp:i.pkgSnap.price}:itemSrc(i.kind,i.id);
+   const src=i.kind==='package'&&i.pkgSnap?{...(itemSrc(i.kind,i.id)||{}),id:i.id,name:i.pkgSnap.name||i.name,price:i.pkgSnap.qp!=null?i.pkgSnap.qp:i.pkgSnap.price}:i.lockSnap?{...(itemSrc(i.kind,i.id)||{}),id:i.id,name:i.lockSnap.name||i.name,price:+i.lockSnap.price||0,...(i.lockSnap.items?{items:i.lockSnap.items}:{})}:itemSrc(i.kind,i.id);
    if(!src||!src.name)throw new Error(i.name+' is no longer in the catalogue. Remove it and add it again.');
    const setBits=i.kind==='set'?{setItems:(src.items||[]).map(z=>({sku:z.sku,qty:+z.qty||1,name:prod(z.sku).name||z.sku}))}:{};
    return lineForSale(i,{kind:i.kind,id:i.id,name:src.name,price:src.price,qty:i.qty,staffId:i.staffId,...ho,...ap,...setBits,...pkgBitsForSale(i)});});
@@ -14358,7 +14358,7 @@ function lineHTML(i,x){
   '<span class="lnico k-'+esc(i.kind)+'">'+ic(k[1],16)+'</span>'+
   '<div class="lnbody"><div class="cartkind">'+k[0]+(i.apptId?' · from booking':'')+'</div>'+
    '<b>'+esc(i.name)+'</b><div class="tiny muted">'+esc(stf(i.staffId).name||ME.name)+
-   (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')+(z.free?' <b class="pkfreetag">free</b>':'')).join(' + ')+(i.pkgSnap&&!i.pkgCustom?' <span class="pill">as quoted</span>':'')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
+   (i.kind==='package'?' · '+pkgItemsOf(i).map(z=>z.n+'× '+esc(svc(z.serviceId).name||'')+(z.free?' <b class="pkfreetag">free</b>':'')).join(' + ')+(i.pkgSnap&&!i.pkgCustom?' <span class="pill">'+(i.pkgSnap.via==='queue'?'as queued':'as quoted')+'</span>':'')+(i.pkgCustom?' <span class="pill b">changed · '+(+i.pkgDays||pkgOf(i.id).days||365)+' days</span>':''):'')+
    (i.kind==='redeem'?' · from '+esc(i.pkgName||'package')+' · no charge':'')+
    (i.kind==='set'?' · '+esc(setLabel(setOf(i.id))):'')+'</div>'+
    lineInfo(i)+laterToggle(i,x)+handsOnLine(i,x)+'</div>'+
@@ -39491,5 +39491,26 @@ window.quoteDel=async id=>{
   window.closeModal();render();toast('Quotation '+q.no+' deleted');}
  catch(e){toast(friendly(e));}
 };
+
+/* ============ 31r · a queued bill keeps its lines exactly as they were queued ============
+   When a bill goes into the payment queue (or a queued bill is saved back), every line is locked:
+     · packages keep a copy of themselves (price, sessions paid and free, free products, validity,
+       unlimited limits) — the same copy quotations use (31q); a package changed on the bill
+       ("Change sessions") is locked with those changes;
+     · treatments, products, product sets (with what is inside), add-ons and free gifts keep their name
+       and catalogue price of that moment.
+   Paying the bill later charges and records exactly that, even if the Catalogue was changed or the
+   item retired in between. Stock comes off by the set contents that were queued. */
+function lockLine(i){
+ if(!i||i.kind==='redeem')return;
+ if(i.kind==='package'){
+  const snap=qtSnap(i);if(!i.pkgSnap)snap.via='queue';i.pkgSnap=snap;
+  ['pkgCustom','pkgItems','pkgDays','pkgPriceMode'].forEach(k=>delete i[k]);return;}
+ if(i.lockSnap||!['service','product','set','addon'].includes(i.kind))return;
+ const src=i.kind==='addon'?addonOf(i.id):itemSrc(i.kind,i.id);if(!src||!src.name)return;
+ i.lockSnap={name:src.name,price:r2(+src.price||0),...(i.kind==='set'?{items:(src.items||[]).map(z=>({sku:z.sku,qty:+z.qty||1}))}:{}),at:new Date().toISOString()};
+}
+window.lockLine=lockLine;
+{const _pa=window.pqAdd;window.pqAdd=async quiet=>{try{(cart.items||[]).forEach(lockLine);}catch(e){console.warn('lock',e);}return _pa(quiet);};}
 
 </script>
